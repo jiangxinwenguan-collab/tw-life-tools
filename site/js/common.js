@@ -36,6 +36,17 @@
     return names.length ? Array.from(new Set(names)).join("、") : "週末";
   };
 
+  // 導覽下拉：開一個就關另一個；點外面關閉
+  const menus = Array.from(document.querySelectorAll(".nav__menu"));
+  for (const m of menus) {
+    m.addEventListener("toggle", () => {
+      if (m.open) for (const o of menus) if (o !== m) o.open = false;
+    });
+  }
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".nav__menu")) for (const o of menus) o.open = false;
+  });
+
   // 首頁「今天的數字」
   const el = document.querySelector("[data-today]");
   if (!el) return;
