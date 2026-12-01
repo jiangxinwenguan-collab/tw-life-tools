@@ -1,0 +1,41 @@
+name: 每日更新航空促銷
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # UTC 00:30 = 台灣 08:30
+  workflow_dispatch: {}      # 也可手動觸發
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 安裝相依與 Chromium
+        working-directory: tools/promos
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: 抓取促銷
+        working-directory: tools/promos
+        run: node fetch.mjs
+
+      - name: 提交更新的資料
+        run: |
+          git config user.name "promo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/promos.json site/data/promos.js
+          if git diff --cached --quiet; then
+            echo "沒有變動，不提交"
+          else
+            git commit -m "自動更新航空促銷資料"
+            git push
+          fi
