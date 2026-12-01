@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機票促銷｜精打細算</title>
+<meta name="description" content="台灣出發的航空公司促銷整理：AirAsia、星宇、華航小花GO、虎航等官網促銷標題一次看，每則附官網連結，每天更新。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁">精打細算</a>
+    <div class="nav__links">
+      <a href="electricity.html">用電</a>
+      <a href="holidays.html">連假攻略</a>
+      <a href="oil.html">油價</a>
+      <a href="flights.html" aria-current="page">機票促銷</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>機票促銷</h1>
+    <p class="lead">台灣出發的航空促銷<mark>標題整理</mark>，每則附官網連結。這裡是轉述、不是即時報價，<strong>價格與條件一律以官網為準</strong>。<span class="num" id="fetched-at"></span></p>
+
+    <div id="promo-list"></div>
+
+    <section aria-label="自動抓不到的航空">
+      <h2>這幾家請直接看官網</h2>
+      <p class="result-note">這些航空公司的網站擋自動化讀取，或沒有穩定的促銷列表頁。本站不繞過網站的防護，所以只放官網入口：</p>
+      <div id="manual-list" class="keys" style="margin-top:var(--space-sm)"></div>
+    </section>
+
+    <noscript><p class="result-note">這一頁的清單需要 JavaScript 才會顯示。</p></noscript>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>促銷標題取自各航空公司官網公開頁面，為事實轉述並附來源連結；活動內容、價格與條件以各航空公司官網公告為準。本站與各航空公司無任何關係，不經手訂票。</p>
+  </div>
+</footer>
+
+<script src="data/promos.js"></script>
+<script src="js/common.js"></script>
+<script src="js/flights.js"></script>
+</body>
+</html>

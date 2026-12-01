@@ -20,6 +20,7 @@
       <a href="electricity.html">用電</a>
       <a href="holidays.html">連假攻略</a>
       <a href="oil.html">油價</a>
+      <a href="flights.html">機票促銷</a>
     </div>
   </div>
 </nav>
@@ -49,11 +50,12 @@
         <span class="cell__go">試算電費，查 14,486 筆家電能效</span>
       </a>
 
-      <div class="cell cell--flight">
-        <span class="cell__label">機票</span>
-        <span class="cell__fig" style="font-size:clamp(1.7rem,3.2vw,2.4rem)">籌備中</span>
-        <span class="cell__meta">票價資料來源還在確認，確定前不放數字。</span>
-      </div>
+      <a class="cell cell--flight" href="flights.html">
+        <span class="cell__label">機票促銷整理</span>
+        <span class="cell__fig"><span data-promo-count>…</span><small> 則</small></span>
+        <span class="cell__meta">官網促銷標題轉述，附連結；不是即時票價。</span>
+        <span class="cell__go">看各家促銷</span>
+      </a>
 
       <div class="cell cell--title tblock">
         <h1>精打細算</h1>
@@ -69,6 +71,7 @@
 
 <script src="data/oil.js"></script>
 <script src="data/holidays.js"></script>
+<script src="data/promos.js"></script>
 <script src="js/common.js"></script>
 </body>
 </html>

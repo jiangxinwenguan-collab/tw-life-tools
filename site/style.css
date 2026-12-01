@@ -158,6 +158,19 @@ button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-al
 .key input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .key input:active + span { --edge: 1px; translate: 0 3px; }
 
+/* 連結籤：長得像卡紙鍵的外連 */
+.linkchip {
+  --edge: 4px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md);
+  border-radius: var(--radius-stock);
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); text-decoration: none;
+  background: var(--grain), var(--fibre), var(--color-card);
+  box-shadow: inset 0 0 0 1px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
+}
+.linkchip:hover { --edge: 6px; translate: 0 -2px; color: var(--color-ink); }
+.linkchip:active { --edge: 1px; translate: 0 3px; }
+
 /* ── 表格 ── */
 table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 th { text-align: left; font-weight: 600; color: var(--color-muted); padding: var(--space-xs) var(--space-sm); border-bottom: 2px solid var(--color-rule); white-space: nowrap; }

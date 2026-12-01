@@ -75,6 +75,14 @@
     ? "夏月（6/1–9/30）各級距單價較高"
     : "10/1–5/31 適用非夏月單價";
 
+  // 機票促銷則數
+  const pc = el.querySelector("[data-promo-count]");
+  if (pc && W.DATA_PROMOS) {
+    pc.textContent = W.DATA_PROMOS.airlines
+      .filter(a => !a.manual && a.items)
+      .reduce((n, a) => n + a.items.length, 0);
+  }
+
   // 下個連假（3天以上）
   if (W.DATA_HOLIDAYS) {
     const all = Object.values(W.DATA_HOLIDAYS.years).flat();
