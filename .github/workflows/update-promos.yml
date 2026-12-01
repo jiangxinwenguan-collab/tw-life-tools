@@ -28,11 +28,14 @@ jobs:
         working-directory: tools/promos
         run: node fetch.mjs
 
+      - name: 更新匯率
+        run: node tools/build_fx.mjs
+
       - name: 提交更新的資料
         run: |
           git config user.name "promo-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/promos.json site/data/promos.js
+          git add data/promos.json site/data/promos.js site/data/fx.js
           if git diff --cached --quiet; then
             echo "沒有變動，不提交"
           else

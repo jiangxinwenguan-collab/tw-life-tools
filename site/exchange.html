@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>匯率｜精打細算</title>
+<meta name="description" content="台幣對美元、日圓等 15 種貨幣的每日參考匯率與一年走勢，附快速換算，資料來自中央銀行開放資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chocolate+Classical+Sans&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="7" fill="%23242634"/><circle cx="8.3" cy="8.3" r="3.1" fill="%23c3dcef"/><circle cx="15.7" cy="8.3" r="3.1" fill="%23f5d449"/><circle cx="8.3" cy="15.7" r="3.1" fill="%2390e0ae"/><circle cx="15.7" cy="15.7" r="3.1" fill="%23f59a8c"/></svg>'>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="7" fill="var(--color-ink)"/><circle cx="8.3" cy="8.3" r="3.1" fill="var(--color-sugar)"/><circle cx="15.7" cy="8.3" r="3.1" fill="var(--color-accent)"/><circle cx="8.3" cy="15.7" r="3.1" fill="var(--color-mint)"/><circle cx="15.7" cy="15.7" r="3.1" fill="var(--color-accent-3)"/></svg><span>精打細算</span></a>
+    <div class="nav__links">
+      <a href="holidays.html">行事曆</a>
+      <a href="flights.html">機票促銷</a>
+      <a href="exchange.html" aria-current="page">匯率</a>
+      <details class="nav__menu">
+        <summary>民生資訊</summary>
+        <div class="nav__drop">
+          <a href="electricity.html">用電</a>
+          <a href="oil.html">油價</a>
+          <a href="salary.html">薪資實領</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>匯率</h1>
+    <p class="lead">中央銀行的每日<mark>參考匯率</mark>（銀行間成交中間價）。要換現鈔請以銀行牌告為準，這裡的數字適合看趨勢、抓預算。<span class="num" id="fx-date"></span></p>
+
+    <section aria-label="快速換算">
+      <div class="split__in" style="position:static;max-width:34rem">
+        <div class="fields" style="grid-template-columns:1fr 1fr">
+          <div class="field">
+            <label for="fx-amount">金額</label>
+            <input type="number" id="fx-amount" inputmode="decimal" min="0" step="any" value="10000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fx-cur">貨幣</label>
+            <select id="fx-cur"></select>
+          </div>
+        </div>
+        <p id="fx-result" class="result-note" aria-live="polite" style="font-size:var(--text-md);color:var(--color-ink)"></p>
+      </div>
+    </section>
+
+    <section aria-label="走勢">
+      <h2>近一年走勢（台幣）</h2>
+      <form id="series-form">
+        <div class="keys" role="radiogroup" aria-label="貨幣">
+          <label class="key"><input type="radio" name="series" value="USD" checked><span>美元</span></label>
+          <label class="key"><input type="radio" name="series" value="JPY"><span>日圓</span></label>
+        </div>
+      </form>
+      <div class="chart-wrap" id="chart"></div>
+      <p class="result-note" id="chart-note"></p>
+    </section>
+
+    <section aria-label="各幣別">
+      <h2>今日參考匯率（1 單位兌台幣）</h2>
+      <div class="table-scroll">
+        <table id="fx-table">
+          <thead><tr><th>貨幣</th><th class="num">台幣</th><th class="num">1 萬台幣可換</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>資料來源：中央銀行「我國與主要貿易對手通貨對美元之匯率」開放資料（每營業日更新），依<a href="https://data.gov.tw/license">政府資料開放授權條款（第1版）</a>釋出。本頁為銀行間成交參考匯率（中間價），非銀行牌告買賣價；實際換匯以各銀行牌告為準。</p>
+  </div>
+</footer>
+
+<script src="data/fx.js"></script>
+<script src="js/common.js"></script>
+<script src="js/exchange.js"></script>
+</body>
+</html>

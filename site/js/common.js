@@ -86,6 +86,15 @@
     ? "夏月（6/1–9/30）各級距單價較高"
     : "10/1–5/31 適用非夏月單價";
 
+  // 匯率小格
+  if (W.DATA_FX) {
+    const u = el.querySelector("[data-fx-usd]"), j = el.querySelector("[data-fx-jpy]"), dd = el.querySelector("[data-fx-date]");
+    const by = {}; for (const r of W.DATA_FX.rates) by[r.code] = r.twd;
+    if (u && by.USD) u.textContent = by.USD.toFixed(2);
+    if (j && by.JPY) j.textContent = by.JPY.toFixed(3);
+    if (dd) dd.textContent = W.DATA_FX.date + " 參考價";
+  }
+
   // 機票促銷則數
   const pc = el.querySelector("[data-promo-count]");
   if (pc && W.DATA_PROMOS) {

@@ -17,15 +17,17 @@
   <div class="wrap">
     <a class="nav__mark" href="index.html" aria-label="精打細算 首頁"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="7" fill="var(--color-ink)"/><circle cx="8.3" cy="8.3" r="3.1" fill="var(--color-sugar)"/><circle cx="15.7" cy="8.3" r="3.1" fill="var(--color-accent)"/><circle cx="8.3" cy="15.7" r="3.1" fill="var(--color-mint)"/><circle cx="15.7" cy="15.7" r="3.1" fill="var(--color-accent-3)"/></svg><span>精打細算</span></a>
     <div class="nav__links">
+      <a href="holidays.html">行事曆</a>
+      <a href="flights.html">機票促銷</a>
+      <a href="exchange.html">匯率</a>
       <details class="nav__menu">
         <summary>民生資訊</summary>
         <div class="nav__drop">
           <a href="electricity.html">用電</a>
           <a href="oil.html">油價</a>
+          <a href="salary.html">薪資實領</a>
         </div>
       </details>
-      <a href="holidays.html">行事曆</a>
-      <a href="flights.html">機票促銷</a>
     </div>
   </div>
 </nav>
@@ -52,6 +54,12 @@
         <span class="cell__meta">官網促銷標題轉述，附連結；不是即時票價。</span>
         <span class="cell__go">看各家促銷</span>
       </a>
+      <a class="cell cell--fx" href="exchange.html">
+        <span class="cell__label">匯率，1 美元</span>
+        <span class="cell__fig"><span data-fx-usd>…</span><small> 台幣</small></span>
+        <span class="cell__meta num">日圓 <span data-fx-jpy>…</span>　<span data-fx-date></span></span>
+        <span class="cell__go">15 種貨幣與走勢</span>
+      </a>
     </div>
 
     <h2 class="board__group">民生資訊</h2>
@@ -69,6 +77,13 @@
         <span class="cell__fig" data-season style="font-size:clamp(1.7rem,3.2vw,2.4rem)">…</span>
         <span class="cell__meta" data-season-note></span>
         <span class="cell__go">試算電費，查 14,486 筆家電能效</span>
+      </a>
+
+      <a class="cell cell--sal" href="salary.html">
+        <span class="cell__label">薪資實領</span>
+        <span class="cell__fig" style="font-size:clamp(1.7rem,3.2vw,2.4rem)">算到元</span>
+        <span class="cell__meta">勞保健保照 115 年官方分級表查。</span>
+        <span class="cell__go">輸入月薪馬上算</span>
       </a>
     </div>
 
@@ -88,6 +103,7 @@
 </main>
 
 <script src="data/oil.js"></script>
+<script src="data/fx.js"></script>
 <script src="data/holidays.js"></script>
 <script src="data/promos.js"></script>
 <script src="js/common.js"></script>

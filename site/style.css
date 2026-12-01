@@ -64,14 +64,13 @@ mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); co
   grid-template-columns: 1fr 1fr 1fr;
   margin-top: var(--space-sm);
 }
-.board--daily { grid-template-areas: "oil oil elec"; }
+.board--daily { grid-template-areas: "oil oil elec" "oil oil sal"; }
 .board.board--cal { grid-template-columns: 1fr; grid-template-areas: "hol"; }
 .board.board--title { grid-template-columns: 1fr; margin-top: var(--space-2xl); }
 .board--title .cell--title { grid-area: auto; }
-.board.board--fl { grid-template-columns: 1fr; }
-.board--fl .cell--flight { grid-area: auto; }
-.board--fl .cell { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-md); min-height: 0; }
-.board--fl .cell__go { margin-top: 0; margin-left: auto; }
+.board.board--fl { grid-template-columns: 1fr 1fr; grid-template-areas: "flight fx"; }
+.cell--fx { grid-area: fx; --sheet: var(--color-sand); }
+.cell--sal { grid-area: sal; --sheet: var(--color-hill-1); }
 .cell {
   --sheet: var(--color-card);
   transition: translate var(--dur-micro) var(--ease-snap), rotate var(--dur-short) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
@@ -313,7 +312,8 @@ footer a { color: var(--color-muted); }
 /* ── 手機 ── */
 @media (max-width: 52rem) {
   .board { grid-template-columns: 1fr 1fr; }
-  .board--daily { grid-template-areas: "oil oil" "elec elec"; }
+  .board--daily { grid-template-areas: "oil oil" "elec sal"; }
+  .board--fl { grid-template-areas: "flight fx"; }
   .board--cal { grid-template-areas: "hol"; }
   .split { grid-template-columns: 1fr; }
   .split__in { position: static; order: -1; }
@@ -322,7 +322,8 @@ footer a { color: var(--color-muted); }
   .nav .wrap { gap: var(--space-sm); flex-wrap: wrap; padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
   .nav__links { flex-wrap: wrap; margin-left: 0; flex-basis: 100%; }
   .board { grid-template-columns: 1fr; }
-  .board--daily { grid-template-areas: "oil" "elec"; }
+  .board--daily { grid-template-areas: "oil" "elec" "sal"; }
+  .board--fl { grid-template-areas: "flight" "fx"; }
   .board--cal { grid-template-areas: "hol"; }
   .cell { min-height: 0; }
 }
