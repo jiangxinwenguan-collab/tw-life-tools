@@ -17,9 +17,11 @@
   <div class="wrap">
     <a class="nav__mark" href="index.html" aria-label="精打細算 首頁">精打細算</a>
     <div class="nav__links">
+      <span class="nav__cat">民生資訊</span>
       <a href="electricity.html">用電</a>
-      <a href="holidays.html" aria-current="page">連假攻略</a>
       <a href="oil.html">油價</a>
+      <span class="nav__cat">出遊</span>
+      <a href="holidays.html" aria-current="page">連假攻略</a>
       <a href="flights.html">機票促銷</a>
     </div>
   </div>
@@ -36,6 +38,12 @@
         <label class="key"><input type="radio" name="year" value="2027"><span>2027（民國 116）</span></label>
       </div>
     </form>
+
+    <section aria-label="行事曆">
+      <h2 id="cal-title">行事曆</h2>
+      <div class="cal" id="cal"></div>
+      <p class="cal__legend"><span><i style="background:color-mix(in oklab, var(--color-mint) 55%, transparent)"></i>放假（含週末）</span><span><i style="background:var(--color-mint)"></i>節日與補假</span><span><i style="box-shadow:inset 0 0 0 2px var(--color-accent-3)"></i>補班日</span></p>
+    </section>
 
     <section aria-label="連假清單">
       <h2 id="list-title">連假</h2>
