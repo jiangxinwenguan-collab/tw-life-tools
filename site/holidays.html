@@ -50,7 +50,24 @@
 
     <section aria-label="行事曆">
       <h2 id="cal-title">行事曆</h2>
-      <div class="cal" id="cal"></div>
+      <div class="calbar">
+        <div class="keys" role="radiogroup" aria-label="檢視方式">
+          <label class="key"><input type="radio" name="calview" value="month" checked><span>月</span></label>
+          <label class="key"><input type="radio" name="calview" value="year"><span>整年</span></label>
+        </div>
+        <button type="button" class="linkchip" id="btn-today">今天</button>
+        <button type="button" class="linkchip" id="btn-ics">把假期加進手機行事曆（.ics）</button>
+      </div>
+      <div id="month-view">
+        <div class="mv__head">
+          <button type="button" class="linkchip" id="mv-prev" aria-label="上一個月">‹</button>
+          <h3 id="mv-title" class="num"></h3>
+          <button type="button" class="linkchip" id="mv-next" aria-label="下一個月">›</button>
+        </div>
+        <div class="cal__grid cal__grid--big" id="mv-grid"></div>
+        <p class="result-note" id="day-detail" aria-live="polite"></p>
+      </div>
+      <div class="cal" id="cal" hidden></div>
       <p class="cal__legend"><span><i style="background:color-mix(in oklab, var(--color-mint) 55%, transparent)"></i>放假（含週末）</span><span><i style="background:var(--color-mint)"></i>節日與補假</span><span><i style="box-shadow:inset 0 0 0 2px var(--color-accent-3)"></i>補班日</span></p>
     </section>
 

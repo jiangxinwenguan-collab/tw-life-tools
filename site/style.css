@@ -211,6 +211,28 @@ tr.is-best td { background: color-mix(in oklab, var(--color-mint) 45%, transpare
 .cal__d--name { background: var(--color-mint); font-weight: 600; color: var(--color-ink); }
 .cal__d--makeup { box-shadow: inset 0 0 0 2px var(--color-accent-3); font-weight: 600; }
 .cal__legend { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); align-items: center; }
+.cal__mbtn { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.cal__mbtn:hover { text-decoration: none; }
+
+/* 月檢視（像手機行事曆） */
+.calbar { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-md); }
+button.linkchip { border: 0; cursor: pointer; font-family: var(--font-body); }
+button.linkchip:disabled { opacity: 0.55; cursor: not-allowed; }
+.mv__head { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm); }
+.mv__head h3 { font-size: var(--text-lg); min-width: 9em; text-align: center; }
+.cal__grid--big { gap: var(--space-2xs); max-width: 40rem; }
+.cal__d--big {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  min-height: 56px; padding: var(--space-2xs) 0;
+  border: 0; background: none; font: inherit; cursor: pointer; border-radius: 10px;
+  color: var(--color-ink-2);
+}
+.cal__d--big small { font-size: 0.65rem; line-height: 1.2; color: var(--color-mint-deep); font-weight: 600; overflow-wrap: anywhere; padding: 0 1px; }
+.cal__d--big.cal__d--makeup small { color: var(--color-accent-3); }
+.cal__d--big.cal__d--off { background: color-mix(in oklab, var(--color-mint) 55%, transparent); color: var(--color-ink); }
+.cal__d--big.cal__d--name { background: var(--color-mint); color: var(--color-ink); }
+.cal__d--today { box-shadow: inset 0 0 0 2px var(--color-accent-2); }
+.cal__d--sel { outline: 2px solid var(--color-ink); outline-offset: 1px; }
 .cal__legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: var(--space-2xs); vertical-align: -2px; font-style: normal; }
 
 /* ── 導覽：兩層下拉（details） ── */
