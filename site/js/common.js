@@ -94,6 +94,29 @@
       .reduce((n, a) => n + a.items.length, 0);
   }
 
+  // 首頁迷你月曆（本月，紅字假日）
+  const mini = el.querySelector("[data-mini-cal]");
+  if (mini && W.DATA_HOLIDAYS) {
+    const y = today.getFullYear(), m = today.getMonth() + 1;
+    const days = (W.DATA_HOLIDAYS.years[String(y)] || []);
+    const byDate = {};
+    for (const d of days) byDate[d.d] = d;
+    const pad2 = n => String(n).padStart(2, "0");
+    const first = new Date(y, m - 1, 1).getDay();
+    const nDays = new Date(y, m, 0).getDate();
+    let cells = ["日", "一", "二", "三", "四", "五", "六"].map(w => `<span class="wd">${w}</span>`).join("");
+    cells += '<span class="cal__d"></span>'.repeat(first);
+    for (let dd = 1; dd <= nDays; dd++) {
+      const key = String(y) + pad2(m) + pad2(dd);
+      const d = byDate[key];
+      let cls = "cal__d";
+      if (d && d.off) cls += d.n ? " cal__d--name" : " cal__d--off";
+      if (dd === today.getDate()) cls += " cal__d--today";
+      cells += `<span class="${cls}">${dd}</span>`;
+    }
+    mini.innerHTML = `<span class="cell__minical-title">${m} 月</span><span class="cal__grid">${cells}</span>`;
+  }
+
   // 下個連假（3天以上）
   if (W.DATA_HOLIDAYS) {
     const all = Object.values(W.DATA_HOLIDAYS.years).flat();
