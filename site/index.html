@@ -25,13 +25,8 @@
           <a href="oil.html">油價</a>
         </div>
       </details>
-      <details class="nav__menu">
-        <summary>出遊</summary>
-        <div class="nav__drop">
-          <a href="holidays.html">連假攻略</a>
-          <a href="flights.html">機票促銷</a>
-        </div>
-      </details>
+      <a href="holidays.html">行事曆</a>
+      <a href="flights.html">機票促銷</a>
     </div>
   </div>
 </nav>
@@ -57,21 +52,14 @@
       </a>
     </div>
 
-    <h2 class="board__group">出遊</h2>
-    <div class="board board--travel">
+    <h2 class="board__group">行事曆</h2>
+    <div class="board board--cal">
       <a class="cell cell--hol" href="holidays.html">
         <span class="cell__label">距離下個連假</span>
         <span class="cell__fig"><span data-holiday-days>…</span><small> 天</small></span>
         <span class="cell__meta" data-holiday-name></span>
         <span class="cell__minical" data-mini-cal aria-hidden="true"></span>
         <span class="cell__go">行事曆、連假與請假建議</span>
-      </a>
-
-      <a class="cell cell--flight" href="flights.html">
-        <span class="cell__label">機票促銷整理</span>
-        <span class="cell__fig"><span data-promo-count>…</span><small> 則</small></span>
-        <span class="cell__meta">官網促銷標題轉述，附連結；不是即時票價。</span>
-        <span class="cell__go">看各家促銷</span>
       </a>
 
       <div class="cell cell--title tblock">
@@ -82,6 +70,17 @@
         <p class="num">資料抓取 2026-12-01。實際費率與日期以各機關公告為準；個人作品，不隸屬任何機關。</p>
       </div>
     </div>
+
+    <h2 class="board__group">機票</h2>
+    <div class="board board--fl">
+      <a class="cell cell--flight" href="flights.html">
+        <span class="cell__label">機票促銷整理</span>
+        <span class="cell__fig"><span data-promo-count>…</span><small> 則</small></span>
+        <span class="cell__meta">官網促銷標題轉述，附連結；不是即時票價。</span>
+        <span class="cell__go">看各家促銷</span>
+      </a>
+    </div>
+    
     <noscript><p class="result-note">數字需要 JavaScript 才會顯示；入口不受影響。</p></noscript>
     </div>
   </div>

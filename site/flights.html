@@ -25,13 +25,8 @@
           <a href="oil.html">油價</a>
         </div>
       </details>
-      <details class="nav__menu">
-        <summary class="is-active">出遊</summary>
-        <div class="nav__drop">
-          <a href="holidays.html">連假攻略</a>
-          <a href="flights.html" aria-current="page">機票促銷</a>
-        </div>
-      </details>
+      <a href="holidays.html">行事曆</a>
+      <a href="flights.html" aria-current="page">機票促銷</a>
     </div>
   </div>
 </nav>
@@ -41,7 +36,11 @@
     <h1>機票促銷</h1>
     <p class="lead">台灣出發的航空促銷<mark>標題整理</mark>，每則附官網連結。這裡是轉述、不是即時報價，<strong>價格與條件一律以官網為準</strong>。<span class="num" id="fetched-at"></span></p>
 
-    <div id="promo-list"></div>
+    <form id="air-filter" aria-label="航空公司篩選">
+      <div class="keys" role="radiogroup" aria-label="航空公司" id="air-keys"></div>
+    </form>
+
+    <div class="promo-grid" id="promo-list"></div>
 
     <section aria-label="自動抓不到的航空">
       <h2>這幾家請直接看官網</h2>
