@@ -69,6 +69,7 @@ mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); co
 .board.board--title { grid-template-columns: 1fr; margin-top: var(--space-2xl); }
 .board--title .cell--title { grid-area: auto; }
 .board.board--fl { grid-template-columns: 1fr; }
+.board--fl .cell--flight { grid-area: auto; }
 .board--fl .cell { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-md); min-height: 0; }
 .board--fl .cell__go { margin-top: 0; margin-left: auto; }
 .cell {
