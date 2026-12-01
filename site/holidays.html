@@ -56,7 +56,9 @@
           <label class="key"><input type="radio" name="calview" value="year"><span>整年</span></label>
         </div>
         <button type="button" class="linkchip" id="btn-today">今天</button>
-        <button type="button" class="linkchip" id="btn-ics">把假期加進手機行事曆（.ics）</button>
+        <a class="linkchip" href="webcal://jiangxinwenguan-collab.github.io/tw-life-tools/holidays.ics">iPhone 訂閱假期</a>
+        <a class="linkchip" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fjiangxinwenguan-collab.github.io%2Ftw-life-tools%2Fholidays.ics">Google 日曆訂閱（Android）</a>
+        <a class="linkchip" href="holidays.ics" download>下載 .ics 檔</a>
       </div>
       <div id="month-view">
         <div class="mv__head">
@@ -68,7 +70,7 @@
         <p class="result-note" id="day-detail" aria-live="polite"></p>
       </div>
       <div class="cal" id="cal" hidden></div>
-      <p class="cal__legend"><span><i style="background:color-mix(in oklab, var(--color-mint) 55%, transparent)"></i>放假（含週末）</span><span><i style="background:var(--color-mint)"></i>節日與補假</span><span><i style="box-shadow:inset 0 0 0 2px var(--color-accent-3)"></i>補班日</span></p>
+      <p class="cal__legend"><span><i style="background:transparent;box-shadow:inset 0 0 0 2px var(--color-error)"></i><span style="color:var(--color-error);font-weight:600">紅字</span>＝放假（節日粗體）</span><span><i style="box-shadow:inset 0 0 0 2px var(--color-accent-3)"></i>補班日</span></p>
     </section>
 
     <section aria-label="連假清單">

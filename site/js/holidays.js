@@ -136,41 +136,23 @@
         if (key === TODAY) cls += " cal__d--today";
         cells += `<span class="${cls}"${tip ? ` title="${tip}"` : ""}>${dd}</span>`;
       }
-      html += `<div class="cal__month"><h3><button type="button" class="cal__mbtn" data-month="${m}" data-year="${year}">${m} 月</button></h3><div class="cal__grid">${cells}</div></div>`;
+      // 這個月的假期清單（同名連續日合併成「起–迄 名稱」）
+      const monthDays = D.years[year].filter(d => Number(d.d.slice(4, 6)) === m && d.off && d.n);
+      const groups = [];
+      for (const d of monthDays) {
+        const g = groups[groups.length - 1];
+        if (g && g.n === d.n && Number(d.d) === Number(g.end) + 1) g.end = d.d;
+        else groups.push({ n: d.n, start: d.d, end: d.d });
+      }
+      const listHtml = groups.length
+        ? `<ul class="cal__list">${groups.map(g => `<li><span class="num">${window.fmtDate(g.start)}${g.end !== g.start ? "–" + window.fmtDate(g.end) : ""}</span>　${g.n}</li>`).join("")}</ul>`
+        : "";
+      html += `<div class="cal__month"><h3><button type="button" class="cal__mbtn" data-month="${m}" data-year="${year}">${m} 月</button></h3><div class="cal__grid">${cells}</div>${listHtml}</div>`;
     }
     calEl.innerHTML = html;
   }
 
-  // ── .ics 匯出：節日、補假與補班日（連續同名合併成一個事件） ──
-  function buildIcs() {
-    const evs = [];
-    let i = 0;
-    while (i < ALL.length) {
-      const d = ALL[i];
-      const info = dayInfo(d.d);
-      let name = null;
-      if (info && info.off && info.name) name = info.name;
-      else if (info && info.makeup) name = "補班日（要上班）";
-      if (!name) { i++; continue; }
-      let j = i;
-      while (j + 1 < ALL.length) {
-        const n2 = ALL[j + 1];
-        const i2 = dayInfo(n2.d);
-        const name2 = i2 && i2.off && i2.name ? i2.name : (i2 && i2.makeup ? "補班日（要上班）" : null);
-        if (name2 !== name) break;
-        j++;
-      }
-      const startD = ALL[i].d;
-      const endD = ALL[j].d;
-      const end = new Date(endD.slice(0, 4), endD.slice(4, 6) - 1, Number(endD.slice(6, 8)) + 1);
-      const endKey = end.getFullYear() + pad2(end.getMonth() + 1) + pad2(end.getDate());
-      evs.push(["BEGIN:VEVENT", `UID:${startD}-holiday@jing-da-xi-suan`, `DTSTART;VALUE=DATE:${startD}`,
-        `DTEND;VALUE=DATE:${endKey}`, `SUMMARY:${name}`, "END:VEVENT"].join("\r\n"));
-      i = j + 1;
-    }
-    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jing-da-xi-suan//holidays//ZH",
-      `X-WR-CALNAME:台灣國定假日 ${YEARS.join("-")}`, evs.join("\r\n"), "END:VCALENDAR"].join("\r\n");
-  }
+  // 假期 .ics 檔由 tools/build_ics.mjs 產生成靜態的 site/holidays.ics，訂閱連結在 HTML 裡。
 
   // ── 連假清單 ──
   const list = $("#streak-list");
@@ -229,15 +211,6 @@
     document.querySelector('input[name="calview"][value="month"]').checked = true;
     refresh();
   });
-  $("#btn-ics").addEventListener("click", () => {
-    const blob = new Blob([buildIcs()], { type: "text/calendar;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "台灣國定假日-" + YEARS.join("-") + ".ics";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
-
   renderList(yearSel());
   refresh();
 })();
