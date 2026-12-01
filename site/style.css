@@ -316,7 +316,7 @@ button.linkchip:disabled { opacity: 0.55; cursor: not-allowed; }
 .todo-form select { width: auto; height: 44px; }
 .key--dot span { min-height: 0; width: 26px; height: 26px; padding: 0; border-radius: var(--radius-pill); background: var(--grain), var(--fibre), var(--c); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 15%, transparent); justify-content: center; }
 .key--dot input:checked + span { background: var(--grain), var(--fibre), var(--c); box-shadow: 0 0 0 2px var(--color-card), 0 0 0 4px var(--color-ink); }
-.cal__todos { display: flex; gap: 2px; justify-content: center; margin-top: 1px; }
+.cal__todos { display: flex; gap: var(--space-3xs); justify-content: center; margin-top: 1px; }
 .cal__todos i { width: 5px; height: 5px; border-radius: var(--radius-pill); }
 
 /* ── 圖表 ── */
