@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>油價｜精打細算</title>
+<meta name="description" content="中油本週牌價與近兩年走勢：92、95、98 無鉛汽油與超級柴油，每公升價格一次看。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁">精打細算</a>
+    <div class="nav__links">
+      <a href="electricity.html">用電</a>
+      <a href="holidays.html">連假攻略</a>
+      <a href="oil.html" aria-current="page">油價</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>油價</h1>
+    <p class="lead">中油自營站牌價。<span id="effective" class="num"></span></p>
+
+    <section aria-label="本週牌價">
+      <div class="today__grid" id="price-grid"></div>
+    </section>
+
+    <section aria-label="走勢">
+      <h2>近兩年走勢（元/公升）</h2>
+      <form id="series-form">
+        <div class="keys" role="radiogroup" aria-label="油品">
+          <label class="key"><input type="radio" name="series" value="92"><span>92</span></label>
+          <label class="key"><input type="radio" name="series" value="95" checked><span>95</span></label>
+          <label class="key"><input type="radio" name="series" value="98"><span>98</span></label>
+          <label class="key"><input type="radio" name="series" value="diesel"><span>超級柴油</span></label>
+        </div>
+      </form>
+      <div class="chart-wrap" id="chart"></div>
+      <p class="result-note" id="chart-note"></p>
+    </section>
+
+    <section aria-label="最近調價">
+      <h2>最近 10 次價格變動</h2>
+      <div class="table-scroll">
+        <table id="recent-table">
+          <thead><tr><th>生效日</th><th class="num">92</th><th class="num">95</th><th class="num">98</th><th class="num">超級柴油</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="result-note">牌價每週一生效；表裡只列「有變動」的週。中油不預告下週價格，本站也不做預測。</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>資料來源：台灣中油「主產品牌價」與歷史牌價開放資料，依<a href="https://data.gov.tw/license">政府資料開放授權條款（第1版）</a>釋出。資料抓取日 2026-12-01；最新牌價以中油公告為準。</p>
+  </div>
+</footer>
+
+<script src="data/oil.js"></script>
+<script src="js/common.js"></script>
+<script src="js/oil.js"></script>
+</body>
+</html>

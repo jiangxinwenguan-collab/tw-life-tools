@@ -1,0 +1,94 @@
+/* 共用：日期工具與首頁「今天的數字」 */
+(function () {
+  "use strict";
+
+  const W = window;
+
+  // 夏月：6/1–9/30（台電表燈電價表的夏月定義；見 data/來源.md）
+  W.isSummer = function (d) {
+    const m = d.getMonth() + 1;
+    return m >= 6 && m <= 9;
+  };
+
+  W.fmtDate = function (s) { // "20261225" → "12/25"
+    return Number(s.slice(4, 6)) + "/" + Number(s.slice(6, 8));
+  };
+
+  W.fmtMoney = function (n) {
+    return n.toLocaleString("zh-TW", { maximumFractionDigits: 0 });
+  };
+
+  // 從辦公日曆找出連續放假區段（off=true 的連續日）
+  W.findStreaks = function (days, minLen) {
+    const out = [];
+    let run = [];
+    for (const d of days) {
+      if (d.off) { run.push(d); continue; }
+      if (run.length >= minLen) out.push(run);
+      run = [];
+    }
+    if (run.length >= minLen) out.push(run);
+    return out;
+  };
+
+  W.streakName = function (run) {
+    const names = run.map(d => d.n).filter(n => n && n !== "補假");
+    return names.length ? Array.from(new Set(names)).join("、") : "週末";
+  };
+
+  // 首頁「今天的數字」
+  const el = document.querySelector("[data-today]");
+  if (!el) return;
+
+  const today = new Date();
+  const ymd = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+
+  // 油價走勢小圖（近一年，白線）
+  const sparkEl = el.querySelector("[data-spark]");
+  if (sparkEl && W.DATA_OIL && W.DATA_OIL.history && W.DATA_OIL.history["95"]) {
+    const data = W.DATA_OIL.history["95"].slice(-52);
+    const ys = data.map(d => d[1]);
+    const lo = Math.min(...ys), hi = Math.max(...ys), span = (hi - lo) || 1;
+    const Wd = 600, Hd = 56, pad = 4;
+    const pts = data.map((d, i) =>
+      (pad + i / (data.length - 1) * (Wd - 2 * pad)).toFixed(1) + "," +
+      (pad + (1 - (d[1] - lo) / span) * (Hd - 2 * pad)).toFixed(1)).join(" ");
+    sparkEl.innerHTML = '<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" preserveAspectRatio="none" role="img" aria-label="95 無鉛近一年走勢">' +
+      '<polyline points="' + pts + '" fill="none" stroke="var(--color-accent-2)" stroke-width="2"/></svg>';
+  }
+
+  // 油價
+  if (W.DATA_OIL) {
+    const o = W.DATA_OIL;
+    el.querySelector("[data-oil-92]").textContent = o.current["92"].toFixed(1);
+    el.querySelector("[data-oil-95]").textContent = o.current["95"].toFixed(1);
+    el.querySelector("[data-oil-diesel]").textContent = o.current.diesel.toFixed(1);
+    const r = o.effective_roc; // 例 "1151130"
+    el.querySelector("[data-oil-date]").textContent =
+      "牌價生效 " + (Number(r.slice(0, 3)) + 1911) + "/" + Number(r.slice(3, 5)) + "/" + Number(r.slice(5, 7));
+  }
+
+  // 電價季節
+  const summer = W.isSummer(today);
+  el.querySelector("[data-season]").textContent = summer ? "夏月費率" : "非夏月費率";
+  el.querySelector("[data-season-note]").textContent = summer
+    ? "夏月（6/1–9/30）各級距單價較高"
+    : "10/1–5/31 適用非夏月單價";
+
+  // 下個連假（3天以上）
+  if (W.DATA_HOLIDAYS) {
+    const all = Object.values(W.DATA_HOLIDAYS.years).flat();
+    const streaks = W.findStreaks(all, 3).filter(run => Number(run[0].d) > ymd);
+    if (streaks.length) {
+      const next = streaks[0];
+      const start = next[0].d;
+      const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const diffDays = Math.round((new Date(start.slice(0, 4), start.slice(4, 6) - 1, start.slice(6, 8)) - todayMid) / 864e5);
+      el.querySelector("[data-holiday-days]").textContent = diffDays;
+      el.querySelector("[data-holiday-name]").textContent =
+        W.streakName(next) + " " + W.fmtDate(next[0].d) + "–" + W.fmtDate(next[next.length - 1].d) + "，放 " + next.length + " 天";
+    } else {
+      el.querySelector("[data-holiday-name]").textContent = "資料涵蓋年份內已無連假";
+    }
+  }
+})();

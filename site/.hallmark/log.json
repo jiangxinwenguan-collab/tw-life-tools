@@ -1,0 +1,80 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "hum",
+  "axes": "light/rounded-sans/chromatic-yellow",
+  "hero": "mosaic of tinted paper sheets",
+  "nav": "torn paper strip",
+  "footer": "torn strip",
+  "imagery": "none, data only",
+  "photos": [],
+  "entry": "redesign 3: lively multi-colour, merged power page, flight cell pending",
+  "fingerprint": "tw-life-tools v3 hum",
+  "sections": [
+   "board",
+   "power tabs",
+   "streak mint bars",
+   "oil chart"
+  ],
+  "signature": "tinted paper board",
+  "waived": [],
+  "prompt": "生動多色、合併用電、加機票",
+  "date": "2026-12-01",
+  "mode": "build"
+ },
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "blueprint",
+  "axes": "mid/geometric-sans/neutral",
+  "hero": "today title-block cells",
+  "nav": "keylined top bar",
+  "footer": "title block",
+  "imagery": "none, data only",
+  "photos": [],
+  "entry": "full reskin, user said previous look too AI",
+  "fingerprint": "tw-life-tools v2 blueprint",
+  "sections": [
+   "today cells",
+   "numbered register",
+   "title-block forms",
+   "registers",
+   "dimension streaks",
+   "graph-paper chart"
+  ],
+  "signature": "holidays as dimension strings",
+  "waived": [],
+  "prompt": "重新設計：要像印刷行情表/工程圖",
+  "date": "2026-12-01",
+  "mode": "build"
+ },
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "dose",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "today-numbers tray",
+  "nav": "top bar",
+  "footer": "attribution mast",
+  "imagery": "none, data only",
+  "photos": [],
+  "entry": "home + 4 tool screens",
+  "fingerprint": "tw-life-tools v1",
+  "sections": [
+   "today tray",
+   "tool list",
+   "calculator",
+   "registry table",
+   "streaks",
+   "oil chart"
+  ],
+  "signature": "today-numbers tray",
+  "waived": [
+   "22"
+  ],
+  "prompt": "台灣生活查詢工具站",
+  "date": "2026-12-01",
+  "mode": "build"
+ }
+]

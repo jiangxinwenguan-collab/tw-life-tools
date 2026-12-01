@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用電｜精打細算</title>
+<meta name="description" content="電的事一頁搞定：試算台電累進電價與時間電價一年各多少錢，再查能源署 14,486 筆家電能效登錄，估每台的年電費。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁">精打細算</a>
+    <div class="nav__links">
+      <a href="electricity.html" aria-current="page">用電</a>
+      <a href="holidays.html">連假攻略</a>
+      <a href="oil.html">油價</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>用電</h1>
+    <p class="lead">電的事放同一頁：先算<mark>家裡的電費</mark>，再查<mark>買哪台家電省電</mark>。費率用台電 2025-10-01 起實施的電價表。</p>
+
+    <form id="mode-form" aria-label="功能切換">
+      <div class="keys" role="radiogroup" aria-label="功能">
+        <label class="key"><input type="radio" name="mode" value="calc" checked><span>電費試算</span></label>
+        <label class="key"><input type="radio" name="mode" value="appliance"><span>家電查詢</span></label>
+      </div>
+    </form>
+
+    <div id="mode-calc">
+      <div class="split" style="margin-top:var(--space-lg)">
+        <div class="split__out">
+          <div class="bigrow" id="bigrow" aria-label="一年合計"></div>
+
+          <section aria-label="試算結果">
+            <h2>一年估算</h2>
+            <div class="table-scroll">
+              <table id="result-table">
+                <thead>
+                  <tr><th>方案</th><th class="num">夏月每月約</th><th class="num">非夏月每月約</th><th class="num">一年合計約</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="result-note" id="result-note"></p>
+            <p class="result-note">估算假設每月用同樣的度數；夏月（6/1 到 9/30）4 個月、非夏月 8 個月。時間電價要向台電申請才適用；實際金額以台電帳單為準，未含公共設施分攤與節電獎勵。</p>
+          </section>
+
+          <section aria-label="累進級距表">
+            <h2>累進電價級距（住宅用，元/度）</h2>
+            <div class="table-scroll">
+              <table id="tier-table">
+                <thead><tr><th>每月度數</th><th class="num">夏月</th><th class="num">非夏月</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="result-note">每一級距只對超出的部分計價，例如用 350 度，前 120 度算第一級，121 到 330 度算第二級，331 到 350 度算第三級。</p>
+          </section>
+        </div>
+
+        <form class="split__in" id="calc-form" aria-label="輸入條件">
+          <div class="fields">
+            <div class="field">
+              <label for="kwh">每月用電度數</label>
+              <input type="number" id="kwh" name="kwh" inputmode="numeric" min="1" max="20000" step="1" value="350" autocomplete="off">
+              <p class="hint">帳單是兩個月一期的話，除以 2。</p>
+            </div>
+            <div class="field">
+              <label for="offpeak">離峰用電占比（%）</label>
+              <input type="number" id="offpeak" name="offpeak" inputmode="numeric" min="0" max="100" step="5" value="40" autocomplete="off">
+              <p class="hint">深夜、清晨與週末的用電比例。假設值，可調整。</p>
+            </div>
+            <div class="field">
+              <label for="evening">夏月傍晚（16 到 22 時）占比（%）</label>
+              <input type="number" id="evening" name="evening" inputmode="numeric" min="0" max="100" step="5" value="15" autocomplete="off">
+              <p class="hint">只影響三段式。假設值，可調整。</p>
+            </div>
+          </div>
+          <p class="hint" id="form-error" role="alert"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="mode-appliance" hidden>
+      <div class="split" style="margin-top:var(--space-lg)">
+        <section class="split__out" aria-label="查詢結果">
+          <h2 id="result-title" style="margin-top:0">結果</h2>
+          <div class="table-scroll">
+            <table id="list-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="result-note" id="list-note"></p>
+          <p class="result-note" id="method-note"></p>
+        </section>
+
+        <form class="split__in" id="search-form" aria-label="查詢條件">
+          <fieldset class="field" style="border:0;padding:0;margin:0 0 var(--space-md)">
+            <legend style="font-size:var(--text-sm);font-weight:500;color:var(--color-ink-2);padding:0;margin-bottom:var(--space-2xs)">產品類別</legend>
+            <div class="keys" role="radiogroup" aria-label="產品類別">
+              <label class="key"><input type="radio" name="cat" value="ac" checked><span>冷氣</span></label>
+              <label class="key"><input type="radio" name="cat" value="fridge"><span>電冰箱</span></label>
+              <label class="key"><input type="radio" name="cat" value="dehumidifier"><span>除濕機</span></label>
+            </div>
+          </fieldset>
+          <div class="fields">
+            <div class="field">
+              <label for="q">型號或公司</label>
+              <input type="search" id="q" name="q" placeholder="例：CU-UJ22 或 松下" autocomplete="off">
+              <p class="hint">資料裡只有公司全名，沒有品牌欄。</p>
+            </div>
+            <div class="field" id="hours-field">
+              <label for="hours">每年使用時數</label>
+              <input type="number" id="hours" name="hours" inputmode="numeric" min="1" max="8760" step="100" value="1200" autocomplete="off">
+              <p class="hint">假設值，只影響電費估算欄。</p>
+            </div>
+            <div class="field">
+              <label for="tariff">每度電價（元）</label>
+              <input type="number" id="tariff" name="tariff" inputmode="decimal" min="0.1" max="15" step="0.1" value="4" autocomplete="off">
+              <p class="hint">假設值；自家級距看上面的電費試算。</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>資料來源：台灣電力公司「各類電價表」（2025-10-01 實施）、經濟部能源署「能源效率分級標示」登錄資料（冷氣 11,972 筆、電冰箱 1,802 筆、除濕機 712 筆），取自政府資料開放平臺與機關開放資料，依<a href="https://data.gov.tw/license">政府資料開放授權條款（第1版）</a>釋出。資料抓取日 2026-12-01；費率以台電公告為準，耗電與電費為估算。</p>
+  </div>
+</footer>
+
+<script src="data/electricity.js"></script>
+<script src="data/appliances.js"></script>
+<script src="js/common.js"></script>
+<script src="js/electricity.js"></script>
+<script src="js/appliances.js"></script>
+</body>
+</html>

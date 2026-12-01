@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精打細算｜台灣生活查詢工具</title>
+<meta name="description" content="免註冊、無廣告的台灣生活查詢工具：用電試算與家電比較、連假請假攻略、油價查詢，資料全部來自官方開放資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁">精打細算</a>
+    <div class="nav__links">
+      <a href="electricity.html">用電</a>
+      <a href="holidays.html">連假攻略</a>
+      <a href="oil.html">油價</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="board" data-today>
+      <a class="cell cell--oil" href="oil.html">
+        <span class="cell__label">今日油價，95 無鉛（元/公升）</span>
+        <span class="cell__fig"><span data-oil-95>…</span><small> 元</small></span>
+        <span class="cell__spark" data-spark aria-hidden="true"></span>
+        <span class="cell__meta num">92 <span data-oil-92>…</span>，柴油 <span data-oil-diesel>…</span>　<span data-oil-date></span></span>
+        <span class="cell__go">本週牌價與兩年走勢</span>
+      </a>
+
+      <a class="cell cell--hol" href="holidays.html">
+        <span class="cell__label">距離下個連假</span>
+        <span class="cell__fig"><span data-holiday-days>…</span><small> 天</small></span>
+        <span class="cell__meta" data-holiday-name></span>
+        <span class="cell__go">整年連假與請假建議</span>
+      </a>
+
+      <a class="cell cell--elec" href="electricity.html">
+        <span class="cell__label">用電，本期是</span>
+        <span class="cell__fig" data-season style="font-size:clamp(1.7rem,3.2vw,2.4rem)">…</span>
+        <span class="cell__meta" data-season-note></span>
+        <span class="cell__go">試算電費，查 14,486 筆家電能效</span>
+      </a>
+
+      <div class="cell cell--flight">
+        <span class="cell__label">機票</span>
+        <span class="cell__fig" style="font-size:clamp(1.7rem,3.2vw,2.4rem)">籌備中</span>
+        <span class="cell__meta">票價資料來源還在確認，確定前不放數字。</span>
+      </div>
+
+      <div class="cell cell--title tblock">
+        <h1>精打細算</h1>
+        <p>免註冊、無廣告的台灣生活查詢工具。用電、連假、油價，資料全部來自官方開放資料。</p>
+        <span class="tblock__rule"></span>
+        <p>資料來源：台灣電力公司「各類電價表」、經濟部能源署「能源效率分級標示登錄資訊」、行政院人事行政總處「政府行政機關辦公日曆表」、台灣中油「主產品牌價」，依<a href="https://data.gov.tw/license">政府資料開放授權條款（第1版）</a>釋出。</p>
+        <p class="num">資料抓取 2026-12-01。實際費率與日期以各機關公告為準；個人作品，不隸屬任何機關。</p>
+      </div>
+      <noscript><p class="result-note" style="grid-column:1/-1">數字需要 JavaScript 才會顯示；入口不受影響。</p></noscript>
+    </div>
+  </div>
+</main>
+
+<script src="data/oil.js"></script>
+<script src="data/holidays.js"></script>
+<script src="js/common.js"></script>
+</body>
+</html>
