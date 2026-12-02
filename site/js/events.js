@@ -40,6 +40,12 @@
   $("#weekend-list").innerHTML = D.weekend.length ? D.weekend.map(evItem).join("")
     : '<li class="result-note" style="padding:var(--space-2xs) 0">這兩個週末沒有收錄到大型活動。</li>';
 
+  const newsItem = n => `
+    <li class="todo-item"><span style="flex:1;overflow-wrap:anywhere">${esc(n.title)}<small class="tagchip">${esc(n.source)}</small></span>
+    <a class="linkchip" href="${safeUrl(n.url)}" style="font-size:var(--text-xs)">看報導</a></li>`;
+  $("#life-list").innerHTML = (D.lifeNews || []).length ? D.lifeNews.map(newsItem).join("")
+    : '<li class="result-note" style="padding:var(--space-2xs) 0">這幾天的新聞沒有停水停電、漲價類的民生消息。</li>';
+
   $("#market-list").innerHTML = (D.marketNews || []).length ? D.marketNews.map(n => `
     <li class="todo-item"><span style="flex:1;overflow-wrap:anywhere">${esc(n.title)}<small class="tagchip">${esc(n.source)}</small></span>
     <a class="linkchip" href="${safeUrl(n.url)}" style="font-size:var(--text-xs)">看報導</a></li>`).join("")

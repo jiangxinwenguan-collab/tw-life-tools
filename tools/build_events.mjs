@@ -111,6 +111,15 @@ for (const n of newsPool) {
   marketNews.push(n);
 }
 
+// 4) 民生快訊：同一批新聞 RSS，用民生關鍵字過濾（停水停電、油電價、停班停課、保費工資、商品召回）
+const LIFE_RE = /停水|停電|限水|復電|復水|油價|電價|水價|瓦斯|天然氣|電費|水費|漲價|調漲|凍漲|降價|停班|停課|補班|補假|颱風|健保|勞保|勞退|基本工資|最低工資|召回/;
+const lifeNews = [];
+for (const n of newsPool) {
+  if (!LIFE_RE.test(n.title)) continue;
+  if (lifeNews.some(x => x.title === n.title)) continue;
+  lifeNews.push(n);
+}
+
 const out = {
   updated: new Date().toISOString().slice(0, 16).replace("T", " "),
   source: "文化部藝文活動資訊開放資料（cloud.culture.tw），內容以主辦單位公告為準",
@@ -118,7 +127,8 @@ const out = {
   kids: kids.slice(0, 80),
   weekend: weekend.slice(0, 80),
   marketNews: marketNews.slice(0, 20),
+  lifeNews: lifeNews.slice(0, 15),
 };
 writeFileSync(join(ROOT, "site", "data", "events.js"), "window.DATA_EVENTS=" + JSON.stringify(out) + ";", "utf-8");
 writeFileSync(join(ROOT, "data", "events.json"), JSON.stringify(out, null, 1), "utf-8");
-console.log(`written: 親子 ${kids.length} 筆、週末 ${weekend.length} 筆、市集報導 ${marketNews.length} 筆（全部 ${all.length}）`);
+console.log(`written: 親子 ${kids.length} 筆、週末 ${weekend.length} 筆、市集報導 ${marketNews.length} 筆、民生快訊 ${lifeNews.length} 筆（全部 ${all.length}）`);
