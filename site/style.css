@@ -569,6 +569,7 @@ body[data-page="events"] { --tint: var(--color-accent); }
 body[data-page="wanted"] { --tint: var(--color-kraft); }
 body[data-page="photos"] { --tint: var(--color-sugar); }
 body[data-page="family"] { --tint: var(--color-hill-1); }
+body[data-page="cloud"] { --tint: var(--color-sugar); }
 
 /* ── 活動快報：一筆一段，標題獨立一行，動作靠一排 ── */
 .ev { padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雲端備份｜精打細算</title>
+<meta name="description" content="把記帳、待去清單、行事曆待辦與照片備份到站主提供的雲端空間；要有通行碼才能用。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chocolate+Classical+Sans&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="7" fill="%23242634"/><circle cx="8.3" cy="8.3" r="3.1" fill="%23c3dcef"/><circle cx="15.7" cy="8.3" r="3.1" fill="%23f5d449"/><circle cx="8.3" cy="15.7" r="3.1" fill="%2390e0ae"/><circle cx="15.7" cy="15.7" r="3.1" fill="%23f59a8c"/></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#242634">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="精打細算">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cloud" data-tint>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="7" fill="var(--color-ink)"/><circle cx="8.3" cy="8.3" r="3.1" fill="var(--color-sugar)"/><circle cx="15.7" cy="8.3" r="3.1" fill="var(--color-accent)"/><circle cx="8.3" cy="15.7" r="3.1" fill="var(--color-mint)"/><circle cx="15.7" cy="15.7" r="3.1" fill="var(--color-accent-3)"/></svg><span>精打細算</span></a>
+    <div class="nav__links">
+      <a href="holidays.html">行事曆</a>
+      <a href="money.html">記帳</a>
+      <a href="events.html">活動</a>
+      <a href="flights.html">機票促銷</a>
+      <a href="wanted.html">待去清單</a>
+      <details class="nav__menu">
+        <summary>民生資訊</summary>
+        <div class="nav__drop">
+          <a href="electricity.html">用電</a>
+          <a href="oil.html">油價</a>
+          <a href="exchange.html">匯率</a>
+          <a href="salary.html">薪資實領</a>
+          <a href="photos.html">照片整理</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>雲端備份</h1>
+    <p class="lead">把這台裝置上的<mark>記帳、待去清單、行事曆待辦</mark>和<mark>照片</mark>，備份到站主提供的雲端空間。要先跟站主拿「後端網址」和「通行碼」才能用。</p>
+
+    <section aria-label="連線設定">
+      <h2>連線設定</h2>
+      <div class="fields" style="max-width:48rem">
+        <div class="field"><label for="c-url">後端網址</label><input type="text" id="c-url" placeholder="https://script.google.com/…/exec" autocomplete="off"></div>
+        <div class="field"><label for="c-token">通行碼</label><input type="text" id="c-token" autocomplete="off"></div>
+        <div class="field"><label for="c-name">你的名字</label><input type="text" id="c-name" maxlength="20" placeholder="例：爸爸" autocomplete="off"><p class="hint">雲端上會用這個名字放你的資料夾，家人各取各的。</p></div>
+      </div>
+      <p class="result-note">設定只存在這台裝置。上傳的東西會進站主的雲端硬碟，站主看得到；不想給站主看到的就別傳。</p>
+    </section>
+
+    <section aria-label="資料備份">
+      <h2>資料備份</h2>
+      <div class="calbar">
+        <button type="button" class="linkchip" id="c-backup">備份到雲端</button>
+        <button type="button" class="linkchip" id="c-restore">從雲端還原</button>
+        <button type="button" class="linkchip" id="c-list">看雲端上有什麼</button>
+      </div>
+      <p class="result-note">「從雲端還原」會用雲端最新備份<strong>取代</strong>這台裝置現有的資料，無法復原。</p>
+    </section>
+
+    <section aria-label="照片備份">
+      <h2>照片備份</h2>
+      <label class="linkchip" for="c-photos" style="cursor:pointer">選照片上傳</label>
+      <input type="file" id="c-photos" accept="image/*" multiple hidden>
+      <p class="result-note">單張上限 20MB，一天全部人加起來上限 500MB；大量照片分幾天傳。</p>
+    </section>
+
+    <p class="result-note" id="c-status" aria-live="polite"></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>備份存進站主的 Google 雲端硬碟（只動「精打細算備份」資料夾）。通行碼請不要公開貼出來。</p>
+  </div>
+</footer>
+
+<script src="js/cloud.js"></script>
+<script src="js/tabbar.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

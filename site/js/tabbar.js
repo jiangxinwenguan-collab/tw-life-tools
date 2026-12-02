@@ -20,7 +20,8 @@
     exchange: S + '<path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
     salary: S + '<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>',
     photos: S + '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 18 10 13l3 3 3.5-3.5 3 3"/></svg>',
-    family: S + '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.4a4.6 4.6 0 0 1 5 4.6"/></svg>'
+    family: S + '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.4a4.6 4.6 0 0 1 5 4.6"/></svg>',
+    cloud: S + '<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.6 3.8 3.8 0 0 1 17.2 16M12 20v-7M9.5 15.5 12 13l2.5 2.5"/></svg>'
   };
   // key → [檔名, 分頁列上的短名]
   var PAGES = {
@@ -29,7 +30,7 @@
     flights: ["flights.html", "機票"], events: ["events.html", "活動"],
     electricity: ["electricity.html", "用電"], oil: ["oil.html", "油價"],
     exchange: ["exchange.html", "匯率"], salary: ["salary.html", "薪資"],
-    photos: ["photos.html", "照片"], family: ["family.html", "家人"]
+    photos: ["photos.html", "照片"], family: ["family.html", "家人"], cloud: ["cloud.html", "雲端"]
   };
   var DEFAULT = ["holidays", "money", "wanted"];
   var pins;
