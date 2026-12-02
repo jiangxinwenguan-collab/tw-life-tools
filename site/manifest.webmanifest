@@ -13,7 +13,13 @@
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "share_target": {
+    "action": "./wanted.html",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
   "shortcuts": [
+    { "name": "待去清單", "url": "./wanted.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "行事曆", "url": "./holidays.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "機票促銷", "url": "./flights.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "匯率", "url": "./exchange.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }

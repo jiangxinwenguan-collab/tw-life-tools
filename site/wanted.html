@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>待去清單｜精打細算</title>
+<meta name="description" content="在脆、IG 看到想去的店和景點，分享或貼連結進來，存成自己的待去清單，標在地圖上。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chocolate+Classical+Sans&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="7" fill="%23242634"/><circle cx="8.3" cy="8.3" r="3.1" fill="%23c3dcef"/><circle cx="15.7" cy="8.3" r="3.1" fill="%23f5d449"/><circle cx="8.3" cy="15.7" r="3.1" fill="%2390e0ae"/><circle cx="15.7" cy="15.7" r="3.1" fill="%23f59a8c"/></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#242634">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="精打細算">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="7" fill="var(--color-ink)"/><circle cx="8.3" cy="8.3" r="3.1" fill="var(--color-sugar)"/><circle cx="15.7" cy="8.3" r="3.1" fill="var(--color-accent)"/><circle cx="8.3" cy="15.7" r="3.1" fill="var(--color-mint)"/><circle cx="15.7" cy="15.7" r="3.1" fill="var(--color-accent-3)"/></svg><span>精打細算</span></a>
+    <div class="nav__links">
+      <a href="holidays.html">行事曆</a>
+      <a href="flights.html">機票促銷</a>
+      <a href="wanted.html" aria-current="page">待去清單</a>
+      <a href="photos.html">照片整理</a>
+      <details class="nav__menu">
+        <summary>民生資訊</summary>
+        <div class="nav__drop">
+          <a href="electricity.html">用電</a>
+          <a href="oil.html">油價</a>
+          <a href="exchange.html">匯率</a>
+          <a href="salary.html">薪資實領</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>待去清單</h1>
+    <p class="lead">脆、IG 看到想去的店？把<mark>連結存進來</mark>、<mark>標在地圖上</mark>，出門前看一眼附近有哪些想去的。清單只存在這台裝置。</p>
+
+    <p class="result-note" id="share-note" hidden style="color:var(--color-ink);background:color-mix(in oklab, var(--color-mint) 45%, transparent);border-radius:var(--radius-input);padding:var(--space-xs) var(--space-sm)"></p>
+
+    <form id="w-form" class="todo-form" aria-label="新增待去" style="max-width:48rem">
+      <input type="url" id="w-url" placeholder="貼上連結（IG、脆、網頁，可不填）" autocomplete="off" aria-label="連結" style="flex:1 1 14rem">
+      <input type="text" id="w-name" maxlength="40" placeholder="名稱，例：鹽埕阿婆冰" required autocomplete="off" aria-label="名稱" style="flex:1 1 10rem">
+      <select id="w-tag" aria-label="分類">
+        <option value="food">美食</option>
+        <option value="spot">景點</option>
+        <option value="shop">店家</option>
+        <option value="other">其他</option>
+      </select>
+      <button type="submit" class="linkchip">加入</button>
+      <p class="result-note" style="flex:1 0 100%;margin:0">Android 裝了主畫面 App 後，在 IG／脆按「分享」選「精打細算」可直接丟進來；iPhone 用複製連結再回來貼。</p>
+    </form>
+
+    <section aria-label="清單">
+      <div class="calbar" style="margin:var(--space-sm) 0 var(--space-xs)">
+        <div class="keys" role="radiogroup" aria-label="狀態篩選" id="w-filter">
+          <label class="key"><input type="radio" name="wfilter" value="want" checked><span>想去</span></label>
+          <label class="key"><input type="radio" name="wfilter" value="been"><span>去過</span></label>
+          <label class="key"><input type="radio" name="wfilter" value="all"><span>全部</span></label>
+        </div>
+        <span class="result-note" id="w-count"></span>
+      </div>
+      <ul id="w-list" class="todo-list" style="max-width:48rem"></ul>
+      <div class="calbar">
+        <button type="button" class="linkchip" id="w-export">匯出備份（JSON）</button>
+        <label class="linkchip" for="w-import" style="cursor:pointer">匯入備份</label>
+        <input type="file" id="w-import" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <section aria-label="地圖">
+      <h2>地圖</h2>
+      <p class="result-note" id="map-hint">按清單裡的「標位置」，用搜尋或直接點地圖，把那一筆放上來。</p>
+      <div class="calbar" id="geo-bar" hidden>
+        <input type="search" id="geo-q" placeholder="搜地點，例：駁二藝術特區" aria-label="搜尋地點" style="flex:1 1 14rem;max-width:20rem">
+        <button type="button" class="linkchip" id="geo-go">搜尋</button>
+        <button type="button" class="linkchip" id="geo-cancel">取消標位置</button>
+      </div>
+      <ul id="geo-results" class="todo-list" style="max-width:32rem"></ul>
+      <div id="map" style="height:24rem;border-radius:var(--radius-card);overflow:hidden"></div>
+      <p class="result-note">地圖由 OpenStreetMap 提供（免費開放資料）；地點搜尋用 Nominatim。想導航時用每筆的「Google 地圖」按鈕開手機的地圖 App。</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>清單只存在這台裝置的瀏覽器裡，請用「匯出備份」保存。連結內容（圖片、文字）屬原平台，這裡只存你自己寫的名稱與備註。地圖資料 © OpenStreetMap 貢獻者。</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/wanted.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
