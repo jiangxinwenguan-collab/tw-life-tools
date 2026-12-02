@@ -82,18 +82,28 @@
   }
   let store = loadStore();
   if (!Array.isArray(store.filters)) store.filters = [];   // 舊備份沒有這欄
+  if (!store.checks || typeof store.checks !== "object") store.checks = {};   // 重複待辦「哪一天有勾」的紀錄
   const COLORS = { "accent": "var(--color-accent)", "accent-2": "var(--color-accent-2)", "mint": "var(--color-mint-deep)", "accent-3": "var(--color-accent-3)", "kraft": "var(--color-kraft)" };
   const PRI_TAG = { hi: "高", lo: "低" };
   const PRI_RANK = { hi: 0, md: 1, lo: 2 };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let editId = null;   // 目前展開編輯面板的待辦
 
+  function wdayOf(key) { return new Date(key.slice(0, 4), key.slice(4, 6) - 1, key.slice(6, 8)).getDay(); }
   function occursOn(t, key) {
+    if (t.repeat === "daily") return key >= t.date;
+    if (t.repeat === "weekly") return wdayOf(t.date) === wdayOf(key) && key >= t.date;
     if (t.repeat === "monthly") return t.date.slice(6, 8) === key.slice(6, 8) && key >= t.date;
     if (t.repeat === "yearly") return t.date.slice(4, 8) === key.slice(4, 8) && key >= t.date;
     return t.date === key;
   }
   function todosFor(key) { return store.todos.filter(t => occursOn(t, key)); }
+  // 重複的待辦：完成與否記在「那一天」；不重複的記在待辦本身
+  function isDone(t, key) { return t.repeat !== "none" ? !!store.checks[t.id + ":" + key] : !!t.done; }
+  function setDone(t, key, v) {
+    if (t.repeat !== "none") { if (v) store.checks[t.id + ":" + key] = 1; else delete store.checks[t.id + ":" + key]; }
+    else t.done = v;
+  }
 
   function shortName(n) {
     return n.split("/").pop().replace(/紀念日$/, "").slice(0, 4);
@@ -210,11 +220,88 @@
   function refresh() {
     const v = viewSel();
     $("#month-view").hidden = v !== "month";
+    $("#week-view").hidden = v !== "week";
     $("#cal").hidden = v !== "year";
     if (v === "month") renderMonth();
+    else if (v === "week") renderWeek();
     else renderYear(yearSel());
-    $("#cal-title").textContent = (v === "month" ? "行事曆" : yearSel() + " 年行事曆") + "（依政府行政機關辦公日曆表）";
+    $("#cal-title").textContent = (v === "year" ? yearSel() + " 年行事曆" : "行事曆") + "（依政府行政機關辦公日曆表）";
   }
+
+  // ── 週檢視（可拖曳改期） ──
+  let weekStart = (() => {   // 本週的週日
+    const d = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+    d.setDate(d.getDate() - d.getDay());
+    return d;
+  })();
+  const keyOf = d => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+
+  function renderWeek() {
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(weekStart); d.setDate(weekStart.getDate() + i);
+      days.push(d);
+    }
+    $("#wv-title").textContent = window.fmtDate(keyOf(days[0])) + "–" + window.fmtDate(keyOf(days[6]));
+    $("#wk-grid").innerHTML = days.map((d, i) => {
+      const key = keyOf(d);
+      const info = dayInfo(key);
+      const hcls = info && info.off ? " wk-day__head--off" : "";
+      const list = todosFor(key);
+      return `<div class="wk-day${key === TODAY ? " wk-day--today" : ""}" data-day="${key}">
+        <button type="button" class="wk-day__head${hcls}" data-goto="${key}">
+          <span class="num">${Number(key.slice(4, 6))}/${Number(key.slice(6, 8))}</span>（${WD[i]}）
+          ${info && info.off && info.name ? `<small>${shortName(info.name)}</small>` : (info && info.makeup ? "<small>補班</small>" : "")}
+        </button>
+        ${list.map(t => `<div class="wk-todo${isDone(t, key) ? " is-done" : ""}" data-id="${t.id}" data-key="${key}" draggable="${t.repeat === "none"}">
+          <i style="background:${COLORS[t.color] || COLORS.accent}"></i><span>${esc(t.text)}</span>
+          ${t.repeat === "none" ? `<span class="wk-move"><button type="button" data-mv="-1" aria-label="移到前一天">◀</button><button type="button" data-mv="1" aria-label="移到後一天">▶</button></span>` : `<em>${REPEAT_TAG[t.repeat]}</em>`}
+        </div>`).join("") || '<p class="wk-empty">－</p>'}
+      </div>`;
+    }).join("");
+  }
+
+  function shiftTodoDate(t, deltaDays) {
+    const d = new Date(t.date.slice(0, 4), t.date.slice(4, 6) - 1, Number(t.date.slice(6, 8)) + deltaDays);
+    t.date = keyOf(d);
+    todoChanged();
+  }
+
+  $("#wv-prev").addEventListener("click", () => { weekStart.setDate(weekStart.getDate() - 7); renderWeek(); });
+  $("#wv-next").addEventListener("click", () => { weekStart.setDate(weekStart.getDate() + 7); renderWeek(); });
+
+  $("#wk-grid").addEventListener("click", e => {
+    const go = e.target.closest("[data-goto]");
+    const mv = e.target.closest("[data-mv]");
+    if (mv) {
+      const box = mv.closest(".wk-todo");
+      const t = store.todos.find(x => String(x.id) === box.dataset.id);
+      if (t) shiftTodoDate(t, Number(mv.dataset.mv));
+    } else if (go) {
+      selected = go.dataset.goto;
+      curY = Number(selected.slice(0, 4)); curM = Number(selected.slice(4, 6));
+      document.querySelector('input[name="calview"][value="month"]').checked = true;
+      refresh();
+    }
+  });
+  let dragId = null;
+  $("#wk-grid").addEventListener("dragstart", e => {
+    const box = e.target.closest(".wk-todo");
+    if (!box) return;
+    dragId = box.dataset.id;
+    e.dataTransfer.effectAllowed = "move";
+  });
+  $("#wk-grid").addEventListener("dragover", e => {
+    if (dragId && e.target.closest(".wk-day")) e.preventDefault();
+  });
+  $("#wk-grid").addEventListener("drop", e => {
+    const day = e.target.closest(".wk-day");
+    if (!day || !dragId) return;
+    e.preventDefault();
+    const t = store.todos.find(x => String(x.id) === dragId);
+    dragId = null;
+    if (t && t.repeat === "none" && t.date !== day.dataset.day) { t.date = day.dataset.day; todoChanged(); }
+  });
 
   document.getElementById("year-form").addEventListener("change", () => { renderList(yearSel()); refresh(); });
   document.querySelectorAll('input[name="calview"]').forEach(r => r.addEventListener("change", refresh));
@@ -240,7 +327,7 @@
     refresh();
   });
   // ── 待辦畫面 ──
-  const REPEAT_TAG = { monthly: "每月", yearly: "每年" };
+  const REPEAT_TAG = { daily: "每天", weekly: "每週", monthly: "每月", yearly: "每年" };
   function fmtKey(key) { return Number(key.slice(4, 6)) + "/" + Number(key.slice(6, 8)); }
 
   function editorHtml(t) {
@@ -258,21 +345,49 @@
         <p>子任務</p>
         <ul>${(t.subs || []).map((s, i) => `<li><label><input type="checkbox" data-sub="${i}" ${s.done ? "checked" : ""}><span>${esc(s.text)}</span></label><button type="button" class="todo-del" data-subdel="${i}" aria-label="刪除子任務">✕</button></li>`).join("")}</ul>
         <form class="todo-subform"><input type="text" maxlength="40" placeholder="新增子任務" aria-label="子任務內容"><button type="submit" class="linkchip">加入</button></form>
-      </div></div>`;
+      </div>
+      <div class="calbar"><button type="button" class="linkchip todo-ics">下載提醒檔（.ics）</button>
+      <span class="result-note">加進手機行事曆就會在當天 09:00 跳提醒${t.repeat !== "none" ? "（含重複規則）" : ""}。</span></div></div>`;
   }
 
-  function todoItemHtml(t, agendaKey) {
+  function icsEscape(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  function downloadIcs(t) {
+    const rr = { daily: "FREQ=DAILY", weekly: "FREQ=WEEKLY", monthly: "FREQ=MONTHLY", yearly: "FREQ=YEARLY" }[t.repeat];
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jingdaxisuan//todo//ZH",
+      "BEGIN:VEVENT",
+      "UID:jdxs-" + t.id + "@jiangxinwenguan-collab.github.io",
+      "DTSTAMP:" + stamp,
+      "DTSTART:" + t.date + "T090000",
+      "DTEND:" + t.date + "T093000",
+      rr ? "RRULE:" + rr : "",
+      "SUMMARY:" + icsEscape(t.text),
+      t.note ? "DESCRIPTION:" + icsEscape(t.note) : "",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape(t.text), "TRIGGER:-PT0M", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR",
+    ].filter(Boolean);
+    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "提醒-" + t.text.slice(0, 12) + ".ics";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function todoItemHtml(t, occKey, showDate) {
     const subs = t.subs || [];
     const subsDone = subs.filter(s => s.done).length;
-    return `<li class="todo-item${t.done ? " is-done" : ""}" data-id="${t.id}">
-      <label><input type="checkbox" ${t.done ? "checked" : ""} aria-label="完成">
+    const done = isDone(t, occKey);
+    return `<li class="todo-item${done ? " is-done" : ""}" data-id="${t.id}" data-key="${occKey}">
+      <label><input type="checkbox" ${done ? "checked" : ""} aria-label="完成">
         <i style="background:${COLORS[t.color] || COLORS.accent}"></i>
-        ${agendaKey ? `<span class="num" style="color:var(--color-muted)">${fmtKey(agendaKey)}</span>` : ""}
+        ${showDate ? `<span class="num" style="color:var(--color-muted)">${fmtKey(occKey)}</span>` : ""}
         ${PRI_TAG[t.pri] ? `<b class="todo-pri todo-pri--${t.pri}">${PRI_TAG[t.pri]}</b>` : ""}
         <span>${esc(t.text)}${(t.tags || []).map(g => `<small class="tagchip">${esc(g)}</small>`).join("")}</span></label>
       ${subs.length ? `<em class="num" title="子任務完成數">${subsDone}/${subs.length}</em>` : ""}
       ${t.note ? `<em title="${esc(t.note)}">備註</em>` : ""}
-      ${t.repeat !== "none" ? `<em>${REPEAT_TAG[t.repeat]} ${fmtKey(t.date)}</em>` : ""}
+      ${t.repeat !== "none" ? `<em>${REPEAT_TAG[t.repeat]}${t.repeat === "daily" ? "" : " " + fmtKey(t.date)}</em>` : ""}
       <button type="button" class="todo-edit${editId === t.id ? " is-on" : ""}" aria-label="編輯詳情" aria-expanded="${editId === t.id}">✎</button>
       <button type="button" class="todo-del" aria-label="刪除">✕</button>
       ${editId === t.id ? editorHtml(t) : ""}</li>`;
@@ -284,7 +399,7 @@
     $("#todo-title").textContent = fmtKey(selected) + " 的待辦";
     const list = todosFor(selected);
     $("#todo-list").innerHTML = list.length
-      ? list.map(t => todoItemHtml(t)).join("")
+      ? list.map(t => todoItemHtml(t, selected, false)).join("")
       : '<li class="result-note" style="padding:var(--space-2xs) 0">這天還沒有待辦，下面加一筆。</li>';
   }
 
@@ -301,13 +416,13 @@
       for (let i = 0; i < 30; i++) {
         const d = new Date(base); d.setDate(base.getDate() + i);
         const key = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
-        for (const t of todosFor(key)) if (!t.done || t.repeat !== "none") items.push({ key, t });
+        for (const t of todosFor(key)) if (!isDone(t, key) || t.repeat !== "none") items.push({ key, t });
       }
     }
     // 同一天內，優先高的排前面
     items.sort((a, b) => a.key.localeCompare(b.key) || (PRI_RANK[a.t.pri] ?? 1) - (PRI_RANK[b.t.pri] ?? 1));
     $("#agenda").innerHTML = items.length
-      ? items.map(x => todoItemHtml(x.t, x.key)).join("")
+      ? items.map(x => todoItemHtml(x.t, x.key, true)).join("")
       : `<li class="result-note" style="padding:var(--space-2xs) 0">${q ? "找不到符合的待辦。" : "接下來 30 天沒有待辦。點上面月曆的日期就能新增。"}</li>`;
 
     // 備份提醒
@@ -323,7 +438,10 @@
     } else warn.hidden = true;
   }
 
-  function todoChanged() { saveStore(); renderMonth(); renderTodos(); renderAgenda(); }
+  function todoChanged() {
+    saveStore(); renderTodos(); renderAgenda(); renderHabits();
+    if (viewSel() === "week") renderWeek(); else if (viewSel() === "month") renderMonth();
+  }
 
   function handleListClick(e) {
     const li = e.target.closest(".todo-item");
@@ -334,6 +452,8 @@
     if (subdel) {                                           // 刪子任務（在刪整筆之前判斷）
       t.subs.splice(Number(subdel.dataset.subdel), 1);
       todoChanged();
+    } else if (e.target.closest(".todo-ics")) {             // 單筆提醒檔
+      downloadIcs(t);
     } else if (e.target.closest(".todo-edit")) {            // 展開／收合編輯面板
       editId = editId === t.id ? null : t.id;
       renderTodos(); renderAgenda();
@@ -341,12 +461,13 @@
       if (!confirm("刪除「" + t.text + "」？" + (t.repeat !== "none" ? "（整個重複系列都會刪）" : ""))) return;
       if (editId === t.id) editId = null;
       store.todos = store.todos.filter(x => x !== t);
+      for (const k of Object.keys(store.checks)) if (k.startsWith(t.id + ":")) delete store.checks[k];
       todoChanged();
     } else if (e.target.matches("input[data-sub]")) {       // 勾子任務
       t.subs[Number(e.target.dataset.sub)].done = e.target.checked;
       saveStore(); renderTodos(); renderAgenda();
     } else if (e.target.matches('input[type="checkbox"]')) {
-      t.done = e.target.checked;
+      setDone(t, li.dataset.key, e.target.checked);
       todoChanged();
     }
   }
@@ -401,6 +522,154 @@
 
   $("#todo-search").addEventListener("input", renderAgenda);
 
+  // ── 快速輸入：中文日期語法 ──
+  const WD_CH = { "日": 0, "天": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6 };
+  function nextWeekday(wd) {
+    const base = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+    let add = (wd - base.getDay() + 7) % 7;
+    if (add === 0) add = 7;                            // 「週五」在週五當天指下一個週五
+    base.setDate(base.getDate() + add);
+    return base;
+  }
+  function parseQuick(raw) {
+    let s = raw.trim();
+    if (!s) return null;
+    const out = { repeat: "none", pri: "md", tags: [] };
+    s = s.replace(/#([^\s#!]{1,10})/g, (_, g) => { out.tags.push(g); return " "; });
+    s = s.replace(/[!！]高/g, () => { out.pri = "hi"; return " "; });
+    s = s.replace(/[!！]低/g, () => { out.pri = "lo"; return " "; });
+    const base = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+    let date = null;
+    const rules = [
+      [/每天/, () => { out.repeat = "daily"; date = new Date(base); }],
+      [/每(?:週|周|星期|禮拜)([日一二三四五六天])/, m => { out.repeat = "weekly"; date = nextWeekday(WD_CH[m[1]]); }],
+      [/每月\s?(\d{1,2})\s?[號日]/, m => {
+        out.repeat = "monthly";
+        const dd = Number(m[1]);
+        date = new Date(base.getFullYear(), base.getMonth() + (base.getDate() > dd ? 1 : 0), dd);
+      }],
+      [/每年\s?(\d{1,2})\s?月\s?(\d{1,2})\s?[日號]?/, m => {
+        out.repeat = "yearly";
+        const mo = Number(m[1]), dd = Number(m[2]);
+        date = new Date(base.getFullYear(), mo - 1, dd);
+        if (date < base) date.setFullYear(date.getFullYear() + 1);
+      }],
+      [/今天/, () => { date = new Date(base); }],
+      [/明天/, () => { date = new Date(base); date.setDate(date.getDate() + 1); }],
+      [/後天/, () => { date = new Date(base); date.setDate(date.getDate() + 2); }],
+      [/下(?:週|周|星期|禮拜)([日一二三四五六天])/, m => {
+        date = new Date(base);
+        date.setDate(date.getDate() + (7 - date.getDay()) + WD_CH[m[1]]);   // 下週日起算
+      }],
+      [/(?:週|周|星期|禮拜)([日一二三四五六天])/, m => { date = nextWeekday(WD_CH[m[1]]); }],
+      [/(\d{1,2})\s?月\s?(\d{1,2})\s?[日號]/, m => {
+        date = new Date(base.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+        if (date < base) date.setFullYear(date.getFullYear() + 1);
+      }],
+      [/(\d{1,2})[\/.](\d{1,2})/, m => {
+        date = new Date(base.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+        if (date < base) date.setFullYear(date.getFullYear() + 1);
+      }],
+    ];
+    for (const [re, fn] of rules) {
+      const m = s.match(re);
+      if (m) { fn(m); s = s.replace(re, " "); break; }
+    }
+    if (!date) date = new Date(base);                   // 沒寫日期＝今天
+    out.date = keyOf(date);
+    out.text = s.replace(/\s+/g, " ").trim();
+    if (!out.text) return null;
+    return out;
+  }
+  function quickPreview() {
+    const p = parseQuick($("#qa-text").value);
+    const el = $("#qa-preview");
+    if (!p) {
+      el.textContent = "看得懂的寫法：今天、明天、後天、週五、下週三、12/25、每天、每週一、每月5號、每年2月14日；「#標籤」加標籤、「!高」「!低」設優先。";
+      return;
+    }
+    el.textContent = "會加成：" + (p.repeat !== "none" ? REPEAT_TAG[p.repeat] + (p.repeat === "daily" ? "" : "，從 " + window.fmtDate(p.date) + " 起") : window.fmtDate(p.date)) +
+      "「" + p.text + "」" + (PRI_TAG[p.pri] ? "（優先：" + PRI_TAG[p.pri] + "）" : "") +
+      (p.tags.length ? "，標籤：" + p.tags.join("、") : "");
+  }
+  $("#qa-text").addEventListener("input", quickPreview);
+  $("#qa-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const p = parseQuick($("#qa-text").value);
+    if (!p) return;
+    store.todos.push({
+      id: Date.now() + "" + Math.floor(Math.random() * 1000),
+      date: p.date, text: p.text, color: "accent", repeat: p.repeat,
+      pri: p.pri, tags: p.tags, note: "", subs: [], done: false,
+    });
+    $("#qa-text").value = "";
+    quickPreview();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e2) {}
+    todoChanged();
+  });
+
+  // ── 習慣追蹤（所有重複待辦，最近 28 天） ──
+  function renderHabits() {
+    const habits = store.todos.filter(t => t.repeat !== "none");
+    $("#habit-sec").hidden = !habits.length;
+    if (!habits.length) return;
+    const base = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+    $("#habit-list").innerHTML = habits.map(t => {
+      const cells = [];
+      let due = 0, hit = 0;
+      for (let i = 27; i >= 0; i--) {
+        const d = new Date(base); d.setDate(base.getDate() - i);
+        const key = keyOf(d);
+        if (!occursOn(t, key)) { cells.push('<i class="hb hb--na"></i>'); continue; }
+        due++;
+        const ok = !!store.checks[t.id + ":" + key];
+        if (ok) hit++;
+        cells.push(`<i class="hb${ok ? " hb--ok" : ""}" title="${window.fmtDate(key)}${ok ? " 有勾" : " 沒勾"}"></i>`);
+      }
+      // 連續天數：從今天往回算連續有勾的應做日
+      let streak = 0;
+      for (let i = 0; i < 365; i++) {
+        const d = new Date(base); d.setDate(base.getDate() - i);
+        const key = keyOf(d);
+        if (!occursOn(t, key)) continue;
+        if (store.checks[t.id + ":" + key]) streak++;
+        else { if (i === 0) continue; break; }          // 今天還沒勾不中斷
+      }
+      return `<div class="habit">
+        <span class="habit__name"><i style="background:${COLORS[t.color] || COLORS.accent}"></i>${esc(t.text)}<em>${REPEAT_TAG[t.repeat]}</em></span>
+        <span class="habit__dots">${cells.join("")}</span>
+        <span class="habit__stat num">連續 ${streak} 次，28 天內 ${hit}/${due}</span>
+      </div>`;
+    }).join("");
+  }
+
+  // ── 提醒 ──
+  function todayUndone() {
+    return todosFor(TODAY).filter(t => !isDone(t, TODAY));
+  }
+  function updateNotifyUi() {
+    const btn = $("#notify-btn"), note = $("#notify-note");
+    if (!("Notification" in window)) { btn.disabled = true; note.textContent = "這個瀏覽器不支援通知。"; return; }
+    if (Notification.permission === "granted" && store.notify) { btn.disabled = true; note.textContent = "已開啟：打開這一頁會通知今天還沒完成的待辦。"; }
+    else if (Notification.permission === "denied") { btn.disabled = true; note.textContent = "通知被瀏覽器封鎖了，要在網址列左邊的網站設定裡解除。"; }
+  }
+  $("#notify-btn").addEventListener("click", async () => {
+    if (!("Notification" in window)) return;
+    const p = await Notification.requestPermission();
+    if (p === "granted") { store.notify = true; saveStore(); notifyToday(); }
+    updateNotifyUi();
+  });
+  function notifyToday() {
+    if (!("Notification" in window) || Notification.permission !== "granted" || !store.notify) return;
+    const list = todayUndone();
+    if (!list.length) return;
+    try {
+      new Notification("今天還有 " + list.length + " 件待辦", { body: list.slice(0, 5).map(t => "・" + t.text).join("\n"), tag: "jdxs-today" });
+    } catch (e) { /* 部分環境建構子不可用就算了 */ }
+  }
+  updateNotifyUi();
+  notifyToday();
+
   // ── 儲存的搜尋 ──
   function renderFilters() {
     $("#filter-chips").innerHTML = store.filters.map((f, i) =>
@@ -423,7 +692,7 @@
   renderFilters();
 
   $("#todo-export").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), todos: store.todos, filters: store.filters }, null, 1)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), todos: store.todos, filters: store.filters, checks: store.checks }, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "精打細算-待辦備份-" + new Date().toISOString().slice(0, 10) + ".json";
@@ -445,6 +714,7 @@
         if (!confirm("匯入 " + todos.length + " 筆待辦，並取代現有的 " + store.todos.length + " 筆？")) return;
         store.todos = todos.filter(t => t && t.date && t.text);
         if (Array.isArray(d.filters)) store.filters = d.filters.filter(f => typeof f === "string");
+        if (d.checks && typeof d.checks === "object") store.checks = d.checks;
         renderFilters();
         todoChanged();
       } catch (err) {
@@ -459,7 +729,7 @@
   $("#mv-grid").addEventListener("click", e => { if (e.target.closest("[data-day]")) { renderTodos(); } });
 
   const _refresh = refresh;
-  refresh = function () { _refresh(); renderTodos(); renderAgenda(); };
+  refresh = function () { _refresh(); renderTodos(); renderAgenda(); renderHabits(); };
 
   renderList(yearSel());
   refresh();

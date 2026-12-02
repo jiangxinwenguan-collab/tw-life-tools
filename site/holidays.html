@@ -50,6 +50,7 @@
       <div class="calbar">
         <div class="keys" role="radiogroup" aria-label="檢視方式">
           <label class="key"><input type="radio" name="calview" value="month" checked><span>月</span></label>
+          <label class="key"><input type="radio" name="calview" value="week"><span>週</span></label>
           <label class="key"><input type="radio" name="calview" value="year"><span>整年</span></label>
         </div>
         <button type="button" class="linkchip" id="btn-today">今天</button>
@@ -79,6 +80,8 @@
             </div>
             <select id="todo-repeat" aria-label="重複">
               <option value="none">不重複</option>
+              <option value="daily">每天</option>
+              <option value="weekly">每週這天</option>
               <option value="monthly">每月這天</option>
               <option value="yearly">每年這天</option>
             </select>
@@ -93,12 +96,26 @@
           </form>
         </div>
       </div>
+      <div id="week-view" hidden>
+        <div class="mv__head">
+          <button type="button" class="linkchip" id="wv-prev">上週</button>
+          <h3 id="wv-title" class="num"></h3>
+          <button type="button" class="linkchip" id="wv-next">下週</button>
+        </div>
+        <div class="wk" id="wk-grid"></div>
+        <p class="result-note">把待辦<strong>拖到別天</strong>就改期（手機用每筆旁的「◀ ▶」）；重複的待辦不能單獨改期。點日期可回月檢視編輯。</p>
+      </div>
       <div class="cal" id="cal" hidden></div>
       <p class="cal__legend"><span><i style="background:transparent;box-shadow:inset 0 0 0 2px var(--color-error)"></i><span style="color:var(--color-error);font-weight:600">紅字</span>＝放假（節日粗體）</span><span><i style="box-shadow:inset 0 0 0 2px var(--color-accent-3)"></i>補班日</span></p>
     </section>
 
     <section aria-label="待辦總覽">
       <h2>接下來 30 天的待辦</h2>
+      <form id="qa-form" class="calbar" aria-label="快速輸入" style="margin-bottom:var(--space-2xs)">
+        <input type="text" id="qa-text" maxlength="80" placeholder="快速輸入：明天 繳卡費 #帳單 !高" autocomplete="off" aria-label="快速輸入待辦" style="flex:1 1 16rem;max-width:28rem">
+        <button type="submit" class="linkchip">加入</button>
+      </form>
+      <p class="result-note" id="qa-preview" aria-live="polite" style="margin-top:0">看得懂的寫法：今天、明天、後天、週五、下週三、12/25、每天、每週一、每月5號、每年2月14日；「#標籤」加標籤、「!高」「!低」設優先。</p>
       <div class="calbar" style="margin-bottom:var(--space-sm)">
         <input type="search" id="todo-search" placeholder="搜尋內容、備註或標籤" aria-label="搜尋待辦" autocomplete="off" style="flex:1 1 14rem;max-width:22rem">
         <button type="button" class="linkchip" id="filter-save">儲存這個搜尋</button>
@@ -112,7 +129,17 @@
         <input type="file" id="todo-import" accept=".json,application/json" hidden>
         <span class="result-note" id="backup-note"></span>
       </div>
+      <div class="calbar" style="margin-top:var(--space-2xs)">
+        <button type="button" class="linkchip" id="notify-btn">開啟瀏覽器提醒</button>
+        <span class="result-note" id="notify-note">開啟後，每次打開這一頁會通知你今天還沒完成的待辦。</span>
+      </div>
       <p class="result-note">待辦只存在這台裝置的這個瀏覽器裡；清除瀏覽資料會一起消失，請定期匯出備份。匯入會以備份檔取代現有待辦。</p>
+    </section>
+
+    <section aria-label="習慣追蹤" id="habit-sec" hidden>
+      <h2>習慣追蹤</h2>
+      <p class="result-note">每一筆「重複」的待辦都算習慣，這裡看最近四週的完成情形（實心＝那天有勾）。</p>
+      <div id="habit-list"></div>
     </section>
 
     <section aria-label="連假清單">
