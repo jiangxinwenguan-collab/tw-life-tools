@@ -49,20 +49,46 @@
     <div id="ph-result" hidden>
       <div class="bigrow" id="ph-stats"></div>
 
-      <section aria-label="重複照片">
-        <h2>重複照片</h2>
+      <section aria-label="完全相同的重複">
+        <h2>完全相同的重複</h2>
         <p class="result-note" id="dup-note"></p>
         <div id="dup-groups"></div>
-        <div class="calbar" id="dup-actions" hidden>
-          <button type="button" class="linkchip" id="dup-move">把勾選的移到「_待刪除」資料夾</button>
-          <button type="button" class="linkchip" id="dup-delete" style="color:var(--color-error)">永久刪除勾選（無法復原）</button>
-          <span class="result-note" id="dup-count"></span>
-        </div>
-        <p class="result-note">「移到 _待刪除」是安全做法：照片搬進原資料夾下的 _待刪除 子資料夾，確認沒問題後你再自己清掉。「永久刪除」不經過資源回收桶，<strong>無法復原</strong>。</p>
       </section>
+
+      <section aria-label="相似照片" id="sim-sec" hidden>
+        <h2>相似照片</h2>
+        <p class="result-note" id="sim-note"></p>
+        <div id="sim-groups"></div>
+      </section>
+
+      <section aria-label="可能模糊" id="blur-sec" hidden>
+        <h2>可能模糊的照片</h2>
+        <p class="result-note">用邊緣清晰度估的，<strong>僅供參考</strong>：數字越低越可能糊，但夜景、天空這類平滑畫面也會被誤認，刪之前自己看一眼。</p>
+        <div class="ph-grid" id="blur-grid"></div>
+      </section>
+
+      <section aria-label="截圖" id="shot-sec" hidden>
+        <h2>截圖</h2>
+        <p class="result-note" id="shot-note"></p>
+        <div class="ph-grid" id="shot-grid"></div>
+      </section>
+
+      <section aria-label="最佔空間">
+        <h2>最佔空間的 12 張</h2>
+        <div class="ph-grid" id="big-grid"></div>
+      </section>
+
+      <div class="calbar" id="ph-actions">
+        <span class="result-note" id="act-count"></span>
+        <button type="button" class="linkchip" id="dup-move">把勾選的移到「_待刪除」資料夾</button>
+        <button type="button" class="linkchip" id="dup-delete" style="color:var(--color-error)">永久刪除勾選（無法復原）</button>
+        <button type="button" class="linkchip" id="undo-move" hidden>復原上一次搬移</button>
+      </div>
+      <p class="result-note">上面每個區塊的縮圖都可以點選勾選，一起處理。「移到 _待刪除」是安全做法：照片搬進原資料夾下的 _待刪除 子資料夾，確認沒問題後你再自己清掉，搬錯了可按「復原上一次搬移」放回去。「永久刪除」不經過資源回收桶，<strong>無法復原</strong>。</p>
 
       <section aria-label="月份分類">
         <h2>按月份分類</h2>
+        <p class="result-note" id="month-src"></p>
         <div id="month-groups"></div>
       </section>
     </div>
@@ -71,7 +97,7 @@
 
 <footer>
   <div class="wrap">
-    <p>所有處理都在你的瀏覽器裡完成，照片與檔名不會離開你的電腦。重複判定使用檔案內容雜湊（SHA-256），內容完全相同才算重複。日期分類使用檔案的修改時間，與拍攝時間可能不同。</p>
+    <p>所有處理都在你的瀏覽器裡完成，照片與檔名不會離開你的電腦。「完全相同」用檔案內容雜湊（SHA-256）判定；「相似」用縮圖差異雜湊（dHash）估計，連拍與改過尺寸的會被歸在同組；「可能模糊」用拉普拉斯邊緣清晰度估計，僅供參考。月份分類優先用照片內的拍攝時間（EXIF，只有 JPEG 有），沒有的用檔案修改時間。</p>
   </div>
 </footer>
 
