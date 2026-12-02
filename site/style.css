@@ -33,7 +33,9 @@ a:hover { text-decoration: none; }
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--space-md); }
 
 /* ── 頂欄：撕下來的紙條 ── */
-.nav { position: relative; padding-bottom: var(--space-sm); }
+/* 加到主畫面全螢幕時，內容會延伸到狀態列與瀏海底下：頂欄讓出安全區，左右也讓（橫向、圓角螢幕） */
+.nav { position: relative; padding-top: env(safe-area-inset-top, 0px); padding-bottom: var(--space-sm); }
+body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 .nav::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: var(--grain), var(--fibre), var(--color-card);
@@ -398,7 +400,7 @@ button.linkchip:disabled { opacity: 0.55; cursor: not-allowed; }
 .chart-wrap svg { width: 100%; height: auto; display: block; }
 
 /* ── 頁尾 ── */
-footer { margin-top: var(--space-2xl); background: var(--grain), var(--fibre), var(--color-paper-2); clip-path: polygon(0 8px, 6% 2px, 13% 9px, 21% 3px, 30% 8px, 38% 2px, 47% 9px, 55% 4px, 64% 8px, 72% 2px, 81% 9px, 89% 3px, 96% 8px, 100% 5px, 100% 100%, 0 100%); padding: calc(var(--space-lg) + var(--space-sm)) 0 var(--space-xl); }
+footer { margin-top: var(--space-2xl); background: var(--grain), var(--fibre), var(--color-paper-2); clip-path: polygon(0 8px, 6% 2px, 13% 9px, 21% 3px, 30% 8px, 38% 2px, 47% 9px, 55% 4px, 64% 8px, 72% 2px, 81% 9px, 89% 3px, 96% 8px, 100% 5px, 100% 100%, 0 100%); padding: calc(var(--space-lg) + var(--space-sm)) 0 calc(var(--space-xl) + env(safe-area-inset-bottom, 0px)); }
 footer p { font-size: var(--text-xs); color: var(--color-muted); max-width: 60em; }
 footer a { color: var(--color-muted); }
 
