@@ -133,13 +133,16 @@
         <button type="button" class="linkchip" id="todo-export">匯出備份（JSON）</button>
         <label class="linkchip" for="todo-import" style="cursor:pointer">匯入備份</label>
         <input type="file" id="todo-import" accept=".json,application/json" hidden>
+        <button type="button" class="linkchip" id="ics-export">匯到手機行事曆（.ics）</button>
+        <label class="linkchip" for="ics-import" style="cursor:pointer">從行事曆檔匯入（.ics）</label>
+        <input type="file" id="ics-import" accept=".ics,text/calendar" hidden>
         <span class="result-note" id="backup-note"></span>
       </div>
       <div class="calbar" style="margin-top:var(--space-2xs)">
         <button type="button" class="linkchip" id="notify-btn">開啟瀏覽器提醒</button>
         <span class="result-note" id="notify-note">開啟後，每次打開這一頁會通知你今天還沒完成的待辦。</span>
       </div>
-      <p class="result-note">待辦只存在這台裝置的這個瀏覽器裡；清除瀏覽資料會一起消失，請定期匯出備份。匯入會以備份檔取代現有待辦。</p>
+      <p class="result-note">待辦只存在這台裝置的這個瀏覽器裡；清除瀏覽資料會一起消失，請定期匯出備份。「匯入備份」會以備份檔<strong>取代</strong>現有待辦；「從行事曆檔匯入」是<strong>加入</strong>、不取代。「匯到手機行事曆」下載的 .ics 在手機點開就能整批加進內建行事曆（含重複規則與當天 09:00 提醒）。</p>
     </section>
 
     <section aria-label="習慣追蹤" id="habit-sec" hidden>

@@ -351,11 +351,9 @@
   }
 
   function icsEscape(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
-  function downloadIcs(t) {
+  function icsEvent(t, stamp) {
     const rr = { daily: "FREQ=DAILY", weekly: "FREQ=WEEKLY", monthly: "FREQ=MONTHLY", yearly: "FREQ=YEARLY" }[t.repeat];
-    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-    const lines = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jingdaxisuan//todo//ZH",
+    return [
       "BEGIN:VEVENT",
       "UID:jdxs-" + t.id + "@jiangxinwenguan-collab.github.io",
       "DTSTAMP:" + stamp,
@@ -365,14 +363,22 @@
       "SUMMARY:" + icsEscape(t.text),
       t.note ? "DESCRIPTION:" + icsEscape(t.note) : "",
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape(t.text), "TRIGGER:-PT0M", "END:VALARM",
-      "END:VEVENT", "END:VCALENDAR",
+      "END:VEVENT",
     ].filter(Boolean);
+  }
+  function saveIcs(events, filename) {
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jingdaxisuan//todo//ZH",
+      "X-WR-CALNAME:精打細算待辦", ...events, "END:VCALENDAR"];
     const blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "提醒-" + t.text.slice(0, 12) + ".ics";
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(a.href);
+  }
+  function downloadIcs(t) {
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    saveIcs(icsEvent(t, stamp), "提醒-" + t.text.slice(0, 12) + ".ics");
   }
 
   function todoItemHtml(t, occKey, showDate) {
@@ -721,6 +727,63 @@
         alert("讀不懂這個備份檔：" + err.message);
       }
       e.target.value = "";
+    };
+    reader.readAsText(f);
+  });
+
+  // ── 整批匯到手機行事曆（.ics）／從行事曆檔匯入 ──
+  $("#ics-export").addEventListener("click", () => {
+    const todos = store.todos.filter(t => t.repeat !== "none" || !t.done);   // 已完成的一次性待辦不用再提醒
+    if (!todos.length) { alert("沒有可匯出的待辦（已完成的一次性待辦不會匯出）。"); return; }
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    saveIcs(todos.flatMap(t => icsEvent(t, stamp)), "精打細算-待辦-" + new Date().toISOString().slice(0, 10) + ".ics");
+  });
+
+  function parseIcs(text) {
+    // 摺行展開（下一行以空白開頭＝接續）
+    const lines = text.replace(/\r\n[ \t]/g, "").replace(/\n[ \t]/g, "").split(/\r?\n/);
+    const out = [];
+    let ev = null;
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (line === "BEGIN:VEVENT") { ev = {}; continue; }
+      if (line === "END:VEVENT") { if (ev && ev.SUMMARY && ev.DTSTART) out.push(ev); ev = null; continue; }
+      if (!ev) continue;
+      const i = line.indexOf(":");
+      if (i < 0) continue;
+      const key = line.slice(0, i).split(";")[0].toUpperCase();
+      const val = line.slice(i + 1);
+      if (["SUMMARY", "DTSTART", "RRULE", "DESCRIPTION"].includes(key) && !(key in ev)) ev[key] = val;
+    }
+    return out.map(e => {
+      const m = e.DTSTART.match(/(\d{8})/);
+      if (!m) return null;
+      const un = s => s.replace(/\\n/g, "\n").replace(/\\([;,\\])/g, "$1");
+      const freq = (e.RRULE || "").match(/FREQ=(DAILY|WEEKLY|MONTHLY|YEARLY)/i);
+      const repeat = freq ? { DAILY: "daily", WEEKLY: "weekly", MONTHLY: "monthly", YEARLY: "yearly" }[freq[1].toUpperCase()] : "none";
+      return { date: m[1], text: un(e.SUMMARY).slice(0, 60), note: e.DESCRIPTION ? un(e.DESCRIPTION).slice(0, 200) : "", repeat };
+    }).filter(Boolean);
+  }
+
+  $("#ics-import").addEventListener("change", e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const evs = parseIcs(String(reader.result));
+      if (!evs.length) { alert("這個 .ics 檔裡沒有讀得懂的行程。"); e.target.value = ""; return; }
+      if (!confirm("讀到 " + evs.length + " 筆行程，加入待辦（不會取代現有的）？")) { e.target.value = ""; return; }
+      for (const ev of evs) {
+        // 同日同內容已存在就跳過，重複匯入不會灌爆
+        if (store.todos.some(t => t.date === ev.date && t.text === ev.text && t.repeat === ev.repeat)) continue;
+        store.todos.push({
+          id: Date.now() + "" + Math.floor(Math.random() * 100000),
+          date: ev.date, text: ev.text, color: "accent-2", repeat: ev.repeat,
+          pri: "md", tags: [], note: ev.note, subs: [], done: false,
+        });
+      }
+      e.target.value = "";
+      todoChanged();
     };
     reader.readAsText(f);
   });
