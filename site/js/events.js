@@ -15,12 +15,12 @@
     return ev.start === ev.end ? fmtD(ev.start) : fmtD(ev.start) + "–" + fmtD(ev.end);
   }
   function evItem(ev) {
-    return `<li class="todo-item">
-      <span class="num" style="color:var(--color-muted);flex:none">${range(ev)}</span>
-      <span style="flex:1;min-width:0;overflow-wrap:anywhere">${ev.city ? `<small class="tagchip" style="margin-left:0;margin-right:var(--space-2xs)">${esc(ev.city)}</small>` : ""}${esc(ev.title)}
-        ${ev.free ? `<small class="tagchip">免費</small>` : ""}<br><small style="color:var(--color-muted)">${esc(ev.place || "")}</small></span>
-      <a class="linkchip" href="${safeUrl(ev.url)}" style="font-size:var(--text-xs)">詳情</a>
-      <button type="button" class="todo-edit" data-save="${esc(ev.title)}" data-url="${safeUrl(ev.url)}" aria-label="存到待去清單">存到待去</button>
+    return `<li class="ev">
+      <p class="ev__head"><span class="num">${range(ev)}</span>${ev.city ? `<small class="tagchip">${esc(ev.city)}</small>` : ""}${ev.free ? `<small class="tagchip tagchip--free">免費</small>` : ""}</p>
+      <p class="ev__title">${esc(ev.title)}</p>
+      ${ev.place ? `<p class="ev__place">${esc(ev.place)}</p>` : ""}
+      <p class="ev__act"><a class="linkchip" href="${safeUrl(ev.url)}">詳情</a>
+      <button type="button" class="linkchip" data-save="${esc(ev.title)}" data-url="${safeUrl(ev.url)}" aria-label="存到待去清單">存到待去</button></p>
     </li>`;
   }
 

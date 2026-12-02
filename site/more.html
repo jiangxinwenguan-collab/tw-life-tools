@@ -45,26 +45,39 @@
 <main>
   <div class="wrap">
     <h1>更多工具</h1>
+    <p class="lead">「釘選」會把那個工具放進最下面那排（中間三格，最多 3 個）。</p>
+    <p class="result-note" id="pin-note"></p>
+
+    <h2 class="board__group">行程</h2>
+    <div class="more-grid">
+      <div class="more-item"><a class="cell" href="holidays.html" style="--sheet:var(--color-hill-2)"><span class="cell__label">行事曆</span><span class="cell__meta">連假、待辦、習慣追蹤</span></a><button type="button" class="pin" data-pin="holidays">釘選</button></div>
+      <div class="more-item"><a class="cell" href="wanted.html" style="--sheet:var(--color-kraft)"><span class="cell__label">待去清單</span><span class="cell__meta">存想去的店，標在地圖上</span></a><button type="button" class="pin" data-pin="wanted">釘選</button></div>
+    </div>
+
+    <h2 class="board__group">生活</h2>
+    <div class="more-grid">
+      <div class="more-item"><a class="cell" href="money.html" style="--sheet:var(--color-mint)"><span class="cell__label">記帳</span><span class="cell__meta">三秒記一筆，月結餘與預算</span></a><button type="button" class="pin" data-pin="money">釘選</button></div>
+      <div class="more-item"><a class="cell" href="eat.html" style="--sheet:var(--color-accent-3)"><span class="cell__label">吃什麼</span><span class="cell__meta">選不出來就抽一個</span></a><button type="button" class="pin" data-pin="eat">釘選</button></div>
+    </div>
 
     <h2 class="board__group">出遊</h2>
     <div class="more-grid">
-      <a class="cell" href="flights.html" style="--sheet:color-mix(in oklab, var(--color-accent-3) 42%, var(--color-card))"><span class="cell__label">機票促銷</span><span class="cell__meta">各航空官網促銷整理，每日更新</span></a>
-      <a class="cell" href="events.html" style="--sheet:var(--color-accent)"><span class="cell__label">活動快報</span><span class="cell__meta">親子、週末活動與民生快訊</span></a>
-      <a class="cell" href="eat.html" style="--sheet:var(--color-accent-3)"><span class="cell__label">吃什麼</span><span class="cell__meta">選不出來就抽一個</span></a>
+      <div class="more-item"><a class="cell" href="flights.html" style="--sheet:color-mix(in oklab, var(--color-accent-3) 42%, var(--color-card))"><span class="cell__label">機票促銷</span><span class="cell__meta">各航空官網促銷整理，每日更新</span></a><button type="button" class="pin" data-pin="flights">釘選</button></div>
+      <div class="more-item"><a class="cell" href="events.html" style="--sheet:var(--color-accent)"><span class="cell__label">活動快報</span><span class="cell__meta">親子、週末活動與民生快訊</span></a><button type="button" class="pin" data-pin="events">釘選</button></div>
     </div>
 
     <h2 class="board__group">民生資訊</h2>
     <div class="more-grid">
-      <a class="cell" href="electricity.html" style="--sheet:color-mix(in oklab, var(--color-accent) 38%, var(--color-card))"><span class="cell__label">用電</span><span class="cell__meta">電費試算與家電能效</span></a>
-      <a class="cell" href="oil.html" style="--sheet:var(--color-sugar)"><span class="cell__label">油價</span><span class="cell__meta">本週牌價與走勢</span></a>
-      <a class="cell" href="exchange.html" style="--sheet:var(--color-sand)"><span class="cell__label">匯率</span><span class="cell__meta">15 種貨幣與一年走勢</span></a>
-      <a class="cell" href="salary.html" style="--sheet:var(--color-hill-1)"><span class="cell__label">薪資實領</span><span class="cell__meta">勞健保照官方分級表算</span></a>
+      <div class="more-item"><a class="cell" href="electricity.html" style="--sheet:color-mix(in oklab, var(--color-accent) 38%, var(--color-card))"><span class="cell__label">用電</span><span class="cell__meta">電費試算與家電能效</span></a><button type="button" class="pin" data-pin="electricity">釘選</button></div>
+      <div class="more-item"><a class="cell" href="oil.html" style="--sheet:var(--color-sugar)"><span class="cell__label">油價</span><span class="cell__meta">本週牌價與走勢</span></a><button type="button" class="pin" data-pin="oil">釘選</button></div>
+      <div class="more-item"><a class="cell" href="exchange.html" style="--sheet:var(--color-sand)"><span class="cell__label">匯率</span><span class="cell__meta">15 種貨幣與一年走勢</span></a><button type="button" class="pin" data-pin="exchange">釘選</button></div>
+      <div class="more-item"><a class="cell" href="salary.html" style="--sheet:var(--color-hill-1)"><span class="cell__label">薪資實領</span><span class="cell__meta">勞健保照官方分級表算</span></a><button type="button" class="pin" data-pin="salary">釘選</button></div>
     </div>
 
     <h2 class="board__group">工具</h2>
     <div class="more-grid">
-      <a class="cell" href="photos.html" style="--sheet:var(--color-sugar)"><span class="cell__label">照片整理</span><span class="cell__meta">找重複、相似、模糊照片</span></a>
-      <a class="cell" href="family.html" style="--sheet:var(--color-hill-1)"><span class="cell__label">家人共用</span><span class="cell__meta">家庭共用待辦，即時同步</span></a>
+      <div class="more-item"><a class="cell" href="photos.html" style="--sheet:var(--color-sugar)"><span class="cell__label">照片整理</span><span class="cell__meta">找重複、相似、模糊照片</span></a><button type="button" class="pin" data-pin="photos">釘選</button></div>
+      <div class="more-item"><a class="cell" href="family.html" style="--sheet:var(--color-hill-1)"><span class="cell__label">家人共用</span><span class="cell__meta">家庭共用待辦，即時同步</span></a><button type="button" class="pin" data-pin="family">釘選</button></div>
     </div>
   </div>
 </main>
@@ -76,6 +89,7 @@
 </footer>
 
 <script src="js/tabbar.js"></script>
+<script src="js/more.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>

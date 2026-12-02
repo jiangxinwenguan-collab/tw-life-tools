@@ -1,35 +1,60 @@
-/* 底部分頁列（手機）：全站注入，單一來源；分頁選取照網址判斷。
+/* 底部分頁列（手機）：全站注入，單一來源。
+   首尾固定「首頁／更多」，中間三格使用者自選（更多頁按「釘選」，存 jdxs_tabs_v1）。
    2026-12 大整改，依 文件/細節/使用慣性-2026-12.md。 */
 (function () {
   "use strict";
   if (document.querySelector(".tabbar")) return;
 
+  var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">';
   var IC = {
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7V20h-6v-6h-5v6h-6z"/></svg>',
-    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
-    money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17"/><circle cx="16.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-4-7-7.6-7-11.4A7 7 0 0 1 19 9.6C19 13.4 16 17 12 21z"/><circle cx="12" cy="9.6" r="2.4"/></svg>',
-    more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'
+    home: S + '<path d="M3.5 11 12 4l8.5 7V20h-6v-6h-5v6h-6z"/></svg>',
+    holidays: S + '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+    money: S + '<rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17"/><circle cx="16.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
+    wanted: S + '<path d="M12 21c-4-4-7-7.6-7-11.4A7 7 0 0 1 19 9.6C19 13.4 16 17 12 21z"/><circle cx="12" cy="9.6" r="2.4"/></svg>',
+    more: S + '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+    eat: S + '<path d="M4 11a8 8 0 0 0 16 0"/><path d="M4 11h16"/></svg>',
+    flights: S + '<path d="M3 13.5 21 6l-7.5 14-2.3-6.2z"/><path d="M11.2 13.8 21 6"/></svg>',
+    events: S + '<path d="M12 3.5 14.5 9l6 .6-4.5 4 1.3 5.9L12 16.4l-5.3 3.1L8 13.6l-4.5-4 6-.6z"/></svg>',
+    electricity: S + '<path d="M13 3 5 13.5h5L10.5 21 19 10.5h-5z"/></svg>',
+    oil: S + '<path d="M12 3.5c3.5 4.2 6 7.4 6 10.5a6 6 0 0 1-12 0c0-3.1 2.5-6.3 6-10.5z"/></svg>',
+    exchange: S + '<path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
+    salary: S + '<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>',
+    photos: S + '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 18 10 13l3 3 3.5-3.5 3 3"/></svg>',
+    family: S + '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.4a4.6 4.6 0 0 1 5 4.6"/></svg>'
   };
-  var TABS = [
-    ["index.html", "首頁", "home"],
-    ["holidays.html", "行事曆", "cal"],
-    ["money.html", "記帳", "money"],
-    ["wanted.html", "待去", "pin"],
-    ["more.html", "更多", "more"]
-  ];
+  // key → [檔名, 分頁列上的短名]
+  var PAGES = {
+    holidays: ["holidays.html", "行事曆"], money: ["money.html", "記帳"],
+    wanted: ["wanted.html", "待去"], eat: ["eat.html", "吃什麼"],
+    flights: ["flights.html", "機票"], events: ["events.html", "活動"],
+    electricity: ["electricity.html", "用電"], oil: ["oil.html", "油價"],
+    exchange: ["exchange.html", "匯率"], salary: ["salary.html", "薪資"],
+    photos: ["photos.html", "照片"], family: ["family.html", "家人"]
+  };
+  var DEFAULT = ["holidays", "money", "wanted"];
+  var pins;
+  try { pins = JSON.parse(localStorage.getItem("jdxs_tabs_v1")); } catch (e) { pins = null; }
+  if (!Array.isArray(pins) || !pins.every(k => PAGES[k])) pins = DEFAULT;
+  pins = pins.slice(0, 3);
+
   var here = (location.pathname.split("/").pop() || "index.html");
-  var primary = TABS.some(function (t) { return t[0] === here; });
+  var tabs = [["index.html", "首頁", IC.home]]
+    .concat(pins.map(k => [PAGES[k][0], PAGES[k][1], IC[k]]))
+    .concat([["more.html", "更多", IC.more]]);
+  var primary = tabs.some(t => t[0] === here);
 
   var nav = document.createElement("nav");
   nav.className = "tabbar";
   nav.setAttribute("aria-label", "主要分頁");
-  nav.innerHTML = TABS.map(function (t) {
+  nav.innerHTML = tabs.map(function (t) {
     var on = (t[0] === here) || (!primary && t[0] === "more.html");
     return '<a href="' + t[0] + '"' + (on ? ' aria-current="page"' : "") +
-      '><span class="tabbar__ic">' + IC[t[2]] + "</span><span>" + t[1] + "</span></a>";
+      '><span class="tabbar__ic">' + t[2] + "</span><span>" + t[1] + "</span></a>";
   }).join("");
   document.body.appendChild(nav);
+
+  // 給更多頁的釘選設定用
+  window.JDXS_TABS = { PAGES: PAGES, DEFAULT: DEFAULT, pins: pins, KEY: "jdxs_tabs_v1", IC: IC, el: nav };
 
   // 主按鈕（.fab）通用行為：data-fab-focus="選擇器" → 捲到該欄位並聚焦
   var fab = document.querySelector(".fab[data-fab-focus]");

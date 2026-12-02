@@ -45,9 +45,10 @@
 <main>
   <div class="wrap">
     <div data-today>
+    <div class="homebar"><button type="button" class="todo-edit" id="home-edit">編輯版面</button></div>
     <h2 class="board__group">行事曆</h2>
     <div class="board board--cal">
-      <a class="cell cell--hol" href="holidays.html">
+      <a class="cell cell--hol" href="holidays.html" data-cell="hol">
         <span class="cell__label">距離下個連假</span>
         <span class="cell__fig"><span data-holiday-days>…</span><small> 天</small></span>
         <span class="cell__meta" data-holiday-name></span>
@@ -58,13 +59,13 @@
 
     <h2 class="board__group">機票</h2>
     <div class="board board--fl">
-      <a class="cell cell--flight" href="flights.html">
+      <a class="cell cell--flight" href="flights.html" data-cell="flight">
         <span class="cell__label">機票促銷整理</span>
         <span class="cell__fig"><span data-promo-count>…</span><small> 則</small></span>
         <span class="cell__meta">官網促銷標題轉述，附連結；不是即時票價。</span>
         <span class="cell__go">看各家促銷</span>
       </a>
-      <a class="cell cell--fx" href="exchange.html">
+      <a class="cell cell--fx" href="exchange.html" data-cell="fx">
         <span class="cell__label">匯率，1 美元</span>
         <span class="cell__fig"><span data-fx-usd>…</span><small> 台幣</small></span>
         <span class="cell__meta num">日圓 <span data-fx-jpy>…</span>　<span data-fx-date></span></span>
@@ -74,13 +75,13 @@
 
     <h2 class="board__group">生活</h2>
     <div class="board board--life">
-      <a class="cell cell--money" href="money.html">
+      <a class="cell cell--money" href="money.html" data-cell="money">
         <span class="cell__label">記帳，本月支出</span>
         <span class="cell__fig"><span data-money-exp>…</span><small> 元</small></span>
         <span class="cell__meta" data-money-note>三秒記一筆，資料只在你裝置裡。</span>
         <span class="cell__go">記一筆、看結餘與預算</span>
       </a>
-      <a class="cell cell--eat" href="eat.html">
+      <a class="cell cell--eat" href="eat.html" data-cell="eat">
         <span class="cell__label">吃什麼</span>
         <span class="cell__fig">？</span>
         <span class="cell__meta">選不出來就交給命運，還能抽你的待去清單。</span>
@@ -90,7 +91,7 @@
 
     <h2 class="board__group">民生資訊</h2>
     <div class="board board--daily">
-      <a class="cell cell--oil" href="oil.html">
+      <a class="cell cell--oil" href="oil.html" data-cell="oil">
         <span class="cell__label">今日油價，95 無鉛（元/公升）</span>
         <span class="cell__fig"><span data-oil-95>…</span><small> 元</small></span>
         <span class="cell__spark" data-spark aria-hidden="true"></span>
@@ -98,14 +99,14 @@
         <span class="cell__go">本週牌價與兩年走勢</span>
       </a>
 
-      <a class="cell cell--elec" href="electricity.html">
+      <a class="cell cell--elec" href="electricity.html" data-cell="elec">
         <span class="cell__label">用電，本期是</span>
         <span class="cell__fig" data-season style="font-size:clamp(1.7rem,3.2vw,2.4rem)">…</span>
         <span class="cell__meta" data-season-note></span>
         <span class="cell__go">試算電費，查 14,486 筆家電能效</span>
       </a>
 
-      <a class="cell cell--sal" href="salary.html">
+      <a class="cell cell--sal" href="salary.html" data-cell="sal">
         <span class="cell__label">薪資實領</span>
         <span class="cell__fig" style="font-size:clamp(1.7rem,3.2vw,2.4rem)">算到元</span>
         <span class="cell__meta">勞保健保照 115 年官方分級表查。</span>
@@ -133,6 +134,7 @@
 <script src="data/holidays.js"></script>
 <script src="data/promos.js"></script>
 <script src="js/common.js"></script>
+<script src="js/home.js"></script>
 <script src="js/tabbar.js"></script>
 <script src="js/pwa.js"></script>
 </body>
