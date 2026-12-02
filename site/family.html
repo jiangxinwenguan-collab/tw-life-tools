@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>家人共用｜精打細算</title>
+<meta name="description" content="用 Google 登入，和家人共用待辦清單：共用的全家看得到，個人的只有自己和管理者看得到。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chocolate+Classical+Sans&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="7" fill="%23242634"/><circle cx="8.3" cy="8.3" r="3.1" fill="%23c3dcef"/><circle cx="15.7" cy="8.3" r="3.1" fill="%23f5d449"/><circle cx="8.3" cy="15.7" r="3.1" fill="%2390e0ae"/><circle cx="15.7" cy="15.7" r="3.1" fill="%23f59a8c"/></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#242634">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="精打細算">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="7" fill="var(--color-ink)"/><circle cx="8.3" cy="8.3" r="3.1" fill="var(--color-sugar)"/><circle cx="15.7" cy="8.3" r="3.1" fill="var(--color-accent)"/><circle cx="8.3" cy="15.7" r="3.1" fill="var(--color-mint)"/><circle cx="15.7" cy="15.7" r="3.1" fill="var(--color-accent-3)"/></svg><span>精打細算</span></a>
+    <div class="nav__links">
+      <a href="holidays.html">行事曆</a>
+      <a href="events.html">活動</a>
+      <a href="flights.html">機票促銷</a>
+      <a href="wanted.html">待去清單</a>
+      <a href="photos.html">照片整理</a>
+      <details class="nav__menu">
+        <summary>民生資訊</summary>
+        <div class="nav__drop">
+          <a href="electricity.html">用電</a>
+          <a href="oil.html">油價</a>
+          <a href="exchange.html">匯率</a>
+          <a href="salary.html">薪資實領</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>家人共用</h1>
+    <p class="lead">用 Google 登入，和家人共用一份待辦：<mark>共用的全家看得到</mark>，<mark>個人的只有自己和管理者看得到</mark>。改完大家的畫面馬上更新。</p>
+
+    <p class="result-note" id="fb-status">載入中…</p>
+
+    <!-- 未登入 -->
+    <section id="sec-login" hidden aria-label="登入">
+      <button type="button" class="linkchip" id="btn-login" style="font-size:var(--text-base);padding:var(--space-xs) var(--space-md)">用 Google 登入</button>
+      <p class="result-note">登入只用來辨識你是誰，密碼由 Google 處理，這個網站碰不到。不登入的話，行事曆等功能照常用（資料存在自己手機裡）。</p>
+    </section>
+
+    <!-- 已登入、還沒有家庭 -->
+    <section id="sec-nofam" hidden aria-label="建立或加入家庭">
+      <h2>建立或加入家庭</h2>
+      <div class="calbar" style="align-items:flex-start;gap:var(--space-md);flex-wrap:wrap">
+        <form id="f-create" class="todo-form" style="flex:1 1 16rem">
+          <input type="text" id="create-name" maxlength="20" placeholder="家庭名稱，例：我們家" required aria-label="家庭名稱">
+          <button type="submit" class="linkchip">建立家庭（我當管理者）</button>
+        </form>
+        <form id="f-join" class="todo-form" style="flex:1 1 16rem">
+          <input type="text" id="join-code" maxlength="8" placeholder="輸入 8 碼家庭代碼" required aria-label="家庭代碼" style="text-transform:uppercase" autocomplete="off">
+          <button type="submit" class="linkchip">加入家庭</button>
+        </form>
+      </div>
+      <p class="result-note">加入前請注意：<strong>家庭的管理者看得到你在這裡建的所有待辦（包括個人的）</strong>。資料存在 Google（Firebase）伺服器。</p>
+    </section>
+
+    <!-- 已登入、已有家庭 -->
+    <section id="sec-fam" hidden aria-label="家庭">
+      <div class="calbar">
+        <h2 id="fam-name" style="margin:0"></h2>
+        <span class="result-note num" id="fam-code"></span>
+        <button type="button" class="linkchip" id="btn-copy-code">複製代碼</button>
+      </div>
+      <p class="result-note" id="fam-members"></p>
+      <p class="result-note" id="admin-note" style="color:var(--color-ink);background:color-mix(in oklab, var(--color-sugar) 45%, transparent);border-radius:var(--radius-input);padding:var(--space-xs) var(--space-sm)"></p>
+
+      <h2>共用清單（全家看得到）</h2>
+      <form id="f-shared" class="todo-form" aria-label="新增共用待辦" style="max-width:48rem">
+        <input type="text" id="shared-text" maxlength="60" placeholder="例：繳水電費、買衛生紙" required aria-label="共用待辦內容" style="flex:1 1 14rem">
+        <button type="submit" class="linkchip">加入共用</button>
+      </form>
+      <ul id="shared-list" class="todo-list" style="max-width:48rem"></ul>
+
+      <h2>我的個人待辦（自己＋管理者看得到）</h2>
+      <form id="f-personal" class="todo-form" aria-label="新增個人待辦" style="max-width:48rem">
+        <input type="text" id="personal-text" maxlength="60" placeholder="例：回診拿藥" required aria-label="個人待辦內容" style="flex:1 1 14rem">
+        <button type="submit" class="linkchip">加入個人</button>
+      </form>
+      <ul id="personal-list" class="todo-list" style="max-width:48rem"></ul>
+
+      <section id="sec-admin" hidden aria-label="管理者後台">
+        <h2>管理者後台：每位成員的待辦</h2>
+        <div id="admin-board"></div>
+      </section>
+
+      <div class="calbar" style="margin-top:var(--space-lg)">
+        <button type="button" class="linkchip" id="btn-logout">登出</button>
+        <button type="button" class="linkchip" id="btn-leave">退出家庭</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>共用資料存在 Google Firebase（jdxs-family 專案，台灣機房），只有同家庭成員讀得到；個人待辦只有本人與管理者讀得到（安全規則擋的，不是口頭說說）。登入用 Google 帳號，本站不經手密碼。</p>
+  </div>
+</footer>
+
+<script src="js/firebase-config.js"></script>
+<script type="module" src="js/family.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
