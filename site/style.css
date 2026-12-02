@@ -36,6 +36,10 @@ a:hover { text-decoration: none; }
 /* 加到主畫面全螢幕時，內容會延伸到狀態列與瀏海底下：頂欄讓出安全區，左右也讓（橫向、圓角螢幕） */
 .nav { position: relative; padding-top: env(safe-area-inset-top, 0px); padding-bottom: var(--space-sm); }
 body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+/* 新 iOS 的全螢幕 App 會在頂端鋪一層關不掉的毛玻璃：全螢幕模式再多讓一截，讓霧只蓋到空白紙面 */
+@media (display-mode: standalone) {
+  .nav { padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-lg)); }
+}
 .nav::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: var(--grain), var(--fibre), var(--color-card);
