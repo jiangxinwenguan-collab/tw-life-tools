@@ -3,6 +3,9 @@
   "use strict";
   const D = window.DATA_PROMOS;
   if (!D) return;
+  // 抓來的標題是外部文字，進頁面一律逃逸；連結只收 http(s)
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u) ? esc(u) : "";
 
   document.getElementById("fetched-at").textContent = "上次更新 " + D.fetched_at + "。";
 
@@ -28,25 +31,25 @@
 
   const keysEl = document.getElementById("air-keys");
   keysEl.innerHTML = `<label class="key"><input type="radio" name="air" value="all" checked><span>全部</span></label>` +
-    auto.map(a => `<label class="key"><input type="radio" name="air" value="${a.key}"><span>${a.name.replace(/（.+）/, "")}</span></label>`).join("");
+    auto.map(a => `<label class="key"><input type="radio" name="air" value="${esc(a.key)}"><span>${esc(a.name.replace(/（.+）/, ""))}</span></label>`).join("");
 
   function render() {
     const sel = document.querySelector('input[name="air"]:checked').value;
     const shown = auto.filter(a => sel === "all" || a.key === sel);
     document.getElementById("promo-list").innerHTML = shown.map(a => {
       if (a.error) {
-        return `<a class="promo" href="${a.home}">
-          <span class="promo__air" style="--tint:${TINT[a.key] || "var(--color-paper-3)"}">${a.name}</span>
+        return `<a class="promo" href="${safeUrl(a.home)}">
+          <span class="promo__air" style="--tint:${TINT[a.key] || "var(--color-paper-3)"}">${esc(a.name)}</span>
           <span class="promo__title">這次沒抓到，點進官網促銷頁看</span></a>`;
       }
-      return (a.note ? `<p class="result-note" style="grid-column:1/-1;margin:0">${a.name}：${a.note}。</p>` : "") +
+      return (a.note ? `<p class="result-note" style="grid-column:1/-1;margin:0">${esc(a.name)}：${esc(a.note)}。</p>` : "") +
         a.items.map(it => {
           const p = parseItem(it);
-          return `<a class="promo" href="${it.url}">
-            <span class="promo__air" style="--tint:${TINT[a.key] || "var(--color-paper-3)"}">${a.name.replace(/（.+）/, "")}</span>
-            <span class="promo__title">${p.title}</span>
-            ${p.price ? `<span class="promo__price">${p.price}<small> TWD 起</small></span>` : ""}
-            ${p.book ? `<span class="promo__meta">${p.book}</span>` : ""}
+          return `<a class="promo" href="${safeUrl(it.url) || safeUrl(a.home)}">
+            <span class="promo__air" style="--tint:${TINT[a.key] || "var(--color-paper-3)"}">${esc(a.name.replace(/（.+）/, ""))}</span>
+            <span class="promo__title">${esc(p.title)}</span>
+            ${p.price ? `<span class="promo__price">${esc(p.price)}<small> TWD 起</small></span>` : ""}
+            ${p.book ? `<span class="promo__meta">${esc(p.book)}</span>` : ""}
             <span class="promo__go">官網詳情</span>
           </a>`;
         }).join("");
@@ -57,6 +60,6 @@
   render();
 
   document.getElementById("manual-list").innerHTML = manual.map(a =>
-    `<a class="linkchip" href="${a.home}">${a.name} 官網</a>`
+    `<a class="linkchip" href="${safeUrl(a.home)}">${esc(a.name)} 官網</a>`
   ).join("");
 })();
