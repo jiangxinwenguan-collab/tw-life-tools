@@ -3,3 +3,4 @@ node_modules/
 .env.*
 *.local
 tools/promos/dump/
+測試照片/
