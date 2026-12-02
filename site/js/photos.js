@@ -16,9 +16,9 @@
   let simGroups = [];  // 相似（不含完全相同已涵蓋的）
   let lastMove = [];   // 上一次搬移紀錄 {trashName, origName, parent}
 
-  if (!window.showDirectoryPicker) {
-    $("#ph-unsupported").hidden = false;
-    $("#ph-pick").disabled = true;
+  if (!window.showDirectoryPicker) {        // 手機或不支援的瀏覽器：只留「選取照片分析」
+    $("#ph-pick").hidden = true;
+    $("#ph-desktop-note").hidden = true;
   }
 
   $("#ph-pick").addEventListener("click", async () => {
@@ -51,9 +51,30 @@
       }
     }
     await walk(rootHandle, "");
-    if (!files.length) { prog.textContent = "這個資料夾裡沒有找到照片檔。"; return; }
+    await finishScan(prog, "這個資料夾裡沒有找到照片檔。");
+  }
+
+  // 手機模式：從相簿選一批照片（只能讀，分析後列清單）
+  $("#ph-file").addEventListener("change", async e => {
+    const list = [...e.target.files];
+    e.target.value = "";
+    if (!list.length) return;
+    rootHandle = null;
+    files = []; dupGroups = []; simGroups = []; byPath = {}; lastMove = [];
+    $("#ph-result").hidden = true;
+    const seen = {};
+    for (const f of list) {
+      const n = (seen[f.name] = (seen[f.name] || 0) + 1);   // 同名照片（相簿常見）給編號避免互相蓋掉
+      files.push({ name: f.name, path: n > 1 ? f.name + "（" + n + "）" : f.name, size: f.size, mtime: f.lastModified, handle: null, parent: null, file: f });
+    }
+    await finishScan($("#ph-progress"), "選到的檔案裡沒有照片。");
+  });
+
+  async function finishScan(prog, emptyMsg) {
+    if (!files.length) { prog.textContent = emptyMsg; return; }
+    byPath = {};
     for (const f of files) byPath[f.path] = f;
-    prog.textContent = "找到 " + files.length + " 張，比對完全相同的重複…";
+    prog.textContent = "共 " + files.length + " 張，比對完全相同的重複…";
     await findDuplicates(prog);
     await analyze(prog);
     render();
@@ -286,7 +307,12 @@
       </details>`;
     }).join("");
 
-    $("#undo-move").hidden = !lastMove.length;
+    // 手機（唯讀）模式：藏搬移與刪除，改顯示說明
+    const readOnly = !rootHandle;
+    $("#dup-move").hidden = readOnly;
+    $("#dup-delete").hidden = readOnly;
+    $("#mobile-note").hidden = !readOnly;
+    $("#undo-move").hidden = readOnly || !lastMove.length;
     updateCount();
   }
 

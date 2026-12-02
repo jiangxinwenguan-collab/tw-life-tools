@@ -45,9 +45,13 @@
     <p class="lead">選一個照片資料夾，幫你<mark>按月份分類</mark>、<mark>找出重複照片</mark>。全部在你的電腦裡進行，<strong>照片不會上傳到任何地方</strong>。</p>
 
     <div id="ph-start">
-      <button type="button" class="linkchip" id="ph-pick" style="font-size:var(--text-md);min-height:52px">選擇照片資料夾</button>
-      <p class="result-note" style="margin-top:var(--space-sm)">瀏覽器會先問你允不允許這個網頁讀取該資料夾（要整理才會再問寫入權限）。只支援電腦版 Chrome 或 Edge，請直接用它們開這個網頁；嵌在其他軟體裡的瀏覽器（例如 App 內建預覽）選不了資料夾。</p>
-      <p class="result-note" id="ph-unsupported" hidden style="color:var(--color-error)">你的瀏覽器不支援資料夾存取（需要電腦版 Chrome 或 Edge）。</p>
+      <div class="calbar">
+        <button type="button" class="linkchip" id="ph-pick" style="font-size:var(--text-md);min-height:52px">選擇照片資料夾（電腦）</button>
+        <label class="linkchip" for="ph-file" style="font-size:var(--text-md);min-height:52px;cursor:pointer;display:inline-flex;align-items:center">選取照片分析（手機）</label>
+        <input type="file" id="ph-file" accept="image/*" multiple hidden>
+      </div>
+      <p class="result-note" id="ph-desktop-note" style="margin-top:var(--space-sm)">電腦（Chrome 或 Edge）選資料夾可以直接搬移、刪除照片；嵌在其他軟體裡的瀏覽器選不了資料夾。</p>
+      <p class="result-note">手機沒辦法讓網頁動相簿，所以手機模式是「分析」：從相簿選一批照片（可全選），幫你找出重複、相似、可能模糊的，列成清單讓你回「照片」App 裡刪。照片一樣不會上傳。</p>
     </div>
 
     <p class="result-note num" id="ph-progress" aria-live="polite"></p>
@@ -89,6 +93,7 @@
         <button type="button" class="linkchip" id="dup-move">把勾選的移到「_待刪除」資料夾</button>
         <button type="button" class="linkchip" id="dup-delete" style="color:var(--color-error)">永久刪除勾選（無法復原）</button>
         <button type="button" class="linkchip" id="undo-move" hidden>復原上一次搬移</button>
+        <span class="result-note" id="mobile-note" hidden>手機模式網頁動不了相簿：照上面勾出來的清單，回「照片」App 裡刪。</span>
       </div>
       <p class="result-note">上面每個區塊的縮圖都可以點選勾選，一起處理。「移到 _待刪除」是安全做法：照片搬進原資料夾下的 _待刪除 子資料夾，確認沒問題後你再自己清掉，搬錯了可按「復原上一次搬移」放回去。「永久刪除」不經過資源回收桶，<strong>無法復原</strong>。</p>
 
