@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-02 11:51",
+ "updated": "2026-12-02 21:55",
  "origin": "TPE",
  "note": "Aviasales 搜尋快取的歷史最低來回價（約 2–7 天內），非即時報價；幣別 TWD。實際價格以訂票網站為準。",
  "routes": [
   {
    "dest": "TYO",
    "city": "東京",
-   "price": 6583,
-   "airline": "TR",
-   "depart": "2026-12-28",
-   "ret": "2027-01-07"
+   "price": 7752,
+   "airline": "SL",
+   "depart": "2027-04-06",
+   "ret": "2027-04-23"
   },
   {
    "dest": "OSA",
    "city": "大阪",
-   "price": 6731,
+   "price": 6727,
    "airline": "MM",
    "depart": "2026-12-27",
    "ret": "2027-01-06"
@@ -30,34 +30,34 @@
   {
    "dest": "OKA",
    "city": "沖繩",
-   "price": 4657,
+   "price": 4103,
    "airline": "IT",
    "depart": "2027-01-05",
-   "ret": "2027-01-15"
+   "ret": "2027-01-09"
   },
   {
    "dest": "SPK",
    "city": "札幌",
-   "price": 10261,
-   "airline": "HB",
-   "depart": "2026-12-06",
-   "ret": "2026-12-10"
+   "price": 9860,
+   "airline": "TR",
+   "depart": "2027-01-02",
+   "ret": "2027-01-12"
   },
   {
    "dest": "SEL",
    "city": "首爾",
-   "price": 5773,
+   "price": 5540,
    "airline": "TR",
-   "depart": "2027-06-03",
-   "ret": "2027-06-06"
+   "depart": "2027-07-14",
+   "ret": "2027-07-21"
   },
   {
    "dest": "HKG",
    "city": "香港",
-   "price": 4443,
+   "price": 4339,
    "airline": "UO",
-   "depart": "2027-01-13",
-   "ret": "2027-01-17"
+   "depart": "2027-01-06",
+   "ret": "2027-01-10"
   },
   {
    "dest": "MFM",
