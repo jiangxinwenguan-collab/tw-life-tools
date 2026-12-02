@@ -337,6 +337,18 @@ button.linkchip:disabled { opacity: 0.55; cursor: not-allowed; }
 .filterchip button + button { color: var(--color-muted); padding-left: 0; padding-right: var(--space-xs); }
 .filterchip button:hover { color: var(--color-ink-2); }
 
+/* ── 下拉重新整理（只在加到主畫面的全螢幕模式出現） ── */
+.ptr { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; z-index: 60; transform: translateY(calc(var(--pull, 0px) - 56px)); transition: transform 160ms ease; }
+.ptr.is-drag { transition: none; }
+.ptr__chip { background: var(--grain), var(--fibre), var(--color-card); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 600; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-input); filter: var(--shadow-paper); }
+.ptr__chip.is-ready { color: var(--color-ink); background: var(--grain), var(--fibre), var(--color-accent); }
+.ptr.is-loading .ptr__chip::after { content: ""; display: inline-block; width: 10px; height: 10px; margin-left: var(--space-2xs); border-radius: var(--radius-pill); border: 2px solid var(--color-ink-2); border-top-color: transparent; animation: ptr-spin 700ms linear infinite; vertical-align: -1px; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ptr { transition: none; }
+  .ptr.is-loading .ptr__chip::after { animation: none; border-top-color: var(--color-ink-2); }
+}
+
 /* ── 週檢視 ── */
 .wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2xs); }
 .wk-day { background: var(--color-card); border-radius: var(--radius-card); padding: var(--space-2xs); min-height: 9rem; display: flex; flex-direction: column; gap: var(--space-2xs); }
