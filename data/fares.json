@@ -1,0 +1,103 @@
+{
+ "updated": "2026-12-02 11:51",
+ "origin": "TPE",
+ "note": "Aviasales 搜尋快取的歷史最低來回價（約 2–7 天內），非即時報價；幣別 TWD。實際價格以訂票網站為準。",
+ "routes": [
+  {
+   "dest": "TYO",
+   "city": "東京",
+   "price": 6583,
+   "airline": "TR",
+   "depart": "2026-12-28",
+   "ret": "2027-01-07"
+  },
+  {
+   "dest": "OSA",
+   "city": "大阪",
+   "price": 6731,
+   "airline": "MM",
+   "depart": "2026-12-27",
+   "ret": "2027-01-06"
+  },
+  {
+   "dest": "FUK",
+   "city": "福岡",
+   "price": 6504,
+   "airline": "IT",
+   "depart": "2026-12-28",
+   "ret": "2027-01-07"
+  },
+  {
+   "dest": "OKA",
+   "city": "沖繩",
+   "price": 4657,
+   "airline": "IT",
+   "depart": "2027-01-05",
+   "ret": "2027-01-15"
+  },
+  {
+   "dest": "SPK",
+   "city": "札幌",
+   "price": 10261,
+   "airline": "HB",
+   "depart": "2026-12-06",
+   "ret": "2026-12-10"
+  },
+  {
+   "dest": "SEL",
+   "city": "首爾",
+   "price": 5773,
+   "airline": "TR",
+   "depart": "2027-06-03",
+   "ret": "2027-06-06"
+  },
+  {
+   "dest": "HKG",
+   "city": "香港",
+   "price": 4443,
+   "airline": "UO",
+   "depart": "2027-01-13",
+   "ret": "2027-01-17"
+  },
+  {
+   "dest": "MFM",
+   "city": "澳門",
+   "price": 6430,
+   "airline": "NX",
+   "depart": "2026-12-12",
+   "ret": "2026-12-16"
+  },
+  {
+   "dest": "BKK",
+   "city": "曼谷",
+   "price": 5524,
+   "airline": "FD",
+   "depart": "2027-09-13",
+   "ret": "2027-09-18"
+  },
+  {
+   "dest": "SIN",
+   "city": "新加坡",
+   "price": 6463,
+   "airline": "AK",
+   "depart": "2027-01-12",
+   "ret": "2027-01-17"
+  },
+  {
+   "dest": "DAD",
+   "city": "峴港",
+   "price": 7406,
+   "airline": "9G",
+   "depart": "2026-12-05",
+   "ret": "2026-12-09"
+  },
+  {
+   "dest": "SGN",
+   "city": "胡志明市",
+   "price": 6225,
+   "airline": "VJ",
+   "depart": "2027-10-15",
+   "ret": "2027-10-19"
+  }
+ ]
+}
