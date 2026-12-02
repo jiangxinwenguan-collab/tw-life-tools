@@ -82,6 +82,13 @@
               <option value="monthly">每月這天</option>
               <option value="yearly">每年這天</option>
             </select>
+            <select id="todo-pri" aria-label="優先順序">
+              <option value="md">普通</option>
+              <option value="hi">優先：高</option>
+              <option value="lo">優先：低</option>
+            </select>
+            <input type="text" id="todo-tags" maxlength="60" placeholder="標籤，逗號分開（可不填）" autocomplete="off" aria-label="標籤">
+            <p class="result-note" style="flex:1 0 100%;margin:0">加好之後，點每一筆右邊的「✎」可以再加備註與子任務。</p>
             <button type="submit" class="linkchip">加入</button>
           </form>
         </div>
@@ -92,8 +99,10 @@
 
     <section aria-label="待辦總覽">
       <h2>接下來 30 天的待辦</h2>
-      <div class="fields" style="grid-template-columns:minmax(0,22rem);margin-bottom:var(--space-sm)">
-        <input type="search" id="todo-search" placeholder="搜尋全部待辦" aria-label="搜尋待辦" autocomplete="off">
+      <div class="calbar" style="margin-bottom:var(--space-sm)">
+        <input type="search" id="todo-search" placeholder="搜尋內容、備註或標籤" aria-label="搜尋待辦" autocomplete="off" style="flex:1 1 14rem;max-width:22rem">
+        <button type="button" class="linkchip" id="filter-save">儲存這個搜尋</button>
+        <span id="filter-chips" class="filterchips" aria-label="儲存的搜尋"></span>
       </div>
       <ul id="agenda" class="todo-list"></ul>
       <p class="result-note" id="backup-warn" hidden style="color:var(--color-ink);background:color-mix(in oklab, var(--color-accent) 45%, transparent);border-radius:var(--radius-input);padding:var(--space-xs) var(--space-sm)"></p>

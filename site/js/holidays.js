@@ -75,13 +75,18 @@
       const d = JSON.parse(localStorage.getItem(LS_KEY));
       if (d && Array.isArray(d.todos)) return d;
     } catch (e) { /* 讀不到就當空 */ }
-    return { todos: [], lastBackup: null };
+    return { todos: [], filters: [], lastBackup: null };
   }
   function saveStore() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) { /* 存不進去（無痕等）就算了 */ }
   }
   let store = loadStore();
+  if (!Array.isArray(store.filters)) store.filters = [];   // 舊備份沒有這欄
   const COLORS = { "accent": "var(--color-accent)", "accent-2": "var(--color-accent-2)", "mint": "var(--color-mint-deep)", "accent-3": "var(--color-accent-3)", "kraft": "var(--color-kraft)" };
+  const PRI_TAG = { hi: "高", lo: "低" };
+  const PRI_RANK = { hi: 0, md: 1, lo: 2 };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let editId = null;   // 目前展開編輯面板的待辦
 
   function occursOn(t, key) {
     if (t.repeat === "monthly") return t.date.slice(6, 8) === key.slice(6, 8) && key >= t.date;
@@ -238,13 +243,39 @@
   const REPEAT_TAG = { monthly: "每月", yearly: "每年" };
   function fmtKey(key) { return Number(key.slice(4, 6)) + "/" + Number(key.slice(6, 8)); }
 
-  function todoItemHtml(t, dateKey) {
+  function editorHtml(t) {
+    return `<div class="todo-editor">
+      <label>備註<textarea data-f="note" rows="2" maxlength="200" placeholder="補充說明">${esc(t.note || "")}</textarea></label>
+      <div class="todo-editor__row">
+        <label>標籤<input data-f="tags" maxlength="60" placeholder="逗號分開，例：家裡,帳單" value="${esc((t.tags || []).join(","))}"></label>
+        <label>優先順序<select data-f="pri">
+          <option value="md"${!t.pri || t.pri === "md" ? " selected" : ""}>普通</option>
+          <option value="hi"${t.pri === "hi" ? " selected" : ""}>高</option>
+          <option value="lo"${t.pri === "lo" ? " selected" : ""}>低</option>
+        </select></label>
+      </div>
+      <div class="todo-subs">
+        <p>子任務</p>
+        <ul>${(t.subs || []).map((s, i) => `<li><label><input type="checkbox" data-sub="${i}" ${s.done ? "checked" : ""}><span>${esc(s.text)}</span></label><button type="button" class="todo-del" data-subdel="${i}" aria-label="刪除子任務">✕</button></li>`).join("")}</ul>
+        <form class="todo-subform"><input type="text" maxlength="40" placeholder="新增子任務" aria-label="子任務內容"><button type="submit" class="linkchip">加入</button></form>
+      </div></div>`;
+  }
+
+  function todoItemHtml(t, agendaKey) {
+    const subs = t.subs || [];
+    const subsDone = subs.filter(s => s.done).length;
     return `<li class="todo-item${t.done ? " is-done" : ""}" data-id="${t.id}">
       <label><input type="checkbox" ${t.done ? "checked" : ""} aria-label="完成">
         <i style="background:${COLORS[t.color] || COLORS.accent}"></i>
-        <span>${t.text}</span></label>
-      ${t.repeat !== "none" ? `<em>${REPEAT_TAG[t.repeat]} ${fmtKey(t.date)}</em>` : (dateKey ? `<em class="num">${fmtKey(t.date)}</em>` : "")}
-      <button type="button" class="todo-del" aria-label="刪除">✕</button></li>`;
+        ${agendaKey ? `<span class="num" style="color:var(--color-muted)">${fmtKey(agendaKey)}</span>` : ""}
+        ${PRI_TAG[t.pri] ? `<b class="todo-pri todo-pri--${t.pri}">${PRI_TAG[t.pri]}</b>` : ""}
+        <span>${esc(t.text)}${(t.tags || []).map(g => `<small class="tagchip">${esc(g)}</small>`).join("")}</span></label>
+      ${subs.length ? `<em class="num" title="子任務完成數">${subsDone}/${subs.length}</em>` : ""}
+      ${t.note ? `<em title="${esc(t.note)}">備註</em>` : ""}
+      ${t.repeat !== "none" ? `<em>${REPEAT_TAG[t.repeat]} ${fmtKey(t.date)}</em>` : ""}
+      <button type="button" class="todo-edit${editId === t.id ? " is-on" : ""}" aria-label="編輯詳情" aria-expanded="${editId === t.id}">✎</button>
+      <button type="button" class="todo-del" aria-label="刪除">✕</button>
+      ${editId === t.id ? editorHtml(t) : ""}</li>`;
   }
 
   function renderTodos() {
@@ -262,9 +293,9 @@
     const items = [];
     if (q) {
       for (const t of store.todos) {
-        if (t.text.includes(q)) items.push({ key: t.date, t });
+        const blob = t.text + " " + (t.note || "") + " " + (t.tags || []).join(" ");
+        if (blob.includes(q)) items.push({ key: t.date, t });
       }
-      items.sort((a, b) => a.key.localeCompare(b.key));
     } else {
       const base = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
       for (let i = 0; i < 30; i++) {
@@ -273,14 +304,10 @@
         for (const t of todosFor(key)) if (!t.done || t.repeat !== "none") items.push({ key, t });
       }
     }
+    // 同一天內，優先高的排前面
+    items.sort((a, b) => a.key.localeCompare(b.key) || (PRI_RANK[a.t.pri] ?? 1) - (PRI_RANK[b.t.pri] ?? 1));
     $("#agenda").innerHTML = items.length
-      ? items.map(x => `<li class="todo-item${x.t.done ? " is-done" : ""}" data-id="${x.t.id}">
-          <label><input type="checkbox" ${x.t.done ? "checked" : ""} aria-label="完成">
-            <i style="background:${COLORS[x.t.color] || COLORS.accent}"></i>
-            <span class="num" style="color:var(--color-muted)">${fmtKey(x.key)}</span>
-            <span>${x.t.text}</span></label>
-          ${x.t.repeat !== "none" ? `<em>${REPEAT_TAG[x.t.repeat]}</em>` : ""}
-          <button type="button" class="todo-del" aria-label="刪除">✕</button></li>`).join("")
+      ? items.map(x => todoItemHtml(x.t, x.key)).join("")
       : `<li class="result-note" style="padding:var(--space-2xs) 0">${q ? "找不到符合的待辦。" : "接下來 30 天沒有待辦。點上面月曆的日期就能新增。"}</li>`;
 
     // 備份提醒
@@ -303,17 +330,54 @@
     if (!li) return;
     const t = store.todos.find(x => String(x.id) === li.dataset.id);
     if (!t) return;
-    if (e.target.closest(".todo-del")) {
+    const subdel = e.target.closest("[data-subdel]");
+    if (subdel) {                                           // 刪子任務（在刪整筆之前判斷）
+      t.subs.splice(Number(subdel.dataset.subdel), 1);
+      todoChanged();
+    } else if (e.target.closest(".todo-edit")) {            // 展開／收合編輯面板
+      editId = editId === t.id ? null : t.id;
+      renderTodos(); renderAgenda();
+    } else if (e.target.closest(".todo-del")) {
       if (!confirm("刪除「" + t.text + "」？" + (t.repeat !== "none" ? "（整個重複系列都會刪）" : ""))) return;
+      if (editId === t.id) editId = null;
       store.todos = store.todos.filter(x => x !== t);
       todoChanged();
+    } else if (e.target.matches("input[data-sub]")) {       // 勾子任務
+      t.subs[Number(e.target.dataset.sub)].done = e.target.checked;
+      saveStore(); renderTodos(); renderAgenda();
     } else if (e.target.matches('input[type="checkbox"]')) {
       t.done = e.target.checked;
       todoChanged();
     }
   }
-  $("#todo-list").addEventListener("click", handleListClick);
-  $("#agenda").addEventListener("click", handleListClick);
+  function handleListChange(e) {
+    const f = e.target.dataset.f;
+    if (!f) return;
+    const li = e.target.closest(".todo-item");
+    const t = li && store.todos.find(x => String(x.id) === li.dataset.id);
+    if (!t) return;
+    if (f === "note") t.note = e.target.value.trim();
+    if (f === "tags") t.tags = e.target.value.split(/[,，、\s]+/).map(s => s.trim()).filter(Boolean).slice(0, 5);
+    if (f === "pri") t.pri = e.target.value;
+    saveStore(); renderTodos(); renderAgenda();
+  }
+  function handleListSubmit(e) {
+    const form = e.target.closest(".todo-subform");
+    if (!form) return;
+    e.preventDefault();
+    const li = form.closest(".todo-item");
+    const t = li && store.todos.find(x => String(x.id) === li.dataset.id);
+    if (!t) return;
+    const v = form.querySelector("input").value.trim();
+    if (!v) return;
+    (t.subs = t.subs || []).push({ text: v, done: false });
+    saveStore(); renderTodos(); renderAgenda();
+  }
+  for (const id of ["#todo-list", "#agenda"]) {
+    $(id).addEventListener("click", handleListClick);
+    $(id).addEventListener("change", handleListChange);
+    $(id).addEventListener("submit", handleListSubmit);
+  }
 
   $("#todo-form").addEventListener("submit", e => {
     e.preventDefault();
@@ -324,17 +388,42 @@
       date: selected, text,
       color: document.querySelector('input[name="todocolor"]:checked').value,
       repeat: $("#todo-repeat").value,
+      pri: $("#todo-pri").value,
+      tags: $("#todo-tags").value.split(/[,，、\s]+/).map(s => s.trim()).filter(Boolean).slice(0, 5),
+      note: "", subs: [],
       done: false,
     });
     $("#todo-text").value = "";
+    $("#todo-tags").value = "";
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e2) {}
     todoChanged();
   });
 
   $("#todo-search").addEventListener("input", renderAgenda);
 
+  // ── 儲存的搜尋 ──
+  function renderFilters() {
+    $("#filter-chips").innerHTML = store.filters.map((f, i) =>
+      `<span class="filterchip"><button type="button" data-apply="${i}">${esc(f)}</button><button type="button" data-fdel="${i}" aria-label="刪除儲存的搜尋 ${esc(f)}">✕</button></span>`).join("");
+  }
+  $("#filter-save").addEventListener("click", () => {
+    const q = $("#todo-search").value.trim();
+    if (!q) { alert("先在搜尋框輸入關鍵字，再按「儲存這個搜尋」。"); return; }
+    if (!store.filters.includes(q)) {
+      store.filters.push(q);
+      saveStore(); renderFilters();
+    }
+  });
+  $("#filter-chips").addEventListener("click", e => {
+    const del = e.target.closest("[data-fdel]");
+    if (del) { store.filters.splice(Number(del.dataset.fdel), 1); saveStore(); renderFilters(); return; }
+    const ap = e.target.closest("[data-apply]");
+    if (ap) { $("#todo-search").value = store.filters[Number(ap.dataset.apply)]; renderAgenda(); }
+  });
+  renderFilters();
+
   $("#todo-export").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), todos: store.todos }, null, 1)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), todos: store.todos, filters: store.filters }, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "精打細算-待辦備份-" + new Date().toISOString().slice(0, 10) + ".json";
@@ -355,6 +444,8 @@
         if (!Array.isArray(todos)) throw new Error("格式不對");
         if (!confirm("匯入 " + todos.length + " 筆待辦，並取代現有的 " + store.todos.length + " 筆？")) return;
         store.todos = todos.filter(t => t && t.date && t.text);
+        if (Array.isArray(d.filters)) store.filters = d.filters.filter(f => typeof f === "string");
+        renderFilters();
         todoChanged();
       } catch (err) {
         alert("讀不懂這個備份檔：" + err.message);
