@@ -62,4 +62,23 @@
   document.getElementById("manual-list").innerHTML = manual.map(a =>
     `<a class="linkchip" href="${safeUrl(a.home)}">${esc(a.name)} 官網</a>`
   ).join("");
+
+  // 參考票價（Travelpayouts 快取歷史價；第一次自動更新跑完才有資料檔）
+  const F = window.DATA_FARES;
+  const faresSec = document.querySelector('[aria-label="參考票價"]');
+  if (!F || !F.routes || !F.routes.length) {
+    if (faresSec) faresSec.hidden = true;
+  } else {
+    document.getElementById("fares-note").textContent =
+      `搜尋快取裡的歷史最低來回價（新台幣），不是即時報價——當作「大概多少錢」的參考，點卡片開 Google 航班查現價。上次更新 ${F.updated}。`;
+    document.getElementById("fares-list").innerHTML = F.routes.map(r => {
+      const g = "https://www.google.com/travel/flights?q=" + encodeURIComponent(`TPE to ${r.dest}`);
+      const dates = r.depart ? `${esc(r.depart.slice(5))} 去${r.ret ? `、${esc(r.ret.slice(5))} 回` : ""}` : "";
+      return `<a class="promo" href="${g}">
+        <span class="promo__air" style="--tint:var(--color-paper-3)">${esc(r.city)}</span>
+        <span class="promo__title">NT$ ${Number(r.price).toLocaleString("zh-Hant-TW")} 起</span>
+        <span class="promo__date num">${dates}</span>
+      </a>`;
+    }).join("");
+  }
 })();
