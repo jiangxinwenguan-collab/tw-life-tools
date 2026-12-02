@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="wanted" data-tint>
 
 <nav class="nav" aria-label="主導覽">
   <div class="wrap">
@@ -98,6 +98,7 @@
       <p class="result-note">地圖由 OpenStreetMap 提供（免費開放資料）；地點搜尋用 Nominatim。想導航時用每筆的「Google 地圖」按鈕開手機的地圖 App。</p>
     </section>
   </div>
+<button type="button" class="fab" data-fab-focus="#w-name">新增待去</button>
 </main>
 
 <footer>
@@ -108,6 +109,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/wanted.js"></script>
+<script src="js/tabbar.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>

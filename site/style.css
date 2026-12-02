@@ -449,3 +449,138 @@ footer a { color: var(--color-muted); }
 @media (prefers-reduced-motion: reduce) {
   .key span, .cell { transition: none; }
 }
+
+/* ── 底部分頁列（手機）：撕紙條翻上來，拇指搆得到 ── */
+/* 2026-12 大整改：手機導覽照 App 慣性放底部（參考 文件/細節/使用慣性-2026-12.md） */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-nav);
+  display: none;
+  background: var(--grain), var(--fibre), var(--color-card);
+  clip-path: polygon(0 9px, 5% 3px, 12% 10px, 20% 4px, 29% 9px, 37% 2px, 46% 10px, 54% 5px, 63% 9px, 71% 3px, 80% 10px, 88% 4px, 95% 9px, 100% 6px, 100% 100%, 0 100%);
+  filter: var(--shadow-paper);
+  padding: var(--space-md) var(--space-2xs) calc(var(--space-2xs) + env(safe-area-inset-bottom, 0px));
+}
+.tabbar a {
+  flex: 1 1 0; min-width: 0; min-height: 48px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3xs);
+  font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-2); text-decoration: none;
+  border-radius: var(--radius-stock);
+}
+.tabbar__ic { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 27px; border-radius: var(--radius-pill); }
+.tabbar__ic svg { width: 22px; height: 22px; }
+.tabbar a[aria-current="page"] { color: var(--color-ink); }
+.tabbar a[aria-current="page"] .tabbar__ic { background: var(--grain), var(--fibre), var(--color-ink); color: var(--color-card); }
+.tabbar a:active .tabbar__ic { background: var(--color-paper-3); }
+@media (max-width: 52rem) {
+  .tabbar { display: flex; }
+  .nav__links { display: none; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  footer { padding-bottom: var(--space-lg); }
+}
+
+/* ── 每頁一顆主按鈕：浮在分頁列上方的藥丸（手機才浮） ── */
+.fab {
+  position: fixed; left: 50%; translate: -50% 0; z-index: var(--z-sticky);
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  display: none; align-items: center; gap: var(--space-2xs);
+  min-height: 52px; padding: 0 var(--space-lg);
+  border: 0; cursor: pointer;
+  border-radius: var(--radius-pill);
+  background: var(--grain), var(--fibre), var(--color-ink); color: var(--color-card);
+  font: 600 var(--text-md) var(--font-body);
+  box-shadow: var(--shadow-hover);
+}
+.fab:active { translate: -50% 2px; }
+@media (max-width: 52rem) { .fab { display: inline-flex; } }
+
+/* ── 記帳輸入：分類圖示格＋大數字鍵盤（罐頭式） ── */
+.m-sheet { max-width: 26rem; }
+.m-amt-row { display: flex; align-items: baseline; gap: var(--space-2xs); margin-bottom: var(--space-sm); }
+.m-amt { font-weight: 700; font-size: clamp(2.2rem, 9vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-display); }
+.m-amt-row small { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
+.m-close { display: none; margin-left: auto; border: 0; background: var(--color-paper-3); color: var(--color-ink-2); font: 600 var(--text-sm) var(--font-body); cursor: pointer; min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); }
+@media (max-width: 52rem) { .m-close { display: inline-flex; align-items: center; } }
+.m-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xs); margin-bottom: var(--space-sm); }
+.m-cat { position: relative; }
+.m-cat input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.m-cat span {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2xs);
+  min-height: 64px; padding: var(--space-xs) var(--space-3xs);
+  border-radius: var(--radius-stock);
+  font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-2);
+  background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+.m-cat i {
+  display: inline-flex; align-items: center; justify-content: center; font-style: normal;
+  width: 34px; height: 34px; border-radius: var(--radius-pill);
+  background: var(--grain), var(--fibre), var(--c, var(--color-paper-3)); color: var(--color-ink);
+}
+.m-cat i svg { width: 18px; height: 18px; }
+.m-cat input:checked + span { background: var(--grain), var(--fibre), color-mix(in oklab, var(--c, var(--color-paper-3)) 38%, var(--color-card)); box-shadow: 0 0 0 2px var(--color-ink); color: var(--color-ink); }
+.m-cat input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.m-meta { display: flex; gap: var(--space-xs); margin-bottom: var(--space-xs); }
+.m-meta input[type="text"] { flex: 1 1 auto; min-width: 0; height: 44px; }
+.m-meta input[type="date"] { flex: 0 1 10em; height: 44px; border: 1px solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-card); color: var(--color-ink); padding: 0 var(--space-xs); font: 500 var(--text-sm) var(--font-body); }
+.m-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xs); }
+.m-pad button {
+  --edge: 3px;
+  min-height: 56px; border: 0; cursor: pointer;
+  border-radius: var(--radius-stock);
+  font: 600 var(--text-lg) var(--font-body); color: var(--color-ink);
+  background: var(--grain), var(--fibre), var(--color-card);
+  box-shadow: inset 0 0 0 1px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge);
+  font-variant-numeric: tabular-nums;
+}
+.m-pad button:active { --edge: 1px; translate: 0 2px; }
+.m-pad .m-ok {
+  grid-column: 4; grid-row: 1 / span 4;
+  background: var(--grain), var(--fibre), var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-edge), 0 var(--edge) 0 0 var(--color-accent-deep);
+  font-size: var(--text-md); writing-mode: initial;
+}
+@media (max-width: 52rem) {
+  .m-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-modal);
+    max-width: none; margin: 0;
+    background: var(--grain), var(--fibre), var(--color-card);
+    clip-path: polygon(0 10px, 6% 3px, 14% 11px, 23% 4px, 32% 10px, 41% 2px, 50% 11px, 59% 5px, 68% 10px, 77% 3px, 86% 11px, 94% 4px, 100% 8px, 100% 100%, 0 100%);
+    padding: var(--space-lg) var(--space-md) calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+    translate: 0 105%; visibility: hidden;
+    transition: translate var(--dur-short) var(--ease-out), visibility 0s var(--dur-short);
+  }
+  .m-sheet.is-open { translate: 0 0; visibility: visible; transition: translate var(--dur-short) var(--ease-out); }
+}
+
+/* 月總覽卡：小標在上、大數字在下（大數字→說明的層級） */
+.bigfig__label { display: block; font-size: var(--text-xs); color: var(--color-ink-2); margin-bottom: var(--space-2xs); }
+.bigfig__num { font-weight: 600; font-size: clamp(1.3rem, 5vw, 1.9rem); line-height: 1.1; }
+
+/* ── 每頁自己的色：標題下一小條色紙（同首頁看板那格的顏色） ── */
+body[data-tint] h1::after { content: ""; display: block; width: 2.6em; height: 8px; margin-top: var(--space-2xs); border-radius: var(--radius-pill); background: var(--grain), var(--fibre), var(--tint); }
+body[data-page="holidays"] { --tint: var(--color-hill-2); }
+body[data-page="money"] { --tint: var(--color-mint); }
+body[data-page="eat"] { --tint: var(--color-accent-3); }
+body[data-page="oil"] { --tint: var(--color-sugar); }
+body[data-page="electricity"] { --tint: color-mix(in oklab, var(--color-accent) 38%, var(--color-card)); }
+body[data-page="flights"] { --tint: color-mix(in oklab, var(--color-accent-3) 42%, var(--color-card)); }
+body[data-page="exchange"] { --tint: var(--color-sand); }
+body[data-page="salary"] { --tint: var(--color-hill-1); }
+body[data-page="events"] { --tint: var(--color-accent); }
+body[data-page="wanted"] { --tint: var(--color-kraft); }
+body[data-page="photos"] { --tint: var(--color-sugar); }
+body[data-page="family"] { --tint: var(--color-hill-1); }
+
+/* ── 更多頁：工具清單 ── */
+.more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--space-sm); margin-top: var(--space-sm); }
+.more-grid .cell { min-height: 0; padding: var(--space-md); }
+.more-grid .cell__label { font-size: var(--text-md); font-weight: 600; color: var(--color-ink); }
+.more-grid .cell__meta { min-height: 2lh; }
+
+/* ── 觸控尺寸（手指操作時小按鍵加大到 44px；見使用慣性文件第二節） ── */
+@media (pointer: coarse) {
+  .todo-del, .todo-edit, .wk-move button, .cal__mbtn, .filterchip button { min-height: 44px; min-width: 44px; }
+  .todo-subform input { height: 44px; }
+  #eat-go { width: 100%; min-height: 56px; justify-content: center; }
+}
+/* 吃什麼：整頁唯一主動作，上主色 */
+#eat-go { background: var(--grain), var(--fibre), var(--color-accent); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-edge), 0 var(--edge) 0 0 var(--color-accent-deep); }

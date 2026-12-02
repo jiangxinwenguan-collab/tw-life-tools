@@ -6,7 +6,18 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = n => Number(n).toLocaleString("zh-Hant-TW");
 
-  // 每個分類一個固定顏色（抄記帳 App 的通例：顏色跟著分類走，一眼認得）
+  // 每個分類一個固定顏色＋一個圖示（抄記帳 App 的通例：顏色跟著分類走，一眼認得）
+  const I = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}${extra || ""}</svg>`;
+  const ICON = {
+    food: I('<path d="M4 11a8 8 0 0 0 16 0z"/><path d="M4 11h16"/>'),
+    transport: I('<rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 10h14"/>', '<circle cx="8.5" cy="19" r="1.4"/><circle cx="15.5" cy="19" r="1.4"/>'),
+    shop: I('<path d="M6 8h12l-1.2 12H7.2z"/><path d="M9 8a3 3 0 0 1 6 0"/>'),
+    fun: I('<rect x="3.5" y="7" width="17" height="10" rx="2"/><path d="M15 7v10" stroke-dasharray="2.4 2.2"/>'),
+    daily: I('<path d="M3.5 11 12 4l8.5 7V20h-17z"/>'),
+    med: I('<path d="M12 5v14M5 12h14" stroke-width="2.6"/>'),
+    other: I('<circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/>'),
+    inc: I('<circle cx="12" cy="12" r="8"/><path d="M12 16V8M9 11l3-3 3 3"/>'),
+  };
   const CATS = [
     ["food", "餐飲", "var(--color-accent-3)"], ["transport", "交通", "var(--color-sugar)"],
     ["shop", "購物", "var(--color-sand)"], ["fun", "娛樂", "var(--color-accent)"],
@@ -26,18 +37,47 @@
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
   let ym = today().slice(0, 7);   // 目前檢視的月份 YYYY-MM
 
-  /* 分類鍵 */
+  /* 分類格：圖示＋名稱，一格一色 */
   $("#m-cats").innerHTML = CATS.map(([k, n, tint], i) =>
-    `<label class="key"><input type="radio" name="mcat" value="${k}" ${i === 0 ? "checked" : ""}><span><span aria-hidden="true" style="display:inline-block;width:.65em;height:.65em;border-radius:3px;background:${tint};margin-right:var(--space-3xs);vertical-align:baseline"></span>${n}</span></label>`).join("");
+    `<label class="m-cat" style="--c:${tint}"><input type="radio" name="mcat" value="${k}" ${i === 0 ? "checked" : ""}><span><i>${ICON[k]}</i>${n}</span></label>`).join("");
   $("#m-date").value = today();
   $("#m-cats").addEventListener("change", () => {
     $("#m-add").textContent = document.querySelector('input[name="mcat"]:checked').value === "inc" ? "記收入" : "記支出";
   });
 
+  /* 大數字鍵盤：點出金額，不叫出系統鍵盤 */
+  let amtStr = "";
+  const showAmt = () => { $("#m-amt-show").textContent = fmt(Number(amtStr || 0)); };
+  $("#m-pad").innerHTML =
+    ["7", "8", "9", "4", "5", "6", "1", "2", "3", "00", "0", "退格"]
+      .map(k => `<button type="button" data-k="${k}">${k}</button>`).join("") +
+    `<button type="submit" class="m-ok" id="m-add">記支出</button>`;
+  $("#m-pad").addEventListener("click", e => {
+    const b = e.target.closest("[data-k]");
+    if (!b) return;
+    const k = b.dataset.k;
+    if (k === "退格") amtStr = amtStr.slice(0, -1);
+    else if (amtStr.length < 9) {
+      if (k === "00") { if (amtStr) amtStr = (amtStr + "00").slice(0, 9); }
+      else if (!(k === "0" && !amtStr)) amtStr += k;
+    }
+    showAmt();
+  });
+
+  /* 手機：清單優先，「記一筆」浮鈕打開輸入面板 */
+  const sheet = $("#m-sheet"), fab = $("#m-fab");
+  const openSheet = o => {
+    sheet.classList.toggle("is-open", o);
+    fab.setAttribute("aria-expanded", String(o));
+  };
+  fab.addEventListener("click", () => openSheet(!sheet.classList.contains("is-open")));
+  $("#m-close").addEventListener("click", () => openSheet(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") openSheet(false); });
+
   /* 新增 */
   $("#m-form").addEventListener("submit", e => {
     e.preventDefault();
-    const amt = Math.round(Number($("#m-amt").value));
+    const amt = Math.round(Number(amtStr));
     if (!amt || amt <= 0) return;
     const cat = document.querySelector('input[name="mcat"]:checked').value;
     store.entries.unshift({
@@ -49,10 +89,11 @@
       type: cat === "inc" ? "inc" : "exp",
     });
     save();
-    $("#m-amt").value = ""; $("#m-note").value = "";
+    amtStr = ""; showAmt();
+    $("#m-note").value = "";
     ym = ($("#m-date").value || today()).slice(0, 7);
     render();
-    $("#m-amt").focus();
+    openSheet(false);
   });
 
   /* 月份切換 */

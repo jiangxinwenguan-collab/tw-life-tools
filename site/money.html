@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="精打細算">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="money" data-tint>
 
 <nav class="nav" aria-label="主導覽">
   <div class="wrap">
@@ -47,13 +47,18 @@
     <h1>記帳</h1>
     <p class="lead"><mark>三秒記一筆</mark>：金額、點個分類就好。月結餘、分類占比、<mark>預算進度</mark>一眼看。資料只存在這台裝置，免註冊。</p>
 
-    <form id="m-form" class="todo-form" aria-label="記一筆" style="max-width:48rem">
-      <input type="number" id="m-amt" inputmode="decimal" min="0" step="1" placeholder="金額" required aria-label="金額" style="flex:1 1 7rem;max-width:10rem">
-      <input type="text" id="m-note" maxlength="30" placeholder="備註（可不填）" autocomplete="off" aria-label="備註" style="flex:1 1 9rem">
-      <input type="date" id="m-date" aria-label="日期">
-      <button type="submit" class="linkchip" id="m-add">記支出</button>
-      <div class="keys" role="radiogroup" aria-label="分類" id="m-cats" style="flex:1 0 100%"></div>
-    </form>
+    <section class="m-sheet" id="m-sheet" aria-label="記一筆">
+      <form id="m-form">
+        <div class="m-amt-row"><output class="m-amt" id="m-amt-show" aria-live="polite">0</output><small>元</small><button type="button" class="m-close" id="m-close">收起</button></div>
+        <div class="m-cats" role="radiogroup" aria-label="分類" id="m-cats"></div>
+        <div class="m-meta">
+          <input type="text" id="m-note" maxlength="30" placeholder="備註（可不填）" autocomplete="off" aria-label="備註">
+          <input type="date" id="m-date" aria-label="日期">
+        </div>
+        <div class="m-pad" id="m-pad"></div>
+      </form>
+    </section>
+    <button type="button" class="fab" id="m-fab" aria-expanded="false" aria-controls="m-sheet">記一筆</button>
 
     <section aria-label="本月總覽">
       <div class="calbar" style="margin-top:var(--space-md)">
@@ -95,6 +100,7 @@
 </footer>
 
 <script src="js/money.js"></script>
+<script src="js/tabbar.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>
