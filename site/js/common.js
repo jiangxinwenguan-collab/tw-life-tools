@@ -143,3 +143,21 @@
     }
   }
 })();
+
+/* 首頁：記帳格子的本月支出 */
+(function () {
+  "use strict";
+  var el = document.querySelector("[data-money-exp]");
+  if (!el) return;
+  var exp = 0, n = 0;
+  try {
+    var s = JSON.parse(localStorage.getItem("jdxs_money_v1")) || {};
+    var ym = new Date().toISOString().slice(0, 7);
+    (s.entries || []).forEach(function (x) {
+      if (x.type === "exp" && (x.date || "").slice(0, 7) === ym) { exp += x.amount; n++; }
+    });
+  } catch (e) {}
+  el.textContent = exp.toLocaleString("zh-Hant-TW");
+  var note = document.querySelector("[data-money-note]");
+  if (note && n) note.textContent = "本月已記 " + n + " 筆。";
+})();

@@ -77,6 +77,9 @@ mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); co
 .board.board--fl { grid-template-columns: 1fr 1fr; grid-template-areas: "flight fx"; }
 .cell--fx { grid-area: fx; --sheet: var(--color-sand); }
 .cell--sal { grid-area: sal; --sheet: var(--color-hill-1); }
+.board.board--life { grid-template-columns: 1fr 1fr; grid-template-areas: "money eat"; }
+.cell--money { grid-area: money; --sheet: var(--color-mint); }
+.cell--eat { grid-area: eat; --sheet: var(--color-accent-3); }
 .cell {
   --sheet: var(--color-card);
   transition: translate var(--dur-micro) var(--ease-snap), rotate var(--dur-short) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
@@ -439,6 +442,7 @@ footer a { color: var(--color-muted); }
   .board--daily { grid-template-areas: "oil" "elec" "sal"; }
   .board--fl { grid-template-areas: "flight" "fx"; }
   .board--cal { grid-template-areas: "hol"; }
+  .board--life { grid-template-areas: "money" "eat"; }
   .cell { min-height: 0; }
 }
 

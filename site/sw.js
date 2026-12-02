@@ -1,8 +1,8 @@
 /* 精打細算 service worker：連得上網路就拿最新的，拿到順手存一份；斷網時用存檔。
    資料（促銷、匯率、油價）每天更新，所以一律網路優先，不會卡舊資料。 */
-const CACHE = "jdxs-v4";
+const CACHE = "jdxs-v5";
 const SHELL = [
-  "./", "./index.html", "./holidays.html", "./flights.html", "./photos.html", "./wanted.html", "./events.html", "./family.html",
+  "./", "./index.html", "./holidays.html", "./flights.html", "./photos.html", "./wanted.html", "./events.html", "./family.html", "./money.html", "./eat.html",
   "./electricity.html", "./appliances.html", "./oil.html", "./exchange.html", "./salary.html",
   "./style.css", "./tokens.css", "./base.css", "./manifest.webmanifest",
 ];
