@@ -353,6 +353,8 @@ button.linkchip:disabled { opacity: 0.55; cursor: not-allowed; }
   .ptr.is-loading .ptr__chip::after { animation: none; border-top-color: var(--color-ink-2); }
 }
 
+.w-note { flex: 1 0 100%; margin: 0 0 var(--space-2xs) 28px; font-size: var(--text-sm); color: var(--color-ink-2); overflow-wrap: anywhere; }
+
 /* ── 週檢視 ── */
 .wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2xs); }
 .wk-day { background: var(--color-card); border-radius: var(--radius-card); padding: var(--space-2xs); min-height: 9rem; display: flex; flex-direction: column; gap: var(--space-2xs); }
