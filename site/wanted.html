@@ -59,6 +59,7 @@
         <option value="shop">店家</option>
         <option value="other">其他</option>
       </select>
+      <select id="w-group" aria-label="清單"></select>
       <button type="submit" class="linkchip">加入</button>
       <p class="result-note" style="flex:1 0 100%;margin:0">Android 裝了主畫面 App 後，在 IG／脆按「分享」選「精打細算」可直接丟進來；iPhone 用複製連結再回來貼。</p>
     </form>
@@ -75,11 +76,17 @@
           <label class="key"><input type="radio" name="wfilter" value="been"><span>去過</span></label>
           <label class="key"><input type="radio" name="wfilter" value="all"><span>全部</span></label>
         </div>
+        <label class="key"><input type="checkbox" id="w-near"><span>離我最近</span></label>
         <span class="result-note" id="w-count"></span>
+      </div>
+      <div class="calbar" style="margin-bottom:var(--space-xs)">
+        <div class="keys" id="w-groups" role="radiogroup" aria-label="清單篩選" hidden></div>
       </div>
       <ul id="w-list" class="todo-list" style="max-width:48rem"></ul>
       <div class="calbar">
         <button type="button" class="linkchip" id="w-export">匯出備份（JSON）</button>
+        <button type="button" class="linkchip" id="w-kml">匯出 KML（地圖用）</button>
+        <button type="button" class="linkchip" id="w-csv">匯出 CSV</button>
         <label class="linkchip" for="w-import" style="cursor:pointer">匯入備份</label>
         <input type="file" id="w-import" accept=".json,application/json" hidden>
       </div>
