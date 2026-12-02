@@ -588,6 +588,16 @@ body[data-page="cloud"] { --tint: var(--color-sugar); }
 .more-grid .cell__label { font-size: var(--text-md); font-weight: 600; color: var(--color-ink); }
 .more-grid .cell__meta { min-height: 2lh; }
 
+/* ── 待辦小圖標（生日蛋糕、工作公事包…） ── */
+.mc-ic { display: block; height: 11px; line-height: 0; }
+.mc-ic svg { width: 11px; height: 11px; margin: 0 auto; display: block; }
+.cal__ic { display: inline-block; width: 12px; height: 12px; line-height: 0; }
+.cal__ic svg { width: 12px; height: 12px; }
+.li-ic { display: inline-flex; width: 16px; height: 16px; flex: none; color: var(--color-ink-2); }
+.li-ic svg { width: 16px; height: 16px; }
+.key--ic span { min-height: 0; width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: var(--radius-pill); font-size: var(--text-xs); }
+.key--ic span svg { width: 17px; height: 17px; }
+
 /* ── 更多頁釘選鍵＋首頁編輯版面 ── */
 .more-item { position: relative; display: flex; }
 .more-item .cell { flex: 1; }

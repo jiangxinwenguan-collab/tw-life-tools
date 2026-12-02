@@ -223,6 +223,28 @@
 
   render();
   // 地圖區捲到才載入，省流量
+  // 取得現在位置：定位只在你按的時候做，位置不會存檔也不會上傳
+  let meMark = null;
+  $("#geo-me").addEventListener("click", () => {
+    const note = $("#geo-me-note");
+    if (!navigator.geolocation) { note.textContent = "這個瀏覽器不支援定位。"; return; }
+    note.textContent = "定位中…（瀏覽器會先問你要不要允許）";
+    navigator.geolocation.getCurrentPosition(pos => {
+      ensureMap();
+      if (!map) { note.textContent = "地圖還沒載入，往下捲到地圖再按一次。"; return; }
+      const ll = [pos.coords.latitude, pos.coords.longitude];
+      if (meMark) meMark.remove();
+      meMark = L.circleMarker(ll, { radius: 9, color: "#fff", weight: 2, fillColor: "#1a73e8", fillOpacity: 1 })
+        .addTo(map).bindPopup("你在這");
+      map.setView(ll, 15);
+      note.textContent = "標好了：藍點是你現在的位置。";
+      $("#map").scrollIntoView({ block: "center" });
+    }, err => {
+      note.textContent = err.code === 1 ? "你沒有允許定位：手機設定裡開啟這個網站的定位權限再試。"
+        : "定位失敗（" + err.message + "），移到收訊好的地方再試。";
+    }, { enableHighAccuracy: true, timeout: 10000 });
+  });
+
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { ensureMap(); io.disconnect(); } });
     io.observe($("#map"));

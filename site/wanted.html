@@ -88,6 +88,10 @@
     <section aria-label="地圖">
       <h2>地圖</h2>
       <p class="result-note" id="map-hint">按清單裡的「標位置」，用搜尋或直接點地圖，把那一筆放上來。</p>
+      <div class="calbar">
+        <button type="button" class="linkchip" id="geo-me">取得現在位置</button>
+        <span class="result-note" id="geo-me-note"></span>
+      </div>
       <div class="calbar" id="geo-bar" hidden>
         <input type="search" id="geo-q" placeholder="搜地點，例：駁二藝術特區" aria-label="搜尋地點" style="flex:1 1 14rem;max-width:20rem">
         <button type="button" class="linkchip" id="geo-go">搜尋</button>

@@ -18,6 +18,26 @@
     return n.toLocaleString("zh-TW", { maximumFractionDigits: 0 });
   };
 
+  // 待辦小圖標（首頁迷你月曆與行事曆頁共用；存在待辦的 icon 欄）
+  var _I = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  W.TODO_ICONS = {
+    cake: _I('<path d="M5 19.5h14M6 19.5V13h12v6.5M6 15.5h12M12 13V9.5"/><path d="M12 7.5c-.9-.8-.9-1.9 0-2.7.9.8.9 1.9 0 2.7z"/>'),
+    work: _I('<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9.5 8V6.8A1.8 1.8 0 0 1 11.3 5h1.4a1.8 1.8 0 0 1 1.8 1.8V8M4 12.5h16"/>'),
+    med: _I('<path d="M12 5.5v13M5.5 12h13"/>'),
+    bill: _I('<rect x="3.5" y="7" width="17" height="10" rx="1.5"/><circle cx="12" cy="12" r="2.4"/>'),
+    trip: _I('<path d="M3 13.5 21 6l-7.5 14-2.3-6.2z"/>'),
+    food: _I('<path d="M4 11a8 8 0 0 0 16 0"/><path d="M4 11h16"/>'),
+  };
+  W.TODO_ICON_NAMES = { cake: "生日、慶祝", work: "工作", med: "看診吃藥", bill: "繳費", trip: "出遊", food: "聚餐" };
+  W.todoOccursOn = function (t, key) {
+    var wd = function (k) { return new Date(k.slice(0, 4), k.slice(4, 6) - 1, k.slice(6, 8)).getDay(); };
+    if (t.repeat === "daily") return key >= t.date;
+    if (t.repeat === "weekly") return wd(t.date) === wd(key) && key >= t.date;
+    if (t.repeat === "monthly") return t.date.slice(6, 8) === key.slice(6, 8) && key >= t.date;
+    if (t.repeat === "yearly") return t.date.slice(4, 8) === key.slice(4, 8) && key >= t.date;
+    return t.date === key;
+  };
+
   // 從辦公日曆找出連續放假區段（off=true 的連續日）
   W.findStreaks = function (days, minLen) {
     const out = [];
@@ -111,6 +131,8 @@
     const byDate = {};
     for (const d of days) byDate[d.d] = d;
     const pad2 = n => String(n).padStart(2, "0");
+    let iconTodos = [];
+    try { iconTodos = ((JSON.parse(localStorage.getItem("jdxs_todos_v1")) || {}).todos || []).filter(t => t.icon && W.TODO_ICONS[t.icon]); } catch (e) {}
     const first = new Date(y, m - 1, 1).getDay();
     const nDays = new Date(y, m, 0).getDate();
     let cells = ["日", "一", "二", "三", "四", "五", "六"].map(w => `<span class="wd">${w}</span>`).join("");
@@ -121,7 +143,8 @@
       let cls = "cal__d";
       if (d && d.off) cls += d.n ? " cal__d--name" : " cal__d--off";
       if (dd === today.getDate()) cls += " cal__d--today";
-      cells += `<span class="${cls}">${dd}</span>`;
+      const ict = iconTodos.find(t => W.todoOccursOn(t, key));
+      cells += `<span class="${cls}">${dd}${ict ? `<i class="mc-ic">${W.TODO_ICONS[ict.icon]}</i>` : ""}</span>`;
     }
     mini.innerHTML = `<span class="cell__minical-title">${m} 月</span><span class="cal__grid">${cells}</span>`;
   }

@@ -87,6 +87,7 @@
               <label class="key key--dot"><input type="radio" name="todocolor" value="accent-3"><span style="--c:var(--color-accent-3)" title="紅"></span></label>
               <label class="key key--dot"><input type="radio" name="todocolor" value="kraft"><span style="--c:var(--color-kraft)" title="棕"></span></label>
             </div>
+            <div class="keys" id="todo-icons" role="radiogroup" aria-label="小圖標"></div>
             <select id="todo-repeat" aria-label="重複">
               <option value="none">不重複</option>
               <option value="daily">每天</option>
@@ -139,6 +140,16 @@
         <button type="button" class="linkchip" id="ics-export">匯到手機行事曆（.ics）</button>
         <label class="linkchip" for="ics-import" style="cursor:pointer">從行事曆檔匯入（.ics）</label>
         <input type="file" id="ics-import" accept=".ics,text/calendar" hidden>
+      </div>
+      <details style="max-width:48rem">
+        <summary class="result-note" style="cursor:pointer">iPhone 既有行程怎麼匯進來？</summary>
+        <p class="result-note">iPhone 內建行事曆沒有「匯出檔案」功能。做法：手機瀏覽器開 icloud.com → 行事曆 → 點那本行事曆的設定 → 開「公開行事曆」會給一條 webcal:// 連結，貼到下面換成下載連結；下載 .ics 存進「檔案」後，再按上面「從行事曆檔匯入」選那個檔。匯完不想繼續公開，記得回去關掉。</p>
+        <div class="calbar">
+          <input type="text" id="webcal-in" placeholder="貼 webcal:// 連結" autocomplete="off" aria-label="webcal 連結" style="flex:1 1 14rem">
+          <a class="linkchip" id="webcal-out" hidden download>下載 .ics</a>
+        </div>
+      </details>
+      <div class="calbar">
         <span class="result-note" id="backup-note"></span>
       </div>
       <div class="calbar" style="margin-top:var(--space-2xs)">

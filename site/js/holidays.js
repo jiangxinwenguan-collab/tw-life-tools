@@ -85,6 +85,9 @@
   if (!store.checks || typeof store.checks !== "object") store.checks = {};   // 重複待辦「哪一天有勾」的紀錄
   const COLORS = { "accent": "var(--color-accent)", "accent-2": "var(--color-accent-2)", "mint": "var(--color-mint-deep)", "accent-3": "var(--color-accent-3)", "kraft": "var(--color-kraft)" };
   const PRI_TAG = { hi: "高", lo: "低" };
+  const ICONS = window.TODO_ICONS || {};
+  const ICON_NAMES = window.TODO_ICON_NAMES || {};
+  const iconHtml = (t, cls) => t.icon && ICONS[t.icon] ? `<i class="${cls}">${ICONS[t.icon]}</i>` : "";
   const PRI_RANK = { hi: 0, md: 1, lo: 2 };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let editId = null;   // 目前展開編輯面板的待辦
@@ -126,7 +129,9 @@
       if (key === TODAY) cls += " cal__d--today";
       if (key === selected) cls += " cal__d--sel";
       const state = info ? (info.off ? (info.name ? "放假，" + info.name : "放假") : (info.makeup ? "補班日" : "上班日")) : "";
-      const dts = todosFor(key).slice(0, 3).map(t => `<i style="background:${COLORS[t.color] || COLORS.accent}"></i>`).join("");
+      const dts = todosFor(key).slice(0, 3).map(t => t.icon && ICONS[t.icon]
+        ? `<i class="cal__ic" style="color:${COLORS[t.color] || "var(--color-ink-2)"}">${ICONS[t.icon]}</i>`
+        : `<i style="background:${COLORS[t.color] || COLORS.accent}"></i>`).join("");
       cells += `<button type="button" class="${cls}" data-day="${key}" aria-label="${curM}月${dd}日，${state}">
         <span class="num">${dd}</span>${label ? `<small>${label}</small>` : ""}${dts ? `<span class="cal__todos">${dts}</span>` : ""}</button>`;
     }
@@ -254,7 +259,7 @@
           ${info && info.off && info.name ? `<small>${shortName(info.name)}</small>` : (info && info.makeup ? "<small>補班</small>" : "")}
         </button>
         ${list.map(t => `<div class="wk-todo${isDone(t, key) ? " is-done" : ""}" data-id="${t.id}" data-key="${key}" draggable="${t.repeat === "none"}">
-          <i style="background:${COLORS[t.color] || COLORS.accent}"></i><span>${esc(t.text)}</span>
+          <i style="background:${COLORS[t.color] || COLORS.accent}"></i>${iconHtml(t, "li-ic")}<span>${esc(t.text)}</span>
           ${t.repeat === "none" ? `<span class="wk-move"><button type="button" data-mv="-1" aria-label="移到前一天">◀</button><button type="button" data-mv="1" aria-label="移到後一天">▶</button></span>` : `<em>${REPEAT_TAG[t.repeat]}</em>`}
         </div>`).join("") || '<p class="wk-empty">－</p>'}
       </div>`;
@@ -335,6 +340,10 @@
       <label>備註<textarea data-f="note" rows="2" maxlength="200" placeholder="補充說明">${esc(t.note || "")}</textarea></label>
       <div class="todo-editor__row">
         <label>標籤<input data-f="tags" maxlength="60" placeholder="逗號分開，例：家裡,帳單" value="${esc((t.tags || []).join(","))}"></label>
+        <label>小圖標<select data-f="icon">
+          <option value="">無</option>
+          ${Object.keys(ICONS).map(k => `<option value="${k}"${t.icon === k ? " selected" : ""}>${ICON_NAMES[k] || k}</option>`).join("")}
+        </select></label>
         <label>優先順序<select data-f="pri">
           <option value="md"${!t.pri || t.pri === "md" ? " selected" : ""}>普通</option>
           <option value="hi"${t.pri === "hi" ? " selected" : ""}>高</option>
@@ -387,7 +396,7 @@
     const done = isDone(t, occKey);
     return `<li class="todo-item${done ? " is-done" : ""}" data-id="${t.id}" data-key="${occKey}">
       <label><input type="checkbox" ${done ? "checked" : ""} aria-label="完成">
-        <i style="background:${COLORS[t.color] || COLORS.accent}"></i>
+        <i style="background:${COLORS[t.color] || COLORS.accent}"></i>${iconHtml(t, "li-ic")}
         ${showDate ? `<span class="num" style="color:var(--color-muted)">${fmtKey(occKey)}</span>` : ""}
         ${PRI_TAG[t.pri] ? `<b class="todo-pri todo-pri--${t.pri}">${PRI_TAG[t.pri]}</b>` : ""}
         <span>${esc(t.text)}${(t.tags || []).map(g => `<small class="tagchip">${esc(g)}</small>`).join("")}</span></label>
@@ -486,7 +495,9 @@
     if (f === "note") t.note = e.target.value.trim();
     if (f === "tags") t.tags = e.target.value.split(/[,，、\s]+/).map(s => s.trim()).filter(Boolean).slice(0, 5);
     if (f === "pri") t.pri = e.target.value;
+    if (f === "icon") t.icon = e.target.value;
     saveStore(); renderTodos(); renderAgenda();
+    if (f === "icon") refresh();
   }
   function handleListSubmit(e) {
     const form = e.target.closest(".todo-subform");
@@ -514,6 +525,7 @@
       id: Date.now() + "" + Math.floor(Math.random() * 1000),
       date: selected, text,
       color: document.querySelector('input[name="todocolor"]:checked').value,
+      icon: (document.querySelector('input[name="todoicon"]:checked') || {}).value || "",
       repeat: $("#todo-repeat").value,
       pri: $("#todo-pri").value,
       tags: $("#todo-tags").value.split(/[,，、\s]+/).map(s => s.trim()).filter(Boolean).slice(0, 5),
@@ -764,6 +776,20 @@
       return { date: m[1], text: un(e.SUMMARY).slice(0, 60), note: e.DESCRIPTION ? un(e.DESCRIPTION).slice(0, 200) : "", repeat };
     }).filter(Boolean);
   }
+
+  // 新增表單的小圖標選擇列（圖示定義在 common.js）
+  $("#todo-icons").innerHTML =
+    `<label class="key key--ic"><input type="radio" name="todoicon" value="" checked><span title="不用小圖標">無</span></label>` +
+    Object.keys(ICONS).map(k =>
+      `<label class="key key--ic"><input type="radio" name="todoicon" value="${k}"><span title="${ICON_NAMES[k] || k}">${ICONS[k]}</span></label>`).join("");
+
+  // iPhone：把 iCloud 公開行事曆的 webcal:// 連結換成可下載的 https 連結
+  const wcIn = $("#webcal-in"), wcOut = $("#webcal-out");
+  if (wcIn) wcIn.addEventListener("input", () => {
+    const v = wcIn.value.trim();
+    if (/^webcal:\/\//i.test(v)) { wcOut.href = "https://" + v.slice(9); wcOut.hidden = false; }
+    else wcOut.hidden = true;
+  });
 
   $("#ics-import").addEventListener("change", e => {
     const f = e.target.files[0];
