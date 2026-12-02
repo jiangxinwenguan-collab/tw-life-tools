@@ -317,6 +317,7 @@ button.linkchip:disabled { opacity: 0.55; cursor: not-allowed; }
 .todo-item.is-done label span { text-decoration: line-through; color: var(--color-muted); }
 .todo-del, .todo-edit { border: 0; background: none; color: var(--color-muted); font: inherit; cursor: pointer; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-input); flex: none; }
 .todo-del:hover, .todo-edit:hover, .todo-edit.is-on { background: var(--color-paper-3); color: var(--color-ink); }
+.todo-edit:disabled { background: none; color: var(--color-mint-deep); cursor: default; }
 .todo-item { flex-wrap: wrap; }
 .todo-pri { font-size: var(--text-xs); font-weight: 700; border-radius: var(--radius-input); padding: 0 var(--space-2xs); flex: none; }
 .todo-pri--hi { background: color-mix(in oklab, var(--color-accent-3) 45%, transparent); }

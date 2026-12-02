@@ -31,11 +31,14 @@ jobs:
       - name: 更新匯率
         run: node tools/build_fx.mjs
 
+      - name: 更新活動（親子/週末/市集）
+        run: node tools/build_events.mjs
+
       - name: 提交更新的資料
         run: |
           git config user.name "promo-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/promos.json site/data/promos.js site/data/fx.js
+          git add data/promos.json site/data/promos.js site/data/fx.js data/events.json site/data/events.js
           if git diff --cached --quiet; then
             echo "沒有變動，不提交"
           else
