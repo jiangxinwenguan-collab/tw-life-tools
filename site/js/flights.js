@@ -10,7 +10,7 @@
   const manual = D.airlines.filter(a => a.manual);
 
   // 每家一個色籤（取主題的紙色）
-  const TINT = { airasia: "var(--color-accent-3)", starlux: "var(--color-sand)", cal: "var(--color-sugar)", tigerair: "var(--color-hill-2)" };
+  const TINT = { airasia: "var(--color-accent-3)", starlux: "var(--color-sand)", cal: "var(--color-sugar)", cal2: "var(--color-sugar)", cathay: "var(--color-mint)", tigerair: "var(--color-hill-2)" };
 
   // 把抓回的長標題拆成 標題／價格／訂票期限（只拆得出來才拆，拆不出就原樣）
   function parseItem(it) {

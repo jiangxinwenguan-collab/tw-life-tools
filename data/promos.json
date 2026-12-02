@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-01 14:09",
+ "fetched_at": "2026-12-02 01:11",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -100,6 +100,86 @@
      "title": "荷蘭・阿姆斯特丹：台北（TPE）⇄ 阿姆斯特丹（AMS）限時優惠",
      "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
      "deadline": "2027-03-18"
+    }
+   ]
+  },
+  {
+   "key": "cal2",
+   "name": "華航活動總覽",
+   "home": "https://flights.china-airlines.com/zh-tw/flights",
+   "items": [
+    {
+     "title": "華航增班 紐澳全開",
+     "url": "https://flights.china-airlines.com/zh-tw/tpe_20261116_oceania",
+     "deadline": "2027-05-18"
+    },
+    {
+     "title": "漫旅假期-把時間留給喜歡的風景",
+     "url": "https://flights.china-airlines.com/zh-tw/tpe_20261113_vacation",
+     "deadline": "2027-01-14"
+    },
+    {
+     "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
+     "url": "https://flights.china-airlines.com/zh-tw/tpe_20261110_night_flight",
+     "deadline": "2027-02-23"
+    },
+    {
+     "title": "華航旅客 獨享三井向日葵渡輪7折優惠",
+     "url": "https://flights.china-airlines.com/zh-tw/tpe_20260128_sunflower",
+     "deadline": "2027-02-28"
+    },
+    {
+     "title": "中華航空 x 環島中港通",
+     "url": "https://flights.china-airlines.com/zh-tw/prc_20250901_szx_transisland",
+     "deadline": "2027-12-31"
+    },
+    {
+     "title": "華航攜手加拿大育空北方航空",
+     "url": "https://flights.china-airlines.com/zh-tw/se_20250829_cix4n",
+     "deadline": "2027-04-28"
+    },
+    {
+     "title": "中華航空 × INNN接送服務",
+     "url": "https://flights.china-airlines.com/zh-tw/20250710_cal_aladdin_zh",
+     "deadline": "2027-04-30"
+    },
+    {
+     "title": "上帝的水族箱，帛琉在呼喚你！",
+     "url": "https://flights.china-airlines.com/zh-tw/tpe_20240222_tperor"
+    },
+    {
+     "title": "每日兩班最便利，自由搭配釜山行!",
+     "url": "https://flights.china-airlines.com/zh-tw/tpe_20240110_tpepus"
+    },
+    {
+     "title": "高雄-大阪增班，每週10班，不出國太可惜！",
+     "url": "https://flights.china-airlines.com/zh-tw/20231006_khh_kix",
+     "deadline": "2027-01-18"
+    },
+    {
+     "title": "飛熊厲害 華航帶您探索熊本魅力",
+     "url": "https://flights.china-airlines.com/zh-tw/20230619_tpe_kmj",
+     "deadline": "2027-03-21"
+    },
+    {
+     "title": "歐洲任你行",
+     "url": "https://flights.china-airlines.com/zh-tw/2023cal_goeugo",
+     "deadline": "2027-12-31"
+    }
+   ]
+  },
+  {
+   "key": "cathay",
+   "name": "國泰航空",
+   "home": "https://www.cathaypacific.com/cx/zh_TW.html",
+   "items": [
+    {
+     "title": "亞洲萬里通聯名卡官網購票最高折 TWD1,200：即日起至12月15日，卡友訂票輸入指定優惠編號，享全球 70+ 航點機票最高折TWD1,200。適用出發至2027年8月",
+     "url": "https://flights.cathaypacific.com/zh_TW/offers/cub-co-branded-card-flight-offer.html"
+    },
+    {
+     "title": "秋冬出遊限時價：飛往亞洲及北美精選航點，享限時票價 TWD8,171 起*。把握秋冬優惠，即刻啟程！",
+     "url": "https://flights.cathaypacific.com/zh_TW/offers/short-term-flight-offer.html"
     }
    ]
   },

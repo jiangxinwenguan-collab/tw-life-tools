@@ -74,6 +74,77 @@ async function cal() {
   return items.slice(0, 12);
 }
 
+// ── 3b. 華航活動頁總覽（sitemap 列出的促銷活動頁，逐頁抓標題與效期） ──
+async function calActivities() {
+  const xml = await fetchText("https://flights.china-airlines.com/zh-tw/sitemap.xml");
+  const slugs = [];
+  for (const m of xml.matchAll(/<loc>(https:\/\/flights\.china-airlines\.com\/zh-tw\/[^<]+)<\/loc>/g)) {
+    const u = m[1];
+    // 排除：機票航線頁（上萬頁）、sitemap 導覽頁、首頁、已另抓的小花GO、非促銷的服務頁
+    if (/flight-deals|flights-from|flights-to|\/sitemap\/|\/flights$|\/zh-tw\/?$|limited-time_seats_sale|travel-insurance/.test(u)) continue;
+    slugs.push(u);
+  }
+  if (!slugs.length) throw new Error("sitemap 沒解析出活動頁（格式可能改了）");
+  const today = new Date().toISOString().slice(0, 10).replace(/-/g, "/");
+  const items = [];
+  for (const url of slugs.slice(0, 40)) {
+    try {
+      const html = await fetchText(url);
+      const tm = html.match(/<title>([^<]{4,80})<\/title>/);
+      if (!tm) continue;
+      const title = clean(tm[1]).replace(/[｜|].*華航.*$/, "").trim();
+      if (!title || /^TWN_/.test(title)) continue;      // 內部代號當標題的頁跳過
+      // 頁內最大日期＝活動（或適用旅遊）期間的結束日；已過期就不列
+      const dates = [...html.matchAll(/20\d{2}[./年]\s?\d{1,2}[./月]\s?\d{1,2}/g)]
+        .map(d => d[0].replace(/[年月]/g, "/").replace(/\./g, "/").replace(/\s/g, ""))
+        .map(d => d.split("/").map((p, i) => i ? p.padStart(2, "0") : p).join("/"));
+      const maxDate = dates.length ? dates.reduce((a, b) => a > b ? a : b) : "";
+      if (maxDate && maxDate < today) continue;
+      // 網址 slug 裡的日期（如 tpe_20261116_）當「上架日」排序用；沒有就 0
+      const sm = url.match(/(20\d{6})/);
+      items.push({ title, url, _slugDate: sm ? sm[1] : "0", ...(maxDate ? { deadline: maxDate.replace(/\//g, "-") } : {}) });
+    } catch { /* 單頁失敗不擋整批 */ }
+  }
+  if (!items.length) throw new Error("活動頁都抓不到標題（版面可能改了）");
+  items.sort((a, b) => b._slugDate.localeCompare(a._slugDate));   // 新活動在前
+  for (const i of items) delete i._slugDate;
+  return items.slice(0, 12);
+}
+
+// ── 3c. 國泰航空（首頁 SSR 內嵌 JSON 的 hero banner，含促銷標題/說明/截止） ──
+async function cathay() {
+  const url = "https://www.cathaypacific.com/cx/zh_TW.html";
+  const html = await fetchText(url);
+  const items = [];
+  for (const m of html.matchAll(/"heroBannerDescription"\s*:\s*"((?:[^"\\]|\\.)*)"/g)) {
+    // 同一物件裡 bannerTitle / bannerTargetUrl / salesEndDateTime 都在 description 前面，往前找才不會撈到隔壁張
+    const win = html.slice(Math.max(0, m.index - 1500), m.index);
+    const g = key => {
+      const all = [...win.matchAll(new RegExp('"' + key + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"', "g"))];
+      if (!all.length) return "";
+      const raw = all[all.length - 1][1];                     // 取最近的一個
+      try { return clean(JSON.parse('"' + raw + '"')); } catch { return clean(raw); }
+    };
+    const title = g("bannerTitle");
+    let desc = m[1];
+    try { desc = clean(JSON.parse('"' + desc + '"')); } catch { desc = clean(desc); }
+    const link = g("bannerTargetUrl") || url;
+    const end = g("salesEndDateTime");
+    if (!title) continue;
+    const blob = title + " " + desc;
+    if (!/機票|票價|航點|航線|訂票/.test(blob)) continue;   // 只留機票相關
+    if (/里數|會員|禮券|貴賓室|購物/.test(blob)) continue;  // 排除里程與週邊活動
+    const item = {
+      title: desc ? `${title}：${desc.slice(0, 60)}` : title,
+      url: link,
+      ...(/^20\d{2}-\d{2}-\d{2}/.test(end) ? { deadline: end.slice(0, 10) } : {}),
+    };
+    if (!items.some(i => i.title === item.title)) items.push(item);
+  }
+  if (!items.length) throw new Error("首頁沒解析出機票類 hero banner（版面可能改了）");
+  return items.slice(0, 8);
+}
+
 // ── 4–7. 要瀏覽器渲染的四家 ──
 async function withPage(browser, url, fn, dumpName) {
   const page = await browser.newPage({ userAgent: UA, locale: "zh-TW" });
@@ -110,6 +181,8 @@ const AIRLINES = [
   { key: "airasia", name: "AirAsia", home: "https://www.airasia.com/promotions/tw/zh/", fn: airasia },
   { key: "starlux", name: "星宇航空", home: "https://www.starlux-airlines.com/flights/zh-tw/member-specialoffers", fn: starlux },
   { key: "cal", name: "中華航空（小花GO）", home: "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale", fn: cal },
+  { key: "cal2", name: "華航活動總覽", home: "https://flights.china-airlines.com/zh-tw/flights", fn: calActivities },
+  { key: "cathay", name: "國泰航空", home: "https://www.cathaypacific.com/cx/zh_TW.html", fn: cathay },
   { key: "tigerair", name: "台灣虎航（最新消息）", home: "https://www.tigerairtw.com/zh-TW/news", fn: tigerair, browser: true },
 ];
 
