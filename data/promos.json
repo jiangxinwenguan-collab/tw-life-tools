@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02 21:55",
+ "fetched_at": "2026-12-03 07:03",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -111,17 +111,17 @@
     {
      "title": "華航增班 紐澳全開",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261116_oceania",
-     "deadline": "2027-06-01"
+     "deadline": "2027-08-17"
     },
     {
      "title": "漫旅假期-把時間留給喜歡的風景",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261113_vacation",
-     "deadline": "2026-12-29"
+     "deadline": "2027-01-16"
     },
     {
      "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261110_night_flight",
-     "deadline": "2027-05-31"
+     "deadline": "2027-06-04"
     },
     {
      "title": "華航旅客 獨享三井向日葵渡輪7折優惠",
@@ -154,12 +154,12 @@
     {
      "title": "高雄-大阪增班，每週10班，不出國太可惜！",
      "url": "https://flights.china-airlines.com/zh-tw/20231006_khh_kix",
-     "deadline": "2027-01-08"
+     "deadline": "2027-02-25"
     },
     {
      "title": "飛熊厲害 華航帶您探索熊本魅力",
      "url": "https://flights.china-airlines.com/zh-tw/20230619_tpe_kmj",
-     "deadline": "2027-03-10"
+     "deadline": "2027-03-13"
     },
     {
      "title": "歐洲任你行",
@@ -174,12 +174,12 @@
    "home": "https://www.cathaypacific.com/cx/zh_TW.html",
    "items": [
     {
-     "title": "亞洲萬里通聯名卡官網購票最高折 TWD1,200：即日起至12月15日，卡友訂票輸入指定優惠編號，享全球 70+ 航點機票最高折TWD1,200。適用出發至2027年8月",
-     "url": "https://flights.cathaypacific.com/zh_TW/offers/cub-co-branded-card-flight-offer.html"
+     "title": "雙12年末限時購：預訂香港及東北亞機票，輸入優惠編號最高現折TWD600*。立即出發！ * 香港優惠限萬事達卡持卡人專屬，須受細則及條款限",
+     "url": "https://flights.cathaypacific.com/zh_TW/offers/double-12-offer.html"
     },
     {
-     "title": "秋冬出遊限時價：飛往亞洲及北美精選航點，享限時票價 TWD8,171 起*。把握秋冬優惠，即刻啟程！",
-     "url": "https://flights.cathaypacific.com/zh_TW/offers/short-term-flight-offer.html"
+     "title": "早鳥機票限時88折：北美、歐洲、紐澳機票 88 折起！12月14日前預訂，輕鬆展開2027精彩旅程。",
+     "url": "https://flights.cathaypacific.com/zh_TW/offers/hkg-as-a-gateway.html"
     }
    ]
   },
