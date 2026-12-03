@@ -51,6 +51,8 @@
       ]);
       const app = appM.initializeApp(window.FIREBASE_CONFIG);
       fb = { auth: fa.getAuth(app), db: fs.getFirestore(app), fa, fs };
+      // 彈出視窗被擋改走整頁跳轉時，回來這裡收尾（失敗才需要講）
+      fa.getRedirectResult(fb.auth).catch(e => status("登入沒有完成：" + errMsg(e)));
       fa.onAuthStateChanged(fb.auth, user => {
         me = user;
         authKnown = true;
@@ -181,7 +183,16 @@
     try {
       await initFirebase();
       await fb.fa.signInWithPopup(fb.auth, new fb.fa.GoogleAuthProvider());
-    } catch (e) { status("登入沒有完成：" + errMsg(e)); }
+    } catch (e) {
+      if (e && e.code === "auth/popup-blocked") {
+        // 裝到主畫面的 App 常擋彈出視窗：改用整頁跳轉登入，登入完會跳回來
+        status("這裡擋彈出視窗，改用整頁跳轉登入…");
+        try { await fb.fa.signInWithRedirect(fb.auth, new fb.fa.GoogleAuthProvider()); }
+        catch (e2) { status("登入沒有完成：" + errMsg(e2)); }
+        return;
+      }
+      status("登入沒有完成：" + errMsg(e));
+    }
   });
   $("#w-sync-logout").addEventListener("click", async () => {
     if (!fb) return;
