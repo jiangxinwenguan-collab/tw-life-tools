@@ -1,7 +1,7 @@
 /* 精打細算 service worker。
    殼（頁面、樣式、程式）：先用存檔立刻顯示、背景抓新的下次用——手機點分頁才不會等網路（使用者 2026-12-03：點擊有延遲感）。
    資料檔（/data/，促銷、匯率、油價等每天更新）：維持網路優先，不卡舊資料；斷網用存檔。 */
-const CACHE = "jdxs-v9";
+const CACHE = "jdxs-v10";
 const SHELL = [
   "./", "./index.html", "./holidays.html", "./flights.html", "./photos.html", "./wanted.html", "./events.html", "./family.html", "./money.html", "./eat.html",
   "./electricity.html", "./appliances.html", "./oil.html", "./exchange.html", "./salary.html", "./more.html", "./cloud.html",

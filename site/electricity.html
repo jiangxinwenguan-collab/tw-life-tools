@@ -70,6 +70,7 @@
               </table>
             </div>
             <p class="result-note" id="result-note"></p>
+            <p class="result-note" id="cal-note"></p>
             <p class="result-note">估算假設每月用同樣的度數；夏月（6/1 到 9/30）4 個月、非夏月 8 個月。時間電價要向台電申請才適用；實際金額以台電帳單為準，未含公共設施分攤與節電獎勵。</p>
           </section>
 
@@ -93,12 +94,12 @@
               <p class="hint">帳單是兩個月一期的話，除以 2。</p>
             </div>
             <div class="field">
-              <label for="offpeak">離峰用電占比（%）</label>
+              <label for="offpeak">平日離峰用電占比（%）</label>
               <input type="number" id="offpeak" name="offpeak" inputmode="numeric" min="0" max="100" step="5" value="40" autocomplete="off">
-              <p class="hint">深夜、清晨與週末的用電比例。假設值，可調整。</p>
+              <p class="hint">週一至週五深夜、清晨的用電比例。週六、週日與離峰日整天算離峰，不用算進來。假設值，可調整。</p>
             </div>
             <div class="field">
-              <label for="evening">夏月傍晚（16 到 22 時）占比（%）</label>
+              <label for="evening">夏月平日傍晚（16 到 22 時）占比（%）</label>
               <input type="number" id="evening" name="evening" inputmode="numeric" min="0" max="100" step="5" value="15" autocomplete="off">
               <p class="hint">只影響三段式。假設值，可調整。</p>
             </div>

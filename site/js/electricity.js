@@ -50,6 +50,32 @@
     return s ? s["單價"] : null;
   }
 
+  // 離峰日：週六、週日整天離峰，加上台電時間電價日曆表的離峰日（國定假日、春節等；資料在 offDays）
+  const OFFD = D.offDays || {};
+  const YEARS = Object.keys(OFFD).filter(k => /^\d{4}$/.test(k)).map(Number);
+  const thisYear = new Date().getFullYear();
+  // 用今年的日曆；今年沒資料就用不晚於今年的最近一年，再不行用最早一年
+  const YEAR = YEARS.includes(thisYear) ? thisYear
+    : (YEARS.filter(y => y < thisYear).sort().pop() || YEARS.slice().sort()[0] || thisYear);
+  const OFFSET = new Set(OFFD[String(YEAR)] || []);
+  const HAS_CAL = OFFSET.size > 0;
+  // 某月「整天離峰」的天數占比（週六、週日、離峰日）；回傳 { frac, offDays, days, extra }，extra＝週一至週五的離峰日數
+  function monthOffDays(m) {
+    const days = new Date(YEAR, m, 0).getDate();
+    let off = 0, extra = 0;
+    for (let d = 1; d <= days; d++) {
+      const wd = new Date(YEAR, m - 1, d).getDay();
+      const iso = YEAR + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      const weekend = wd === 0 || wd === 6;
+      const listed = OFFSET.has(iso);
+      if (weekend || listed) off++;
+      if (!weekend && listed) extra++;
+    }
+    return { frac: off / days, offDays: off, days, extra };
+  }
+  // 有效離峰占比：整天離峰的日子全部離峰；其餘平日再乘上使用者填的平日離峰占比
+  function effOff(frac, weekdayOff) { return frac + (1 - frac) * weekdayOff; }
+
   // 二段式：非離峰全部算尖峰
   function tou2Monthly(kwh, offShare, summer) {
     const season = summer ? "夏月" : "非夏月";
@@ -95,12 +121,23 @@
     }
     err.textContent = "";
 
+    // 逐月算（每月 kwh 度），夏月（6–9 月）與非夏月各取平均；一年＝12 個月加總
     const plans = [
-      { name: "累進電價（預設，不用申請）", s: tieredMonthly(kwh, true), w: tieredMonthly(kwh, false) },
-      { name: "簡易時間電價・二段式", s: tou2Monthly(kwh, offShare, true), w: tou2Monthly(kwh, offShare, false) },
-      { name: "簡易時間電價・三段式", s: tou3Monthly(kwh, offShare, evening, true), w: tou3Monthly(kwh, offShare, evening, false) },
+      { name: "累進電價（預設，不用申請）", f: (m, sm) => tieredMonthly(kwh, sm) },
+      { name: "簡易時間電價・二段式", f: (m, sm) => tou2Monthly(kwh, effOff(m.frac, offShare), sm) },
+      { name: "簡易時間電價・三段式", f: (m, sm) => tou3Monthly(kwh, effOff(m.frac, offShare), evening * (1 - m.frac), sm) },
     ];
-    for (const p of plans) p.year = p.s * 4 + p.w * 8;
+    for (const p of plans) {
+      let sSum = 0, sN = 0, wSum = 0, wN = 0;
+      for (let mo = 1; mo <= 12; mo++) {
+        const sm = mo >= 6 && mo <= 9; // 夏月 6/1–9/30（台電電價表）
+        const c = p.f(monthOffDays(mo), sm);
+        if (sm) { sSum += c; sN++; } else { wSum += c; wN++; }
+      }
+      p.s = sSum / sN;
+      p.w = wSum / wN;
+      p.year = sSum + wSum;
+    }
     const best = plans.reduce((a, b) => (b.year < a.year ? b : a));
 
     const bigrow = document.getElementById("bigrow");
@@ -132,6 +169,16 @@
   tierBody.innerHTML = Object.entries(D.tiered["住宅用"]).map(([name, v]) =>
     `<tr><td>${name.replace("部分", "")}</td><td class="num">${v["夏月"]["單價"].toFixed(2)}</td><td class="num">${v["非夏月"]["單價"].toFixed(2)}</td></tr>`
   ).join("");
+
+  // 假設說明：用哪一年的日曆、該年有幾天整天離峰
+  const calNote = document.getElementById("cal-note");
+  if (calNote) {
+    let total = 0, extra = 0, days = 0;
+    for (let mo = 1; mo <= 12; mo++) { const x = monthOffDays(mo); total += x.offDays; extra += x.extra; days += x.days; }
+    calNote.textContent = HAS_CAL
+      ? `時間電價依台電公告的 ${YEAR} 年（民國 ${YEAR - 1911} 年）時間電價日曆表：週六、週日與離峰日整天算離峰價。這一年共 ${days} 天，其中 ${total} 天整天離峰（含 ${extra} 天落在週一至週五的離峰日，如春節、國定假日）。`
+      : "時間電價假設週六、週日整天算離峰價。";
+  }
 
   document.getElementById("calc-form").addEventListener("input", render);
   document.getElementById("calc-form").addEventListener("submit", e => e.preventDefault());
