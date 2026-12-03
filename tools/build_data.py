@@ -25,6 +25,12 @@ elec = {
     "tou2": data["簡易型時間電價(二段式)"],
     "tou3": data["簡易型時間電價(三段式)"],
 }
+# offDays（台電時間電價日曆表的離峰日）是另外從 PDF 整理的，不在 001.json 裡；重跑時沿用現有檔的
+_old = OUT / "electricity.json"
+if _old.exists():
+    _od = json.loads(_old.read_text(encoding="utf-8")).get("offDays")
+    if _od:
+        elec["offDays"] = _od
 dump("electricity.json", elec)
 
 # ---------- 2. 行事曆 ----------
