@@ -148,6 +148,8 @@
       <div class="calbar">
         <button type="button" class="linkchip" id="geo-me">取得現在位置</button>
         <span class="result-note" id="geo-me-note"></span>
+        <label class="key"><input type="checkbox" id="w-bike"><span>YouBike 站點</span></label>
+        <span class="result-note" id="w-bike-note" role="status" aria-live="polite"></span>
       </div>
       <div class="calbar" id="geo-bar" hidden>
         <input type="search" id="geo-q" placeholder="搜地點，例：駁二藝術特區" aria-label="搜尋地點" style="flex:1 1 14rem;max-width:20rem">
@@ -156,7 +158,7 @@
       </div>
       <ul id="geo-results" class="todo-list" style="max-width:32rem"></ul>
       <div id="map" style="height:24rem;border-radius:var(--radius-card);overflow:hidden"></div>
-      <p class="result-note">地圖由 OpenStreetMap 提供（免費開放資料）；地點搜尋用 Nominatim。想導航時用每筆的「Google 地圖」按鈕開手機的地圖 App。</p>
+      <p class="result-note">地圖由 OpenStreetMap 提供（免費開放資料）；地點搜尋用 Nominatim。想導航時用每筆的「Google 地圖」按鈕開手機的地圖 App。YouBike 即時資料：臺北市政府交通局、臺中市政府交通局〔2026〕，依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>提供。</p>
     </section>
   </div>
 <button type="button" class="fab" data-fab-focus="#w-name">新增待去</button>

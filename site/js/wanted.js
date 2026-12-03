@@ -346,6 +346,7 @@
       if (placingId == null) return;
       setPlace(placingId, ev.latlng.lat, ev.latlng.lng);
     });
+    map.on("moveend", onBikeMove);
     renderMarkers();
   }
   function renderMarkers() {
@@ -401,6 +402,112 @@
     $("#geo-results").innerHTML = "";
     $("#map-hint").textContent = "「" + it.name + "」標好了。按清單裡的「標位置」可以改。";
     save(); render();
+  }
+
+  // ── YouBike 站點圖層（台北、台中政府開放資料；勾選才抓，60 秒內不重抓） ──
+  const BIKE_SRC = {
+    taipei: {
+      name: "台北",
+      url: "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json",
+      norm: r => ({
+        lat: Number(r.latitude), lon: Number(r.longitude),
+        name: String(r.sna || "").replace(/^YouBike2\.0_/, ""),
+        rent: Number(r.available_rent_bikes) || 0, ret: Number(r.available_return_bikes) || 0,
+        t: String(r.infoTime || "").slice(11, 16),
+        ok: Number(r.act) === 1,
+      }),
+    },
+    taichung: {
+      name: "台中",
+      url: "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=bf0fee92-9980-418c-a095-2eacf2eb49f6",
+      norm: r => {
+        const m = String(r.mday || "");
+        return {
+          lat: Number(r.lat), lon: Number(r.lng),
+          name: String(r.sna || "").replace(/^YouBike2\.0_/, ""),
+          rent: Number(r.sbi) || 0, ret: Number(r.bemp) || 0,
+          t: m.length >= 12 ? m.slice(8, 10) + ":" + m.slice(10, 12) : "",
+          ok: String(r.act) === "1",
+        };
+      },
+    },
+  };
+  // 站點顏色同 TAG_COLOR 慣例：Leaflet 的 SVG 吃不到 CSS 變數，用近似主題色的實色
+  const bikeColor = n => n <= 0 ? "#c2493d" : (n <= 2 ? "#c28a3d" : "#2c8a5b");
+  let bikeLayer = null;
+  const bikeCache = {};   // 來源 key → { src: 時間戳, list }
+  let bikeKey = null;     // 目前畫的是哪個來源
+  function bikeSrcAt(lat) {
+    if (lat >= 24.6) return "taipei";
+    if (lat >= 23.8 && lat <= 24.5) return "taichung";
+    return null;
+  }
+  function drawBikes() {
+    if (!map || !bikeLayer) return;
+    bikeLayer.clearLayers();
+    const c = bikeCache[bikeKey];
+    if (!c) return;
+    if (map.getZoom() < 13) {   // 縮太遠一次會畫上千個點，手機會卡
+      $("#w-bike-note").textContent = BIKE_SRC[bikeKey].name + " " + c.list.length + " 站——地圖拉近一點才會顯示圓點";
+      return;
+    }
+    $("#w-bike-note").textContent = BIKE_SRC[bikeKey].name + " " + c.list.length + " 站";
+    const b = map.getBounds().pad(0.2);
+    for (const s of c.list) {
+      if (!b.contains([s.lat, s.lon])) continue;
+      L.circleMarker([s.lat, s.lon], { radius: 5, weight: 1, color: "#ffffff", fillColor: bikeColor(s.rent), fillOpacity: 0.9 })
+        .addTo(bikeLayer)
+        .bindPopup(`<strong>${esc(s.name)}</strong><br>可借 ${s.rent}｜可還 ${s.ret}` +
+          (s.t ? `<br>資料時間 ${esc(s.t)}` : "") +
+          `<br><a href="${gmapsUrl(s)}" target="_blank" rel="noopener">Google 地圖</a>`);
+    }
+  }
+  async function refreshBikes() {
+    const note = $("#w-bike-note");
+    if (!$("#w-bike").checked) return;
+    ensureMap();
+    if (!map) return;
+    if (!bikeLayer) bikeLayer = L.layerGroup().addTo(map);
+    const key = bikeSrcAt(map.getCenter().lat);
+    if (!key) {
+      bikeKey = null; bikeLayer.clearLayers();
+      note.textContent = "這一帶還沒有已授權的站點資料（目前支援台北、台中）";
+      return;
+    }
+    const src = BIKE_SRC[key];
+    const c = bikeCache[key];
+    if (!c || Date.now() - c.src > 60000) {
+      note.textContent = "站點資料載入中…";
+      try {
+        const r = await fetch(src.url);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const raw = await r.json();
+        const arr = Array.isArray(raw) ? raw : (raw.retVal ? Object.values(raw.retVal) : []);
+        const list = arr.map(src.norm).filter(s => s.ok && isFinite(s.lat) && isFinite(s.lon));
+        bikeCache[key] = { src: Date.now(), list };
+      } catch (e) {
+        if (!$("#w-bike").checked) return;
+        note.textContent = "站點資料抓不到（可能沒網路），待會再勾一次。";
+        return;
+      }
+      // 抓的途中使用者可能已取消勾選或移到別區
+      if (!$("#w-bike").checked) return;
+      if (bikeSrcAt(map.getCenter().lat) !== key) { refreshBikes(); return; }
+    }
+    bikeKey = key;
+    note.textContent = src.name + " " + bikeCache[key].list.length + " 站";
+    drawBikes();
+  }
+  $("#w-bike").addEventListener("change", () => {
+    if ($("#w-bike").checked) { refreshBikes(); return; }
+    if (bikeLayer) bikeLayer.clearLayers();
+    $("#w-bike-note").textContent = "";
+  });
+  function onBikeMove() {
+    if (!$("#w-bike").checked) return;
+    const key = bikeSrcAt(map.getCenter().lat);
+    if (key && key === bikeKey && bikeCache[key]) drawBikes();   // 同縣市：只用快取重畫
+    else refreshBikes();                                           // 換縣市：有新快取就用，超過 60 秒才重抓
   }
 
   // ── 地點搜尋（Nominatim，免費；一次一查） ──
