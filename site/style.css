@@ -60,7 +60,8 @@ main { padding: var(--space-xl) 0 var(--space-2xl); }
 h1 { font-size: var(--text-2xl); margin-bottom: var(--space-xs); }
 .lead { color: var(--color-muted); margin-bottom: var(--space-lg); }
 h2 { font-size: var(--text-section); margin: var(--space-2xl) 0 var(--space-md); }
-mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); color: inherit; box-decoration-break: clone; padding: 0 var(--space-3xs); }
+/* 醒目標示：螢光筆只畫字的下半截、顏色跟每頁的 --tint 走，字稍粗；取代原本整塊黃底（使用者 2026-12-03：黃底不好看、文字單調） */
+mark { background: linear-gradient(transparent 56%, color-mix(in oklab, var(--tint, var(--color-accent)) 72%, transparent) 56%); color: inherit; font-weight: 600; box-decoration-break: clone; padding: 0 var(--space-3xs); }
 
 /* ── 首頁看板：一格一張色紙，分「民生資訊／出遊」兩欄目 ── */
 .board__group { margin: var(--space-lg) 0 var(--space-sm); font-size: var(--text-section); }
