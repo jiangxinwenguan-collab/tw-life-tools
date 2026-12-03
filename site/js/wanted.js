@@ -20,7 +20,10 @@
     } catch (e) { /* 壞檔當空 */ }
     return { items: [] };
   }
-  function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
+  function save() {
+    try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("jdxs:saved", { detail: { remote: window.__jdxsRemoteWrite || false } }));
+  }
   let store = load();
   store.pack = store.pack || {};    // 行李打包清單：清單名 → [{g,t,c}]
   store.split = store.split || {};  // 預算分攤人數：清單名 → 人數
@@ -54,7 +57,8 @@
   }
 
   // ── 自訂清單（群組） ──
-  const groupsOf = () => [...new Set(store.items.map(i => i.list).filter(Boolean))];
+  // 共編中的清單就算被清到 0 筆也要留著籤，不然切不回去、停不了共編
+  const groupsOf = () => [...new Set([...store.items.map(i => i.list), ...Object.keys(store.rooms || {})].filter(Boolean))];
   function renderGroupSelect() {
     const sel = $("#w-group");
     const cur = sel.value;
@@ -652,6 +656,25 @@
     $("#w-pack-name").value = "";
     save(); renderPack();
   });
+
+  // ── 給旅伴共編（wanted-sync.js）用的介面 ──
+  window.jdxsWanted = {
+    current: () => groupSel,
+    get: name => store.items.filter(x => x.list === name),
+    pack: name => store.pack[name] || null,
+    split: name => store.split[name] || 0,
+    rooms: () => (store.rooms = store.rooms || {}),   // 清單名 → 房間代碼
+    select(name) { groupSel = name; render(); },      // 加入房間後直接切到那份清單
+    replace(name, items, pack, split) {               // 遠端 → 本機：整包替換該清單
+      window.__jdxsRemoteWrite = true;
+      store.items = store.items.filter(x => x.list !== name)
+        .concat((items || []).filter(x => x && x.name).map(x => ({ ...x, list: name })));
+      if (Array.isArray(pack)) store.pack[name] = pack;
+      if (split) store.split[name] = split;
+      save(); render();
+      window.__jdxsRemoteWrite = false;
+    },
+  };
 
   render();
   // 取得現在位置：定位只在你按的時候做，位置不會存檔也不會上傳

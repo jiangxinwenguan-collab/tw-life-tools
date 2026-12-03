@@ -660,11 +660,19 @@ a, button, select, textarea, input, label, summary { touch-action: manipulation;
 .pack-cat{margin:var(--space-2xs) 0 0;font-size:var(--text-xs);font-weight:700;color:var(--color-muted)}
 #w-pack .todo-item{padding:var(--space-3xs) 0}
 
+/* 待去：旅伴共編（容器同分享框） */
+#w-sync-box{max-width:22rem;background:var(--color-card);border-radius:var(--radius-card);padding:var(--space-sm);box-shadow:inset 0 0 0 1px var(--color-edge);margin-bottom:var(--space-xs)}
+#w-sync-box .calbar{margin-top:var(--space-2xs)}
+#w-sync-join input{flex:1 1 8rem;min-width:0;max-width:12rem;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.w-sync-code{margin:var(--space-2xs) 0 0;font-size:var(--text-sm)}
+.w-sync-code strong{font-size:var(--text-lg);font-variant-numeric:tabular-nums}
+#w-sync-status:empty{display:none}
+
 /* 待去：列印行程（列印對話框可存 PDF） */
 @media print{
   body[data-page="wanted"] .nav, body[data-page="wanted"] .todo-form, body[data-page="wanted"] .calbar,
   body[data-page="wanted"] .fab, body[data-page="wanted"] footer, body[data-page="wanted"] #map,
-  body[data-page="wanted"] section[aria-label="地圖"], body[data-page="wanted"] #w-share-box, body[data-page="wanted"] #geo-results,
+  body[data-page="wanted"] section[aria-label="地圖"], body[data-page="wanted"] #w-share-box, body[data-page="wanted"] #w-sync-box, body[data-page="wanted"] #geo-results,
   body[data-page="wanted"] .plan-ctl, body[data-page="wanted"] .todo-edit, body[data-page="wanted"] .todo-del,
   body[data-page="wanted"] .lead, body[data-page="wanted"] #share-note{display:none !important}
   body[data-page="wanted"] .plan-no{print-color-adjust:exact;-webkit-print-color-adjust:exact}

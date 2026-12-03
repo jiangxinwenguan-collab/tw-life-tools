@@ -86,6 +86,7 @@
         <button type="button" class="linkchip" id="w-ics" hidden>行程進行事曆</button>
         <button type="button" class="linkchip" id="w-print" hidden>列印行程</button>
         <button type="button" class="linkchip" id="w-share" hidden>分享清單</button>
+        <button type="button" class="linkchip" id="w-sync" hidden>旅伴共編</button>
       </div>
       <div id="w-share-box" hidden>
         <div id="w-qr" aria-label="分享用 QR code"></div>
@@ -94,6 +95,33 @@
           <button type="button" class="linkchip" id="w-share-close">收起</button>
         </div>
         <p class="result-note">家人掃 QR 或開這個連結，整份清單（含排好的行程）就會加進他手機的待去清單。連結裡就是清單內容本身，別公開貼。</p>
+      </div>
+      <div id="w-sync-box" hidden>
+        <p class="result-note" id="w-sync-status" role="status" aria-live="polite"></p>
+        <div id="w-sync-login" hidden>
+          <button type="button" class="linkchip" id="w-sync-login-btn">用 Google 登入</button>
+        </div>
+        <div id="w-sync-none" hidden>
+          <button type="button" class="linkchip" id="w-sync-open">開共編</button>
+          <form id="w-sync-join" class="calbar" aria-label="加入旅伴的共編">
+            <input type="text" id="w-sync-join-code" maxlength="8" placeholder="旅伴給的 8 碼代碼" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="共編代碼">
+            <button type="submit" class="linkchip">加入</button>
+          </form>
+        </div>
+        <div id="w-sync-on" hidden>
+          <p class="w-sync-code">代碼 <strong id="w-sync-code" class="num"></strong></p>
+          <p class="result-note" id="w-sync-info"></p>
+          <div class="calbar">
+            <button type="button" class="linkchip" id="w-sync-copy">複製代碼</button>
+            <button type="button" class="linkchip" id="w-sync-stop">停止共編</button>
+            <button type="button" class="linkchip" id="w-sync-dissolve" hidden>解散房間</button>
+          </div>
+        </div>
+        <div class="calbar">
+          <button type="button" class="linkchip" id="w-sync-logout" hidden>登出</button>
+          <button type="button" class="linkchip" id="w-sync-close">收起</button>
+        </div>
+        <p class="result-note">旅伴用 Google 登入後輸入這組代碼，兩邊的這份清單就會即時同步（最後改的人贏）。代碼就是鑰匙，別公開貼。</p>
       </div>
       <details id="w-pack" hidden>
         <summary>行李打包清單</summary>
@@ -136,12 +164,14 @@
 
 <footer>
   <div class="wrap">
-    <p>清單只存在這台裝置的瀏覽器裡，請用「匯出備份」保存。連結內容（圖片、文字）屬原平台，這裡只存你自己寫的名稱與備註。地圖資料 © OpenStreetMap 貢獻者。</p>
+    <p>清單只存在這台裝置的瀏覽器裡，請用「匯出備份」保存。連結內容（圖片、文字）屬原平台，這裡只存你自己寫的名稱與備註。開了「旅伴共編」的清單會存在站主的 Firebase（Google 的雲端服務），房間裡的成員都看得到。地圖資料 © OpenStreetMap 貢獻者。</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/wanted.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/wanted-sync.js"></script>
 <script src="js/tabbar.js"></script>
 <script src="js/pwa.js"></script>
 </body>

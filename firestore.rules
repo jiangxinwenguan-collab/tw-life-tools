@@ -1,6 +1,7 @@
 rules_version = '2';
 // 精打細算 家人共用 安全規則（貼在 Firebase 控制台 Firestore「規則」頁發布）
 // 原則：同家庭成員才讀得到；個人待辦只有本人與管理者讀得到；家庭代碼（8 碼隨機）即邀請。
+// wrooms＝待去清單旅伴共編房間。
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -48,6 +49,29 @@ service cloud.firestore {
         allow update, delete: if admin()
           || (member() && (resource.data.scope == 'shared' || resource.data.owner == request.auth.uid));
       }
+    }
+
+    match /wrooms/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.adminUid == request.auth.uid
+        && (request.auth.uid in request.resource.data.members)
+        && request.resource.data.keys().hasOnly(['name', 'adminUid', 'members', 'items', 'pack', 'split', 'upd', 'updBy', 'created']);
+      // 更新：管理者全能；成員只能動同步內容（不能改名稱、管理者、成員名單）；
+      // 非成員登入後只能把自己加進 members（知道代碼＝受邀，跟 families 一樣）
+      allow update: if signedIn() && (
+        resource.data.adminUid == request.auth.uid
+        || (
+          (request.auth.uid in resource.data.members)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['items', 'pack', 'split', 'upd', 'updBy'])
+        )
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+          && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid])
+        )
+      );
+      allow delete: if signedIn() && resource.data.adminUid == request.auth.uid;
     }
   }
 }
