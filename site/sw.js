@@ -1,6 +1,7 @@
-/* 精打細算 service worker：連得上網路就拿最新的，拿到順手存一份；斷網時用存檔。
-   資料（促銷、匯率、油價）每天更新，所以一律網路優先，不會卡舊資料。 */
-const CACHE = "jdxs-v8";
+/* 精打細算 service worker。
+   殼（頁面、樣式、程式）：先用存檔立刻顯示、背景抓新的下次用——手機點分頁才不會等網路（使用者 2026-12-03：點擊有延遲感）。
+   資料檔（/data/，促銷、匯率、油價等每天更新）：維持網路優先，不卡舊資料；斷網用存檔。 */
+const CACHE = "jdxs-v9";
 const SHELL = [
   "./", "./index.html", "./holidays.html", "./flights.html", "./photos.html", "./wanted.html", "./events.html", "./family.html", "./money.html", "./eat.html",
   "./electricity.html", "./appliances.html", "./oil.html", "./exchange.html", "./salary.html", "./more.html", "./cloud.html",
@@ -17,14 +18,26 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;   // 外站（字型等）交給瀏覽器
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;   // 外站（字型、地圖等）交給瀏覽器
+
+  const fetchAndStore = fetch(e.request).then(res => {
+    if (res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(e.request, copy));
+    }
+    return res;
+  });
+
+  if (url.pathname.includes("/data/")) {
+    // 資料：網路優先
+    e.respondWith(fetchAndStore.catch(() => caches.match(e.request, { ignoreSearch: true })));
+    return;
+  }
+  // 殼：存檔優先（stale-while-revalidate）；改版後第一次開還是舊的、第二次就是新的
   e.respondWith(
-    fetch(e.request).then(res => {
-      if (res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-      }
-      return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    caches.match(e.request, { ignoreSearch: true }).then(hit => {
+      if (hit) { fetchAndStore.catch(() => {}); return hit; }   // 背景更新，斷網失敗不吵
+      return fetchAndStore;
+    })
   );
 });
