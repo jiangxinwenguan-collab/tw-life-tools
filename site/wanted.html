@@ -82,7 +82,9 @@
       <div class="calbar" style="margin-bottom:var(--space-xs)">
         <div class="keys" id="w-groups" role="radiogroup" aria-label="清單篩選" hidden></div>
         <button type="button" class="linkchip" id="w-plan" hidden>排行程</button>
+        <button type="button" class="linkchip" id="w-opt" hidden>路線最佳化</button>
         <button type="button" class="linkchip" id="w-ics" hidden>行程進行事曆</button>
+        <button type="button" class="linkchip" id="w-print" hidden>列印行程</button>
         <button type="button" class="linkchip" id="w-share" hidden>分享清單</button>
       </div>
       <div id="w-share-box" hidden>
@@ -93,6 +95,15 @@
         </div>
         <p class="result-note">家人掃 QR 或開這個連結，整份清單（含排好的行程）就會加進他手機的待去清單。連結裡就是清單內容本身，別公開貼。</p>
       </div>
+      <details id="w-pack" hidden>
+        <summary>行李打包清單</summary>
+        <div id="w-pack-body"></div>
+        <form id="w-pack-form" class="calbar">
+          <input type="text" id="w-pack-name" maxlength="20" placeholder="再加一樣，例：泳衣" aria-label="要帶的東西" style="flex:1 1 10rem;max-width:14rem">
+          <select id="w-pack-cat" aria-label="分類"></select>
+          <button type="submit" class="linkchip">加</button>
+        </form>
+      </details>
       <ul id="w-list" class="todo-list" style="max-width:48rem"></ul>
       <div class="calbar">
         <button type="button" class="linkchip" id="w-export">匯出備份（JSON）</button>

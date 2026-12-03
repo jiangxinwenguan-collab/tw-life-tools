@@ -22,6 +22,8 @@
   }
   function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
   let store = load();
+  store.pack = store.pack || {};    // 行李打包清單：清單名 → [{g,t,c}]
+  store.split = store.split || {};  // 預算分攤人數：清單名 → 人數
   let placingId = null;          // 正在標位置的那一筆
   let mePos = null;              // 現在位置 [lat, lon]（只放記憶體，不存檔）
   let groupSel = "all";          // 目前看的清單
@@ -80,9 +82,14 @@
     const pb = $("#w-plan");
     if (groupSel === "all") { planMode = false; pb.hidden = true; }
     else { pb.hidden = false; pb.textContent = planMode ? "回一般清單" : "排行程"; }
-    $("#w-ics").hidden = !(groupSel !== "all" && planMode);
+    const noPlan = !(groupSel !== "all" && planMode);
+    $("#w-ics").hidden = noPlan;
+    $("#w-opt").hidden = noPlan;
+    $("#w-print").hidden = noPlan;
     $("#w-share").hidden = groupSel === "all";
+    $("#w-pack").hidden = groupSel === "all";
     if (groupSel === "all") $("#w-share-box").hidden = true;
+    else renderPack();
   }
   $("#w-groups").addEventListener("change", () => {
     groupSel = document.querySelector('input[name="wgroup"]:checked').value;
@@ -105,13 +112,18 @@
     const mins = v => Math.max(1, Math.round(v));
     return `<li class="plan-leg">↓ 直線 ${fmtKm(km)}｜步行約 ${mins(road / 4.5 * 60)} 分、開車約 ${mins(road / 30 * 60)} 分（估）</li>`;
   }
+  const nt = v => "NT$" + Math.round(v).toLocaleString("zh-TW");
   function renderPlan(shown) {
     const days = [...new Set(shown.map(i => i.day || 0))].sort((a, b) => (a || 99) - (b || 99));
     if (!days.includes(0)) days.push(0);
+    // 預算（仿 Wanderlog／Funliday 旅費）：每筆填預估花費，算每天小計、總計、每人分攤
+    const total = store.items.filter(x => x.list === groupSel).reduce((s, x) => s + (Number(x.cost) || 0), 0);
+    const pax = Math.max(1, Number(store.split[groupSel]) || 1);
     $("#w-list").innerHTML = days.map(d => {
       const arr = planSibs(d);
       const col = d ? DAY_COLOR[(d - 1) % DAY_COLOR.length] : "";
-      return `<li class="plan-day">${d ? `<span class="plan-no" style="background:${col}">${d}</span>第 ${d} 天` : "還沒排天的"}</li>` +
+      const sub = arr.reduce((s, x) => s + (Number(x.cost) || 0), 0);
+      return `<li class="plan-day">${d ? `<span class="plan-no" style="background:${col}">${d}</span>第 ${d} 天` : "還沒排天的"}${sub ? `<small class="tagchip">${nt(sub)}</small>` : ""}</li>` +
         (arr.length ? arr.map((it, i) => `${d && i ? legHtml(arr[i - 1], it) : ""}
         <li class="todo-item" data-id="${it.id}">
           <span class="plan-no"${d ? ` style="background:${col}"` : ""}>${d ? i + 1 : "–"}</span>
@@ -122,11 +134,16 @@
               <option value="">未排</option>
               ${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}"${(it.day || 0) === n ? " selected" : ""}>第${n}天</option>`).join("")}
             </select>
+            <input type="number" data-f="cost" min="0" max="9999999" inputmode="numeric" placeholder="花費" aria-label="預估花費" value="${Number(it.cost) || ""}">
             <button type="button" class="todo-edit" data-move="up" aria-label="往前移">${CH("up")}</button>
             <button type="button" class="todo-edit" data-move="down" aria-label="往後移">${CH("down")}</button>
           </span>
         </li>`).join("") : `<li class="result-note" style="padding:0 0 var(--space-2xs)">${d ? "這天還沒有行程，用每筆的「第幾天」選單加進來。" : "都排好了。"}</li>`);
-    }).join("");
+    }).join("") + (total ? `
+      <li class="plan-total">預估花費 <strong>${nt(total)}</strong>｜
+        <label>人數 <input type="number" data-f="pax" min="1" max="99" inputmode="numeric" value="${pax}" aria-label="分攤人數"></label>
+        ${pax > 1 ? `→ 每人約 <strong>${nt(total / pax)}</strong>` : ""}
+      </li>` : "");
   }
 
   // ── 距離（離我最近） ──
@@ -240,11 +257,16 @@
   $("#w-list").addEventListener("change", e => {
     const f = e.target.dataset.f;
     if (!f) return;
+    if (f === "pax") {   // 分攤人數跟著清單存
+      store.split[groupSel] = Math.max(1, Math.min(99, Number(e.target.value) || 1));
+      save(); render(); return;
+    }
     const li = e.target.closest(".todo-item");
     const it = li && store.items.find(x => String(x.id) === li.dataset.id);
     if (!it) return;
     if (f === "note") it.note = e.target.value.trim();
     if (f === "stars") it.stars = Number(e.target.value) || 0;
+    if (f === "cost") it.cost = Math.max(0, Number(e.target.value) || 0);
     if (f === "day") { it.day = Number(e.target.value) || 0; it.ord = 1e15; }   // 換天先排到那天最後
     save(); render();
   });
@@ -260,7 +282,7 @@
   const today = () => new Date().toISOString().slice(0, 10);
   $("#w-export").addEventListener("click", () => {
     dl("精打細算-待去清單-" + today() + ".json",
-      JSON.stringify({ exported: new Date().toISOString(), items: store.items }, null, 1), "application/json");
+      JSON.stringify({ exported: new Date().toISOString(), items: store.items, pack: store.pack, split: store.split }, null, 1), "application/json");
   });
   // KML：給 Google 我的地圖等用，只含已標位置的
   $("#w-kml").addEventListener("click", () => {
@@ -298,6 +320,8 @@
         if (!Array.isArray(items)) throw new Error("格式不對");
         if (!confirm("匯入 " + items.length + " 筆，取代現有的 " + store.items.length + " 筆？")) return;
         store.items = items.filter(x => x && x.name);
+        if (d.pack && typeof d.pack === "object" && !Array.isArray(d.pack)) store.pack = d.pack;
+        if (d.split && typeof d.split === "object" && !Array.isArray(d.split)) store.split = d.split;
         save(); render();
       } catch (err) { alert("讀不懂這個備份檔：" + err.message); }
       e.target.value = "";
@@ -438,7 +462,7 @@
   function shareUrl() {
     const items = store.items.filter(x => x.list === groupSel).map(x => ({
       n: x.name, t: x.tag, s: x.status, la: x.lat, lo: x.lon,
-      d: x.day || 0, o: x.ord ?? 0, u: x.url || "", m: (x.note || "").slice(0, 80),
+      d: x.day || 0, o: x.ord ?? 0, u: x.url || "", m: (x.note || "").slice(0, 80), c: Number(x.cost) || 0,
     }));
     return location.origin + location.pathname + "#share=" + b64e({ l: groupSel, i: items });
   }
@@ -493,7 +517,7 @@
             name: String(x.n).slice(0, 40), tag: TAGS[x.t] ? x.t : "other",
             status: x.s === "been" ? "been" : "want", list,
             lat: typeof x.la === "number" ? x.la : null, lon: typeof x.lo === "number" ? x.lo : null,
-            day: Number(x.d) || 0, ord: Number(x.o) || 0,
+            day: Number(x.d) || 0, ord: Number(x.o) || 0, cost: Math.max(0, Number(x.c) || 0),
             url: /^https?:\/\//i.test(x.u) ? String(x.u).slice(0, 300) : "",
             note: String(x.m || "").slice(0, 200), created: Date.now(),
           });
@@ -540,6 +564,94 @@
   };
   document.addEventListener("pointerup", dragEnd);
   document.addEventListener("pointercancel", dragEnd);
+
+  // ── 路線最佳化（仿 Wanderlog route optimizer：每天從第一站出發，依直線距離就近往下排） ──
+  const daySibsAll = d => store.items
+    .filter(x => x.list === groupSel && (x.day || 0) === d)
+    .sort((a, b) => (a.ord ?? a.created) - (b.ord ?? b.created));
+  $("#w-opt").addEventListener("click", () => {
+    let done = 0;
+    for (let d = 1; d <= 7; d++) {
+      const arr = daySibsAll(d);
+      const pts = arr.filter(x => x.lat != null);
+      if (pts.length < 3) continue;
+      const rest = arr.filter(x => x.lat == null);
+      const route = [pts.shift()];
+      while (pts.length) {
+        const last = route[route.length - 1];
+        let bi = 0, bd = Infinity;
+        pts.forEach((p, i) => {
+          const k = distKm([last.lat, last.lon], [p.lat, p.lon]);
+          if (k < bd) { bd = k; bi = i; }
+        });
+        route.push(pts.splice(bi, 1)[0]);
+      }
+      route.concat(rest).forEach((x, i) => { x.ord = i; });
+      done++;
+    }
+    save(); render();
+    alert(done ? "排好了：每天從第一站出發，照直線距離就近往下排；沒標位置的放那天最後。順序不滿意可以再拖。"
+      : "沒有可以排的天：一天要有三站以上標了位置才排得動。");
+  });
+
+  // ── 列印行程（列印對話框可存成 PDF；代替 Funliday 的匯出 PDF） ──
+  $("#w-print").addEventListener("click", () => window.print());
+
+  // ── 行李打包清單（仿 Funliday：依類別給預設清單，可勾、可增刪，跟著清單存） ──
+  const PACK_DEF = [
+    ["證件錢包", ["身分證／護照", "錢包與現金", "悠遊卡", "訂房與車票畫面"]],
+    ["衣物", ["換洗衣物", "外套", "襪子與內衣", "睡衣"]],
+    ["電子", ["手機充電器", "行動電源", "耳機"]],
+    ["盥洗", ["牙刷牙膏", "保養品", "隱形眼鏡／眼鏡"]],
+    ["藥品雜項", ["常備藥", "雨具", "水壺", "購物袋"]],
+  ];
+  function packOf() {
+    if (!Array.isArray(store.pack[groupSel])) {
+      store.pack[groupSel] = PACK_DEF.flatMap(([g, ts]) => ts.map(t => ({ g, t, c: false })));
+    }
+    return store.pack[groupSel];
+  }
+  function renderPack() {
+    if (groupSel === "all") return;
+    const list = packOf();
+    const cats = PACK_DEF.map(x => x[0]);
+    $("#w-pack-body").innerHTML = cats.map(g => {
+      const arr = list.map((x, i) => ({ x, i })).filter(e => e.x.g === g);
+      if (!arr.length) return "";
+      return `<p class="pack-cat">${esc(g)}</p><ul class="todo-list">` +
+        arr.map(({ x, i }) => `<li class="todo-item${x.c ? " is-done" : ""}">
+          <label><input type="checkbox" data-pack="${i}"${x.c ? " checked" : ""}><span>${esc(x.t)}</span></label>
+          <button type="button" class="todo-del" data-packdel="${i}" aria-label="刪除">✕</button>
+        </li>`).join("") + "</ul>";
+    }).join("");
+    const sel = $("#w-pack-cat");
+    const cur = sel.value;
+    sel.innerHTML = cats.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
+    if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    const n = list.filter(x => x.c).length;
+    $("#w-pack > summary").textContent = `行李打包清單（打包好 ${n}／${list.length}）`;
+  }
+  $("#w-pack-body").addEventListener("change", e => {
+    const list = packOf();
+    const it = list[Number(e.target.dataset.pack)];
+    if (!it) return;
+    it.c = e.target.checked;
+    save(); renderPack();
+  });
+  $("#w-pack-body").addEventListener("click", e => {
+    const b = e.target.closest("[data-packdel]");
+    if (!b) return;
+    packOf().splice(Number(b.dataset.packdel), 1);
+    save(); renderPack();
+  });
+  $("#w-pack-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const t = $("#w-pack-name").value.trim().slice(0, 20);
+    if (!t) return;
+    packOf().push({ g: $("#w-pack-cat").value, t, c: false });
+    $("#w-pack-name").value = "";
+    save(); renderPack();
+  });
 
   render();
   // 取得現在位置：定位只在你按的時候做，位置不會存檔也不會上傳
