@@ -253,12 +253,19 @@
   });
   // KML：給 Google 我的地圖等用，只含已標位置的
   $("#w-kml").addEventListener("click", () => {
-    const pts = store.items.filter(i => i.lat != null);
+    // 照清單→天數→站序排，排過行程的名稱帶「第X天-站序」
+    const pts = [...store.items.filter(i => i.lat != null)]
+      .sort((a, b) => (a.list || "").localeCompare(b.list || "") || ((a.day || 99) - (b.day || 99)) || ((a.ord ?? a.created) - (b.ord ?? b.created)));
     if (!pts.length) { alert("還沒有任何一筆標了位置，KML 會是空的。先在地圖標位置。"); return; }
     const xml = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const seq = {};   // 清單+天 → 目前站序
     dl("精打細算-待去清單-" + today() + ".kml",
       `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>待去清單</name>` +
-      pts.map(i => `<Placemark><name>${xml(i.name)}</name><description>${xml([TAGS[i.tag] || "", i.list, i.status === "been" ? "去過" : "想去", i.note].filter(Boolean).join("｜"))}</description><Point><coordinates>${i.lon},${i.lat},0</coordinates></Point></Placemark>`).join("") +
+      pts.map(i => {
+        const k = (i.list || "") + "#" + (i.day || 0);
+        const n = i.day ? (seq[k] = (seq[k] || 0) + 1) : 0;
+        return `<Placemark><name>${xml((i.day ? `第${i.day}天-${n} ` : "") + i.name)}</name><description>${xml([TAGS[i.tag] || "", i.list, i.status === "been" ? "去過" : "想去", i.note].filter(Boolean).join("｜"))}</description><Point><coordinates>${i.lon},${i.lat},0</coordinates></Point></Placemark>`;
+      }).join("") +
       `</Document></kml>`, "application/vnd.google-earth.kml+xml");
   });
   // CSV：Excel 可開（帶 BOM）
