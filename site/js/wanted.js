@@ -26,6 +26,9 @@
   let mePos = null;              // 現在位置 [lat, lon]（只放記憶體，不存檔）
   let groupSel = "all";          // 目前看的清單
   let lastShown = store.items;   // 目前清單畫面顯示的那些（地圖跟著畫）
+  let planMode = false;          // 排行程模式（選了特定清單才有）
+  const DAY_COLOR = ["#3673c5", "#e05a4e", "#2c8a5b", "#b9712e", "#7a5bbf", "#2c7f8a", "#c25c8a"];
+  const CH = d => `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="${d === "up" ? "M6 14l6-6 6 6" : "M6 10l6 6 6-6"}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   // ── 分享接收（Android share target 會帶 ?url/text/title 進來） ──
   const sp = new URLSearchParams(location.search);
@@ -74,11 +77,46 @@
     if (!gs.includes(groupSel) && groupSel !== "all") groupSel = "all";
     box.innerHTML = `<label class="key"><input type="radio" name="wgroup" value="all"${groupSel === "all" ? " checked" : ""}><span>全部清單</span></label>` +
       gs.map(g => `<label class="key"><input type="radio" name="wgroup" value="${esc(g)}"${groupSel === g ? " checked" : ""}><span>${esc(g)}</span></label>`).join("");
+    const pb = $("#w-plan");
+    if (groupSel === "all") { planMode = false; pb.hidden = true; }
+    else { pb.hidden = false; pb.textContent = planMode ? "回一般清單" : "排行程"; }
   }
   $("#w-groups").addEventListener("change", () => {
     groupSel = document.querySelector('input[name="wgroup"]:checked').value;
     render();
   });
+  $("#w-plan").addEventListener("click", () => { planMode = !planMode; render(); });
+
+  // ── 每日行程（仿 Wanderlog：天數分組＋地圖照順序連線） ──
+  const planSibs = d => {
+    const f = filterSel();
+    return store.items
+      .filter(x => x.list === groupSel && (x.day || 0) === d && (f === "all" || x.status === f))
+      .sort((a, b) => (a.ord ?? a.created) - (b.ord ?? b.created));
+  };
+  function renderPlan(shown) {
+    const days = [...new Set(shown.map(i => i.day || 0))].sort((a, b) => (a || 99) - (b || 99));
+    if (!days.includes(0)) days.push(0);
+    $("#w-list").innerHTML = days.map(d => {
+      const arr = planSibs(d);
+      const col = d ? DAY_COLOR[(d - 1) % DAY_COLOR.length] : "";
+      return `<li class="plan-day">${d ? `<span class="plan-no" style="background:${col}">${d}</span>第 ${d} 天` : "還沒排天的"}</li>` +
+        (arr.length ? arr.map((it, i) => `
+        <li class="todo-item" data-id="${it.id}">
+          <span class="plan-no"${d ? ` style="background:${col}"` : ""}>${d ? i + 1 : "–"}</span>
+          <span class="plan-name">${esc(it.name)}${it.lat == null ? `<small class="tagchip">沒標位置</small>` : ""}</span>
+          <span class="plan-ctl">
+            ${it.lat == null ? `<button type="button" class="todo-edit" data-place aria-label="標位置">標位置</button>` : ""}
+            <select data-f="day" aria-label="第幾天">
+              <option value="">未排</option>
+              ${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}"${(it.day || 0) === n ? " selected" : ""}>第${n}天</option>`).join("")}
+            </select>
+            <button type="button" class="todo-edit" data-move="up" aria-label="往前移">${CH("up")}</button>
+            <button type="button" class="todo-edit" data-move="down" aria-label="往後移">${CH("down")}</button>
+          </span>
+        </li>`).join("") : `<li class="result-note" style="padding:0 0 var(--space-2xs)">${d ? "這天還沒有行程，用每筆的「第幾天」選單加進來。" : "都排好了。"}</li>`);
+    }).join("");
+  }
 
   // ── 距離（離我最近） ──
   function distKm(a, b) {
@@ -132,6 +170,7 @@
     lastShown = shown;
     const want = store.items.filter(i => i.status === "want").length;
     $("#w-count").textContent = "想去 " + want + "，去過 " + (store.items.length - want);
+    if (planMode && groupSel !== "all") { renderPlan(shown); renderMarkers(); return; }
     $("#w-list").innerHTML = shown.length ? shown.map(it => `
       <li class="todo-item${it.status === "been" ? " is-done" : ""}" data-id="${it.id}">
         <label><input type="checkbox" ${it.status === "been" ? "checked" : ""} aria-label="去過了">
@@ -169,6 +208,14 @@
       $("#geo-q").value = it.name;
       ensureMap();
       $("#map").scrollIntoView({ block: "center" });
+    } else if (e.target.closest("[data-move]")) {
+      const dir = e.target.closest("[data-move]").dataset.move;
+      const arr = planSibs(it.day || 0);
+      arr.forEach((x, i) => { x.ord = i; });
+      const i = arr.indexOf(it), j = dir === "up" ? i - 1 : i + 1;
+      if (j < 0 || j >= arr.length) return;
+      arr[i].ord = j; arr[j].ord = i;
+      save(); render();
     } else if (e.target.closest(".todo-del")) {
       if (!confirm("刪除「" + it.name + "」？")) return;
       store.items = store.items.filter(x => x !== it);
@@ -187,6 +234,7 @@
     if (!it) return;
     if (f === "note") it.note = e.target.value.trim();
     if (f === "stars") it.stars = Number(e.target.value) || 0;
+    if (f === "day") { it.day = Number(e.target.value) || 0; it.ord = 1e15; }   // 換天先排到那天最後
     save(); render();
   });
 
@@ -257,6 +305,31 @@
   function renderMarkers() {
     if (!map) return;
     layer.clearLayers();
+    if (planMode && groupSel !== "all") {
+      // 排行程：每天一色，照順序連線、標號
+      const pts = [];
+      const days = [...new Set(lastShown.map(i => i.day || 0))].filter(d => d > 0).sort((a, b) => a - b);
+      for (const d of days) {
+        const col = DAY_COLOR[(d - 1) % DAY_COLOR.length];
+        const line = [];
+        planSibs(d).forEach((it, i) => {
+          if (it.lat == null) return;
+          const ll = [it.lat, it.lon];
+          line.push(ll); pts.push(ll);
+          L.marker(ll, { icon: L.divIcon({ className: "mapnum", html: `<i style="background:${col}">${i + 1}</i>`, iconSize: [22, 22], iconAnchor: [11, 11] }) })
+            .addTo(layer).bindPopup(`<strong>${esc(it.name)}</strong>（第 ${d} 天第 ${i + 1} 站）<br><a href="${gmapsUrl(it)}">Google 地圖</a>`);
+        });
+        if (line.length > 1) L.polyline(line, { color: col, weight: 3, opacity: 0.85 }).addTo(layer);
+      }
+      for (const it of lastShown) {   // 還沒排天的畫灰點
+        if (it.lat == null || (it.day || 0) > 0) continue;
+        pts.push([it.lat, it.lon]);
+        L.circleMarker([it.lat, it.lon], { radius: 7, weight: 2, color: "#ffffff", fillColor: BEEN_COLOR, fillOpacity: 1 })
+          .addTo(layer).bindPopup(`<strong>${esc(it.name)}</strong>（還沒排天）`);
+      }
+      if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 });
+      return;
+    }
     const pts = [];
     for (const it of lastShown) {   // 地圖跟著清單篩選走
       if (it.lat == null) continue;
