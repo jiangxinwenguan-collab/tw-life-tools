@@ -80,6 +80,9 @@
     const pb = $("#w-plan");
     if (groupSel === "all") { planMode = false; pb.hidden = true; }
     else { pb.hidden = false; pb.textContent = planMode ? "回一般清單" : "排行程"; }
+    $("#w-ics").hidden = !(groupSel !== "all" && planMode);
+    $("#w-share").hidden = groupSel === "all";
+    if (groupSel === "all") $("#w-share-box").hidden = true;
   }
   $("#w-groups").addEventListener("change", () => {
     groupSel = document.querySelector('input[name="wgroup"]:checked').value;
@@ -94,6 +97,14 @@
       .filter(x => x.list === groupSel && (x.day || 0) === d && (f === "all" || x.status === f))
       .sort((a, b) => (a.ord ?? a.created) - (b.ord ?? b.created));
   };
+  // 兩站之間：直線距離＋估時（路線係數 1.3；步行 4.5 km/h、市區開車 30 km/h。只是估，不是導航）
+  function legHtml(a, b) {
+    if (a.lat == null || b.lat == null) return "";
+    const km = distKm([a.lat, a.lon], [b.lat, b.lon]);
+    const road = km * 1.3;
+    const mins = v => Math.max(1, Math.round(v));
+    return `<li class="plan-leg">↓ 直線 ${fmtKm(km)}｜步行約 ${mins(road / 4.5 * 60)} 分、開車約 ${mins(road / 30 * 60)} 分（估）</li>`;
+  }
   function renderPlan(shown) {
     const days = [...new Set(shown.map(i => i.day || 0))].sort((a, b) => (a || 99) - (b || 99));
     if (!days.includes(0)) days.push(0);
@@ -101,7 +112,7 @@
       const arr = planSibs(d);
       const col = d ? DAY_COLOR[(d - 1) % DAY_COLOR.length] : "";
       return `<li class="plan-day">${d ? `<span class="plan-no" style="background:${col}">${d}</span>第 ${d} 天` : "還沒排天的"}</li>` +
-        (arr.length ? arr.map((it, i) => `
+        (arr.length ? arr.map((it, i) => `${d && i ? legHtml(arr[i - 1], it) : ""}
         <li class="todo-item" data-id="${it.id}">
           <span class="plan-no"${d ? ` style="background:${col}"` : ""}>${d ? i + 1 : "–"}</span>
           <span class="plan-name">${esc(it.name)}${it.lat == null ? `<small class="tagchip">沒標位置</small>` : ""}</span>
@@ -395,6 +406,140 @@
     $("#geo-results").innerHTML = "";
     $("#map-hint").textContent = "按清單裡的「標位置」，用搜尋或直接點地圖，把那一筆放上來。";
   });
+
+  // ── 行程進手機行事曆（.ics；仿 TripIt 的行事曆同步） ──
+  const icsEsc = s => String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  $("#w-ics").addEventListener("click", () => {
+    const planned = store.items.filter(x => x.list === groupSel && (x.day || 0) > 0)
+      .sort((a, b) => (a.day - b.day) || ((a.ord ?? a.created) - (b.ord ?? b.created)));
+    if (!planned.length) { alert("這份清單還沒排任何一天，先在每筆的「第幾天」選單排好。"); return; }
+    const t = prompt("第 1 天是哪一天？（格式 2026-12-25，留空＝今天）", today());
+    if (t === null) return;
+    const d0 = /^\d{4}-\d{2}-\d{2}$/.test(t.trim()) ? new Date(t.trim() + "T00:00:00") : new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const ymd = dt => "" + dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate());
+    const seq = {};
+    const ev = planned.map(it => {
+      const d1 = new Date(d0); d1.setDate(d0.getDate() + it.day - 1);
+      const d2 = new Date(d1); d2.setDate(d1.getDate() + 1);
+      const n = seq[it.day] = (seq[it.day] || 0) + 1;
+      return "BEGIN:VEVENT\r\nUID:" + it.id + "@jdxs\r\nDTSTAMP:" + ymd(new Date()) + "T000000Z\r\nDTSTART;VALUE=DATE:" + ymd(d1) + "\r\nDTEND;VALUE=DATE:" + ymd(d2) +
+        "\r\nSUMMARY:" + icsEsc(it.day + "-" + n + " " + it.name) +
+        (it.lat != null ? "\r\nGEO:" + it.lat + ";" + it.lon + "\r\nLOCATION:" + icsEsc(it.name) : "") +
+        "\r\nEND:VEVENT";
+    }).join("\r\n");
+    dl("精打細算-行程-" + groupSel + ".ics",
+      "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//jdxs//wanted//TW\r\n" + ev + "\r\nEND:VCALENDAR\r\n", "text/calendar");
+  });
+
+  // ── 分享清單（連結＋QR；仿 Yaay 的 QR 分享。連結本身就是資料，不經任何伺服器） ──
+  const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const b64d = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
+  function shareUrl() {
+    const items = store.items.filter(x => x.list === groupSel).map(x => ({
+      n: x.name, t: x.tag, s: x.status, la: x.lat, lo: x.lon,
+      d: x.day || 0, o: x.ord ?? 0, u: x.url || "", m: (x.note || "").slice(0, 80),
+    }));
+    return location.origin + location.pathname + "#share=" + b64e({ l: groupSel, i: items });
+  }
+  let qrLib = null;
+  function loadQr() {
+    if (window.QRCode) return Promise.resolve();
+    if (!qrLib) qrLib = new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+      s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+    return qrLib;
+  }
+  $("#w-share").addEventListener("click", async () => {
+    const box = $("#w-share-box");
+    if (!box.hidden) { box.hidden = true; return; }
+    const u = shareUrl();
+    box.hidden = false;
+    const qr = $("#w-qr");
+    qr.textContent = "";
+    if (u.length > 2300) {
+      qr.innerHTML = '<p class="result-note">這份清單太大，QR 放不下；按「複製連結」用訊息傳就好。</p>';
+    } else {
+      try {
+        await loadQr();
+        new QRCode(qr, { text: u, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+      } catch (e) { qr.innerHTML = '<p class="result-note">QR 產生器載入失敗（可能沒網路），按「複製連結」。</p>'; }
+    }
+    box.scrollIntoView({ block: "center" });
+  });
+  $("#w-share-close").addEventListener("click", () => { $("#w-share-box").hidden = true; });
+  $("#w-share-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl());
+      $("#w-share-copy").textContent = "已複製";
+      setTimeout(() => { $("#w-share-copy").textContent = "複製連結"; }, 1500);
+    } catch (e) { prompt("手動複製這個連結：", shareUrl()); }
+  });
+  // 開到分享連結：把那份清單加進來（不覆蓋原有的）
+  const shareM = location.hash.match(/^#share=([A-Za-z0-9\-_]+)$/);
+  if (shareM) {
+    try {
+      const d = b64d(shareM[1]);
+      const list = String(d.l || "").slice(0, 20) || "分享來的";
+      if (Array.isArray(d.i) && d.i.length &&
+        confirm("把分享來的清單「" + list + "」（" + d.i.length + " 筆）加進你的待去清單？不會動到你原有的。")) {
+        for (const x of d.i) {
+          if (!x || !x.n) continue;
+          store.items.push({
+            id: Date.now() + "" + Math.floor(Math.random() * 100000),
+            name: String(x.n).slice(0, 40), tag: TAGS[x.t] ? x.t : "other",
+            status: x.s === "been" ? "been" : "want", list,
+            lat: typeof x.la === "number" ? x.la : null, lon: typeof x.lo === "number" ? x.lo : null,
+            day: Number(x.d) || 0, ord: Number(x.o) || 0,
+            url: /^https?:\/\//i.test(x.u) ? String(x.u).slice(0, 300) : "",
+            note: String(x.m || "").slice(0, 200), created: Date.now(),
+          });
+        }
+        groupSel = list;
+        save();
+      }
+    } catch (e) { alert("這個分享連結讀不懂，可能被訊息軟體截斷了。"); }
+    history.replaceState(null, "", location.pathname);
+  }
+
+  // ── 拖曳調順序（排行程裡拖左邊的號碼圓點；仿 Wanderlog 拖放，手機也能拖） ──
+  let drag = null;
+  $("#w-list").addEventListener("pointerdown", e => {
+    if (!planMode) return;
+    const li = e.target.closest(".todo-item");
+    if (!e.target.closest(".plan-no") || !li) return;
+    const it = store.items.find(x => String(x.id) === li.dataset.id);
+    if (!it || !(it.day > 0)) return;
+    drag = { it };
+    li.classList.add("is-drag");
+    e.preventDefault();
+  });
+  document.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const over = el && el.closest ? el.closest("#w-list .todo-item") : null;
+    if (!over) return;
+    const other = store.items.find(x => String(x.id) === over.dataset.id);
+    if (!other || other === drag.it || (other.day || 0) !== drag.it.day) return;
+    const arr = planSibs(drag.it.day);
+    const ai = arr.indexOf(drag.it), bi = arr.indexOf(other);
+    if (ai < 0 || bi < 0) return;
+    arr.splice(ai, 1); arr.splice(bi, 0, drag.it);
+    arr.forEach((x, i) => { x.ord = i; });
+    render();
+    const nl = document.querySelector('#w-list .todo-item[data-id="' + drag.it.id + '"]');
+    if (nl) nl.classList.add("is-drag");
+  });
+  const dragEnd = () => {
+    if (!drag) return;
+    drag = null;
+    save(); render();
+  };
+  document.addEventListener("pointerup", dragEnd);
+  document.addEventListener("pointercancel", dragEnd);
 
   render();
   // 取得現在位置：定位只在你按的時候做，位置不會存檔也不會上傳
