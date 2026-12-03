@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-03 07:03",
+ "fetched_at": "2026-12-03 07:13",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -81,6 +81,11 @@
    "name": "中華航空（小花GO）",
    "home": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
    "items": [
+    {
+     "title": "韓國・首爾：台北（TPE）⇄ 首爾（ICN）限時優惠",
+     "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
+     "deadline": "2026-12-15"
+    },
     {
      "title": "日本・沖繩：台北（TPE）⇄ 沖繩（OKA）限時優惠",
      "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
