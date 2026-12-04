@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>活動快報｜精打細算</title>
-<meta name="description" content="文化部登錄的藝文活動，可選縣市與類別（親子、音樂、展覽、節慶市集…），加上停水停電、漲價等民生快訊：每天更新。">
+<meta name="description" content="文化部登錄的藝文活動，可在台灣地圖上選縣市、勾選想看的類別（親子、音樂、展覽、節慶市集…），加上停水停電、漲價等民生快訊：每天更新。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chocolate+Classical+Sans&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -46,16 +46,23 @@
 <main>
   <div class="wrap">
     <h1>活動快報</h1>
-    <p class="lead">文化部登錄的藝文活動，可選縣市與類別，<mark>每天自動更新</mark>。看到想去的，按「存到待去」就進你的清單。</p>
+    <p class="lead">文化部登錄的藝文活動，用地圖選縣市、勾掉不想看的類別，<mark>每天自動更新</mark>。看到想去的，按「存到待去」就進你的清單。</p>
     <p class="result-note num" id="ev-updated"></p>
 
     <section aria-label="藝文活動">
       <h2>藝文活動</h2>
-      <div class="ev-filter" role="group" aria-label="縣市">
-        <div class="keys ev-scroll" id="city-keys" role="radiogroup" aria-label="縣市"></div>
+      <div class="ev-region" role="group" aria-label="地區">
+        <span class="ev-label">地區</span>
+        <div class="ev-region__chips" id="region-chips"></div>
+        <button type="button" class="linkchip ev-region__btn" id="region-open" aria-haspopup="dialog" aria-controls="region-dlg">選地區</button>
       </div>
-      <div class="ev-filter">
-        <div class="keys ev-scroll" id="cat-keys" role="radiogroup" aria-label="活動類別"></div>
+      <div class="ev-cats" role="group" aria-labelledby="cat-label">
+        <div class="ev-cats__head">
+          <span class="ev-label" id="cat-label">類別<small>亮的才顯示</small></span>
+          <button type="button" class="ev-textbtn" id="cat-all">全選</button>
+          <button type="button" class="ev-textbtn" id="cat-none">全不選</button>
+        </div>
+        <div class="ev-toggles" id="cat-keys"></div>
       </div>
       <div class="ev-filter">
         <div class="keys ev-scroll" id="time-keys" role="radiogroup" aria-label="時間">
@@ -76,19 +83,36 @@
 
     <section aria-label="市集與節慶報導" id="market-sec">
       <h2>新聞報導的市集與節慶</h2>
-      <p class="result-note">商業市集多半只在社群公告、沒有開放資料，這裡從新聞撈標題有提到所選縣市的，點進去看報導。</p>
+      <p class="result-note">商業市集多半只在社群公告、沒有開放資料，這裡從新聞撈標題有提到所選地區的（沒選地區就全列），點進去看報導。</p>
       <ul id="market-list" class="todo-list" style="max-width:48rem"></ul>
     </section>
   </div>
 </main>
 
+<dialog class="ev-map" id="region-dlg" aria-labelledby="region-title">
+  <div class="ev-map__in">
+    <div class="ev-map__head">
+      <h2 id="region-title">選地區</h2>
+      <p class="ev-map__hint">點縣市可多選，數字是目前類別與時間下的活動筆數</p>
+      <button type="button" class="ev-map__x" id="region-x" aria-label="關閉">關閉</button>
+    </div>
+    <div class="ev-map__svg" id="region-map"></div>
+    <p class="ev-map__picked" id="region-picked" aria-live="polite"></p>
+    <div class="ev-map__foot">
+      <button type="button" class="linkchip" id="region-clear">清除</button>
+      <button type="button" class="ev-map__ok" id="region-ok">完成</button>
+    </div>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
-    <p>活動資料來自文化部「藝文活動」開放資料，依<a href="https://data.gov.tw/license">政府資料開放授權條款（第1版）</a>釋出，每天自動更新；活動時間、費用以主辦單位公告為準。民生快訊與市集報導標題轉述自各新聞網站並附原文連結。完整顯名聲明見<a href="sources.html">資料來源與授權</a>。</p>
+    <p>活動資料來自文化部「藝文活動」開放資料，依<a href="https://data.gov.tw/license">政府資料開放授權條款（第1版）</a>釋出，每天自動更新；活動時間、費用以主辦單位公告為準。民生快訊與市集報導標題轉述自各新聞網站並附原文連結。選地區的縣市地圖依內政部國土測繪中心「直轄市、縣市界線(TWD97經緯度)」開放資料簡化繪製，同樣依政府資料開放授權條款（第1版）利用。完整顯名聲明見<a href="sources.html">資料來源與授權</a>。</p>
   </div>
 </footer>
 
 <script src="data/events.js"></script>
+<script src="data/twmap.js"></script>
 <script src="js/events.js"></script>
 <script src="js/tabbar.js"></script>
 <script src="js/pwa.js"></script>
