@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-03 07:13",
+ "fetched_at": "2026-12-04 01:35",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -82,11 +82,6 @@
    "home": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
    "items": [
     {
-     "title": "韓國・首爾：台北（TPE）⇄ 首爾（ICN）限時優惠",
-     "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
-     "deadline": "2026-12-15"
-    },
-    {
      "title": "日本・沖繩：台北（TPE）⇄ 沖繩（OKA）限時優惠",
      "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
      "deadline": "2026-12-29"
@@ -116,12 +111,12 @@
     {
      "title": "華航增班 紐澳全開",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261116_oceania",
-     "deadline": "2027-08-17"
+     "deadline": "2027-03-07"
     },
     {
      "title": "漫旅假期-把時間留給喜歡的風景",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261113_vacation",
-     "deadline": "2027-01-16"
+     "deadline": "2027-03-11"
     },
     {
      "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
