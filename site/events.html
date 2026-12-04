@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>活動快報｜精打細算</title>
-<meta name="description" content="全台親子活動與週末大型活動、市集，加上停水停電、漲價等民生快訊：開放資料與新聞每天更新。">
+<meta name="description" content="文化部登錄的藝文活動，可選縣市與類別（親子、音樂、展覽、節慶市集…），加上停水停電、漲價等民生快訊：每天更新。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chocolate+Classical+Sans&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -45,39 +45,37 @@
 <main>
   <div class="wrap">
     <h1>活動快報</h1>
-    <p class="lead">全台親子活動、週末大型活動、市集與民生快訊，<mark>每天自動更新</mark>。看到想去的，按「存到待去」就進你的清單。</p>
+    <p class="lead">文化部登錄的藝文活動，可選縣市與類別，<mark>每天自動更新</mark>。看到想去的，按「存到待去」就進你的清單。</p>
     <p class="result-note num" id="ev-updated"></p>
 
-    <section aria-label="親子活動">
-      <h2>親子活動（近兩週）</h2>
-      <div class="calbar">
-        <div class="keys ev-scroll" id="city-keys" role="radiogroup" aria-label="縣市篩選（親子、這週藝文、週末大型共用）"></div>
+    <section aria-label="藝文活動">
+      <h2>藝文活動</h2>
+      <div class="ev-filter" role="group" aria-label="縣市">
+        <div class="keys ev-scroll" id="city-keys" role="radiogroup" aria-label="縣市"></div>
       </div>
-      <ul id="kids-list" class="todo-list" style="max-width:48rem"></ul>
-    </section>
-
-    <section aria-label="這週藝文活動">
-      <h2 id="week-title">這週藝文活動</h2>
-      <p class="result-note">全部類別，縣市篩選同上。多地巡演的活動，每個有場次的縣市都算。</p>
-      <div class="ev-cats" id="cat-keys" role="radiogroup" aria-label="活動類別"></div>
-      <ul id="week-list" class="todo-list" style="max-width:48rem"></ul>
-      <p><button type="button" class="linkchip ev-more" id="week-more" hidden>顯示更多</button></p>
-    </section>
-
-    <section aria-label="週末活動">
-      <h2 id="wk-title">週末大型活動</h2>
-      <ul id="weekend-list" class="todo-list" style="max-width:48rem"></ul>
+      <div class="ev-filter">
+        <div class="keys ev-scroll" id="cat-keys" role="radiogroup" aria-label="活動類別"></div>
+      </div>
+      <div class="ev-filter">
+        <div class="keys ev-scroll" id="time-keys" role="radiogroup" aria-label="時間">
+          <label class="key"><input type="radio" name="time" value="two" checked><span>兩週內</span></label>
+          <label class="key"><input type="radio" name="time" value="wk"><span>這週末</span></label>
+        </div>
+      </div>
+      <p class="result-note" id="ev-count" aria-live="polite"></p>
+      <ul id="ev-list" class="todo-list" style="max-width:48rem"></ul>
+      <p><button type="button" class="linkchip ev-more" id="ev-more" hidden>顯示更多</button></p>
     </section>
 
     <section aria-label="民生快訊">
-      <h2>民生快訊</h2>
+      <h2>民生快訊<small class="tagchip">全國</small></h2>
       <p class="result-note">從新聞標題撈跟你錢包、生活有關的：停水停電、油價電價、漲價、停班停課、健保勞保、商品召回。每天早上更新一次，急事（颱風假公告）還是以政府公告為準。</p>
       <ul id="life-list" class="todo-list" style="max-width:48rem"></ul>
     </section>
 
-    <section aria-label="市集與節慶報導">
+    <section aria-label="市集與節慶報導" id="market-sec">
       <h2>新聞報導的市集與節慶</h2>
-      <p class="result-note">商業市集多半只在社群公告、沒有開放資料，這裡從新聞撈「有被報導的」補上，點進去看報導。</p>
+      <p class="result-note">商業市集多半只在社群公告、沒有開放資料，這裡從新聞撈標題有提到所選縣市的，點進去看報導。</p>
       <ul id="market-list" class="todo-list" style="max-width:48rem"></ul>
     </section>
   </div>

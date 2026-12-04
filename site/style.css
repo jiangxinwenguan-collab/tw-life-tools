@@ -579,9 +579,9 @@ body[data-page="cloud"] { --tint: var(--color-sugar); }
 .tagchip--free { background: color-mix(in oklab, var(--color-mint) 55%, transparent); color: var(--color-ink); }
 .ev__title { margin: 0; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; max-width: none; }
 .ev__place { margin: var(--space-3xs) 0 0; font-size: var(--text-sm); color: var(--color-muted); overflow-wrap: anywhere; max-width: none; }
-.ev-scroll, .ev-cats { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: var(--space-2xs); scrollbar-width: thin; }
-.ev-cats { gap: var(--space-xs); margin: var(--space-xs) 0; }
-.ev-scroll .key, .ev-cats .key { flex: none; }
+.ev-scroll { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: var(--space-2xs); scrollbar-width: thin; }
+.ev-filter { margin: 0 0 var(--space-xs); max-width: 100%; }
+.ev-scroll .key { flex: none; }
 .ev-more { min-height: 44px; border: 0; cursor: pointer; font-family: var(--font-body); font-size: var(--text-sm); }
 .ev--long .ev__title, .ev--long .ev__place { color: var(--color-muted); font-weight: 400; }
 .ev__act { display: flex; gap: var(--space-xs); margin: var(--space-xs) 0 0; }
