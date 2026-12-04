@@ -299,5 +299,6 @@
 
   /* ---------- 啟動 ---------- */
   renderBtn();
-  if (Object.keys(W.rooms()).length) initFirebase().catch(() => {});   // 有共編過才載 SDK
+  const boot = () => { if (Object.keys(W.rooms()).length) initFirebase().catch(() => {}); };   // 有共編過才載 SDK
+  if (document.prerendering) document.addEventListener("prerenderingchange", boot, { once: true }); else boot();   // 預載時不登入
 })();

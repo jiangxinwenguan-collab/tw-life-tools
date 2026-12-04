@@ -188,9 +188,29 @@
   const modeForm = document.getElementById("mode-form");
   if (modeForm) {
     const panes = { calc: document.getElementById("mode-calc"), appliance: document.getElementById("mode-appliance") };
+    // 家電資料檔 1.5 MB，只有切到家電區（或網址 #appliance）才載入；電費試算不等它
+    let appLoad = null;
+    const loadScript = src => new Promise((ok, fail) => {
+      const el = document.createElement("script");
+      el.src = src; el.onload = ok; el.onerror = () => fail(new Error(src));
+      document.body.appendChild(el);
+    });
+    function loadAppliances() {
+      if (appLoad) return appLoad;
+      const note = document.getElementById("list-note");
+      note.textContent = "載入家電資料中…";
+      appLoad = loadScript("data/appliances.js").then(() => loadScript("js/appliances.js")).catch(() => {
+        appLoad = null;
+        note.textContent = "家電資料載入失敗，檢查網路後切換一下分頁再試。";
+      });
+      return appLoad;
+    }
     function setMode(m) {
       for (const k in panes) panes[k].hidden = k !== m;
+      if (m === "appliance") loadAppliances();
     }
+    const appRadio = document.querySelector('input[name="mode"][value="appliance"]');
+    if (appRadio) appRadio.addEventListener("pointerdown", loadAppliances, { passive: true });   // 手指一按就先開始載
     modeForm.addEventListener("change", () => {
       const m = document.querySelector('input[name="mode"]:checked').value;
       setMode(m);

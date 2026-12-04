@@ -5,6 +5,22 @@
   "use strict";
   if (document.querySelector(".tabbar")) return;
 
+  /* 換頁預載（Speculation Rules，單一來源：每頁都載 tabbar.js，所以由這裡插入，不用改每頁 HTML）。
+     底部分頁列與首頁格子 eager prefetch；其餘同源 .html 連結在手指快按下時 prerender。
+     不支援的瀏覽器（iOS Safari 等）會忽略。 */
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules") && location.protocol !== "file:") {
+    var sr = document.createElement("script");
+    sr.type = "speculationrules";
+    sr.textContent = JSON.stringify({
+      prefetch: [{ where: { selector_matches: ".tabbar a, a.cell" }, eagerness: "eager" }],
+      prerender: [{
+        where: { and: [{ href_matches: "/*.html" }, { not: { href_matches: "/appliances.html" } }] },
+        eagerness: "moderate"
+      }]
+    });
+    document.head.appendChild(sr);
+  }
+
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">';
   var IC = {
     home: S + '<path d="M3.5 11 12 4l8.5 7V20h-6v-6h-5v6h-6z"/></svg>',

@@ -9,6 +9,9 @@ import {
   collection, addDoc, query, where, onSnapshot, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
+// 被預載（prerender）時不登入、不連線，等使用者真的切過來
+if (document.prerendering) await new Promise(r => document.addEventListener("prerenderingchange", r, { once: true }));
+
 const app = initializeApp(window.FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db = getFirestore(app);

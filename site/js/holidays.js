@@ -686,7 +686,7 @@
     } catch (e) { /* 部分環境建構子不可用就算了 */ }
   }
   updateNotifyUi();
-  notifyToday();
+  if (document.prerendering) document.addEventListener("prerenderingchange", notifyToday, { once: true }); else notifyToday();   // 預載時不跳通知
 
   // ── 儲存的搜尋 ──
   function renderFilters() {
