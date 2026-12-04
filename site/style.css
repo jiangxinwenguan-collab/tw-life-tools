@@ -583,6 +583,7 @@ body[data-page="cloud"] { --tint: var(--color-sugar); }
 .ev-filter { margin: 0 0 var(--space-xs); max-width: 100%; }
 .ev-scroll .key { flex: none; }
 .ev-more { min-height: 44px; border: 0; cursor: pointer; font-family: var(--font-body); font-size: var(--text-sm); }
+.ev__src { font-size: var(--text-xs); white-space: nowrap; }
 .ev--long .ev__title, .ev--long .ev__place { color: var(--color-muted); font-weight: 400; }
 .ev__act { display: flex; gap: var(--space-xs); margin: var(--space-xs) 0 0; }
 .ev__act .linkchip { font-size: var(--text-sm); border: 0; cursor: pointer; font-family: var(--font-body); }

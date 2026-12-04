@@ -48,7 +48,7 @@
     return `<li class="ev${ev.long ? " ev--long" : ""}">
       <p class="ev__head"><span class="num">${ev.long ? "長期展" : range(ev)}</span><small class="tagchip">${esc(ev.cats.join("、"))}</small>${ev.free ? `<small class="tagchip tagchip--free">免費</small>` : ""}</p>
       <p class="ev__title">${esc(ev.title)}</p>
-      <p class="ev__place">${esc(ev.cities.join("、"))}${ev.place ? "　" + esc(ev.place) : ""}</p>
+      <p class="ev__place">${esc(ev.cities.join("、"))}${ev.place ? "　" + esc(ev.place) : ""}${ev.src ? `<small class="ev__src">　來源：${esc(ev.src)}</small>` : ""}</p>
       <p class="ev__act"><a class="linkchip" href="${safeUrl(ev.url)}">詳情</a>
       <button type="button" class="linkchip" data-save="${esc(ev.title)}" data-url="${safeUrl(ev.url)}" aria-label="存到待去清單">存到待去</button></p>
     </li>`;

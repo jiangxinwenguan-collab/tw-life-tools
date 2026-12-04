@@ -2,6 +2,7 @@
 // 抓全部類別合併 → 今天起 14 天有場次的活動單一清單（cats 類別陣列、cities 縣市）→ site/data/events.js
 // 用法：node tools/build_events.mjs
 import { writeFileSync } from "node:fs";
+import { inflateRawSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -12,6 +13,7 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const CATS = ["1", "2", "3", "4", "5", "6", "7", "8", "11", "13", "14", "15", "16", "17", "19", "200"];
 const CAT_NAME = { 1: "音樂", 2: "戲劇", 3: "舞蹈", 4: "親子", 5: "獨立音樂", 6: "展覽", 7: "講座", 8: "電影", 11: "綜藝", 13: "競賽", 14: "徵選", 15: "其他", 17: "演唱會", 19: "研習課程", 200: "閱讀" };
 
+const CAT_NAME_SET = new Set(Object.values(CAT_NAME));
 const byUid = {};
 for (const c of CATS) {
   const url = "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=" + c;
@@ -60,6 +62,7 @@ function norm(e, lo, hi) {   // 只算在 [lo,hi] 內有場次的縣市
     start, end,
     free: infos.every(s => s.onSales === "N" || s.price === "" || s.price === "0"),
     url: "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=" + encodeURIComponent(e.UID),
+    src: "文化部",
   };
 }
 const spanDays = ev => (new Date(ev.end) - new Date(ev.start)) / 864e5;
@@ -78,17 +81,133 @@ const sun = new Date(sat); sun.setDate(sat.getDate() + 1);
 const wkLo = dkey(today) > dkey(sat) ? dkey(today) : dkey(sat), wkHi = dkey(sun);
 
 const evs = [];
+// 補上共同欄位：親子／節慶市集標籤、long、wk
+function finish(ev, name) {
+  ev.cats = [name];
+  if (name !== "親子" && KIDS_RE.test(ev.title)) ev.cats.push("親子");
+  if (name !== "節慶市集" && BIG_RE.test(ev.title)) ev.cats.push("節慶市集");
+  if (spanDays(ev) > 60) ev.long = true;
+  if (ev.start <= wkHi && ev.end >= wkLo) ev.wk = true;
+  return ev;
+}
 for (const e of all) {
   const ev = norm(e, dkey(today), dkey(horizon));
   if (!ev.start || !ev.end || ev.start > dkey(horizon) || ev.end < dkey(today)) continue;
-  const name = CAT_NAME[e.category] || "其他";
-  ev.cats = [name];
-  if (name !== "親子" && KIDS_RE.test(ev.title)) ev.cats.push("親子");
-  if (BIG_RE.test(ev.title)) ev.cats.push("節慶市集");
-  if (spanDays(ev) > 60) ev.long = true;
-  if (ev.start <= wkHi && ev.end >= wkLo) ev.wk = true;
+  evs.push(finish(ev, CAT_NAME[e.category] || "其他"));
+}
+const cultureN = evs.length;
+
+// 補充來源：任一個失敗只略過該來源，不影響整體
+const inWindow = ev => ev.start && ev.end && ev.start <= dkey(horizon) && ev.end >= dkey(today);
+const mid = t => (t || "").normalize("NFKC").replace(/\s+/g, "").toLowerCase();
+
+// (a) 臺南市政府文化局每月藝文活動（data.tainan.gov.tw，政府資料開放授權條款第一版）
+async function tainanCulture() {
+  const r = await fetch("https://soa.tainan.gov.tw/Api/Service/Get/d6fc3d1b-4b5b-4205-9014-5118e37f0971", { headers: { "User-Agent": UA } });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const rows = (await r.json()).data;
+  if (!Array.isArray(rows)) throw new Error("格式不符");
+  const out = [];
+  for (const x of rows) {
+    const ds = (x.act_date || "").match(/\d{4}\/\d{2}\/\d{2}/g);
+    if (!ds || !x.title) continue;
+    const ev = {
+      title: x.title.replace(/\s+/g, " ").trim().slice(0, 60),
+      cats: [], cities: ["台南市"],
+      place: (x.place_name || x.place || "").slice(0, 30),
+      start: ds[0].replace(/\//g, "-"), end: ds[ds.length - 1].replace(/\//g, "-"),
+      free: false,
+      url: /^https?:\/\//.test(x.link || "") ? x.link : "https://culture.tainan.gov.tw/act_month/",
+      src: "臺南市政府",
+    };
+    if (!inWindow(ev)) continue;
+    out.push(finish(ev, CAT_NAME_SET.has(x.category) ? x.category : "其他"));
+  }
+  return out;
+}
+
+// (b) 交通部觀光署「觀光資訊資料庫—活動」（data.gov.tw/dataset/7778，政府資料開放授權條款第1版；zip 內 EventList.json）
+function unzipEntry(buf, name) {
+  let e = buf.length - 22;
+  while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("不是 zip");
+  const n = buf.readUInt16LE(e + 10);
+  let p = buf.readUInt32LE(e + 16);
+  for (let i = 0; i < n; i++) {
+    if (buf.readUInt32LE(p) !== 0x02014b50) break;
+    const method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20);
+    const nl = buf.readUInt16LE(p + 28), el = buf.readUInt16LE(p + 30), cl = buf.readUInt16LE(p + 32), lho = buf.readUInt32LE(p + 42);
+    if (buf.toString("utf8", p + 46, p + 46 + nl) === name) {
+      const start = lho + 30 + buf.readUInt16LE(lho + 26) + buf.readUInt16LE(lho + 28);
+      const data = buf.subarray(start, start + csize);
+      return method === 8 ? inflateRawSync(data) : data;
+    }
+    p += 46 + nl + el + cl;
+  }
+  throw new Error("zip 內找不到 " + name);
+}
+// 觀光署時間有兩種寫法：本地 00:00／23:59:59，或把台北時間誤標成 +08:00 的 UTC（起 16:00、迄 15:59 = 台北隔天 00:00、當天 23:59）
+function tdate(s, isEnd) {
+  const m = (s || "").match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
+  if (!m) return "";
+  let t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  if ((!isEnd && m[4] === "16" && m[5] === "00") || (isEnd && m[4] === "15" && m[5] === "59")) t += 8 * 36e5;
+  return new Date(t).toISOString().slice(0, 10);
+}
+const FEST_RE = /節|祭|季|市集|嘉年華|燈|博覽|園遊|辦桌|遊行|煙火|跨年|花海|煙花|廟會|慶典|市集|購物/;
+async function tourismEvents() {
+  const r = await fetch("https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Event-json.zip", { headers: { "User-Agent": UA } });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const list = JSON.parse(unzipEntry(Buffer.from(await r.arrayBuffer()), "EventList.json").toString("utf8").replace(/^\uFEFF/, "")).Events;
+  if (!Array.isArray(list)) throw new Error("格式不符");
+  const out = [];
+  for (const x of list) {
+    if (!x.EventName || x.EventStatus === "EventCancelled") continue;
+    const a = x.PostalAddress || {};
+    const c = cityOf((a.City || "") + (a.StreetAddress || ""));
+    const ev = {
+      title: x.EventName.replace(/\s+/g, " ").trim().slice(0, 60),
+      cats: [], cities: c ? [c] : [],
+      place: ((a.StreetAddress || a.Town || "")).slice(0, 30),
+      start: tdate(x.StartDateTime, false), end: tdate(x.EndDateTime, true),
+      free: x.IsAccessibleForFree === 1 || x.IsAccessibleForFree === true,
+      url: /^https?:\/\//.test(x.WebsiteURL || "") ? x.WebsiteURL : "https://media.taiwan.net.tw/zh-tw/portal/travel/details/" + String(x.EventID).toLowerCase(),
+      src: "觀光署",
+    };
+    if (!inWindow(ev)) continue;
+    out.push(finish(ev, FEST_RE.test(ev.title) ? "節慶市集" : "其他"));
+  }
+  return out;
+}
+
+const srcCount = { 文化部: cultureN };
+const extras = [];
+for (const [name, fn] of [["臺南市政府", tainanCulture], ["觀光署", tourismEvents]]) {
+  try {
+    const got = await fn();
+    extras.push(...got);
+    srcCount[name] = got.length;
+    console.log(`[ok] ${name} ${got.length} 筆（範圍內）`);
+  } catch (err) {
+    srcCount[name] = "失敗";
+    console.log(`[fail] ${name}: ${err.message}`);
+  }
+}
+// 去重：標題（NFKC＋去空白）相同且日期區間重疊視為同一筆；保留先到者（文化部優先），合併縣市
+const seen = {};
+for (const ev of evs) (seen[mid(ev.title)] ||= []).push(ev);
+let dup = 0;
+for (const ev of extras) {
+  const k = mid(ev.title), hit = (seen[k] || []).find(o => o.start <= ev.end && ev.start <= o.end);
+  if (hit) {
+    dup++;
+    for (const c of ev.cities) if (!hit.cities.includes(c)) hit.cities.push(c);
+    continue;
+  }
+  (seen[k] ||= []).push(ev);
   evs.push(ev);
 }
+console.log(`補充來源去重：與既有重複 ${dup} 筆併入`);
 evs.sort(eventSort);
 // 每縣市上限 200 筆（多縣市的活動，只要有一個縣市還沒滿就收）
 const PER_CITY = 200, quota = {}, events = [];
@@ -141,7 +260,7 @@ for (const n of newsPool) {
 
 const out = {
   updated: new Date().toISOString().slice(0, 16).replace("T", " "),
-  source: "文化部藝文活動資訊開放資料（cloud.culture.tw），內容以主辦單位公告為準",
+  source: "文化部藝文活動資訊、交通部觀光署觀光資訊資料庫、臺南市政府文化局每月藝文活動（均為政府資料開放授權條款），內容以主辦單位公告為準",
   from: dkey(today),
   to: dkey(horizon),
   events,
@@ -151,5 +270,7 @@ const out = {
 const js = "window.DATA_EVENTS=" + JSON.stringify(out) + ";";
 writeFileSync(join(ROOT, "site", "data", "events.js"), js, "utf-8");
 writeFileSync(join(ROOT, "data", "events.json"), JSON.stringify(out, null, 1), "utf-8");
-console.log(`events ${events.length} 筆（高雄 ${events.filter(e => e.cities.includes("高雄市")).length}）、events.js ${(Buffer.byteLength(js) / 1024).toFixed(0)} KB`);
+const cnt = c => events.filter(e => e.cities.includes(c)).length;
+console.log(`events ${events.length} 筆（台南 ${cnt("台南市")}、高雄 ${cnt("高雄市")}）、events.js ${(Buffer.byteLength(js) / 1024).toFixed(0)} KB`);
+console.log("各來源（去重前、範圍內）：" + JSON.stringify(srcCount) + "；最終依來源：" + JSON.stringify(events.reduce((o, e) => (o[e.src] = (o[e.src] || 0) + 1, o), {})));
 console.log(`市集報導 ${marketNews.length} 筆、民生快訊 ${lifeNews.length} 筆（API 全部 ${all.length}）`);
