@@ -51,9 +51,17 @@
     <section aria-label="親子活動">
       <h2>親子活動（近兩週）</h2>
       <div class="calbar">
-        <div class="keys" id="city-keys" role="radiogroup" aria-label="縣市篩選"></div>
+        <div class="keys ev-scroll" id="city-keys" role="radiogroup" aria-label="縣市篩選（親子、這週藝文、週末大型共用）"></div>
       </div>
       <ul id="kids-list" class="todo-list" style="max-width:48rem"></ul>
+    </section>
+
+    <section aria-label="這週藝文活動">
+      <h2 id="week-title">這週藝文活動</h2>
+      <p class="result-note">全部類別，縣市篩選同上。多地巡演的活動，每個有場次的縣市都算。</p>
+      <div class="ev-cats" id="cat-keys" role="radiogroup" aria-label="活動類別"></div>
+      <ul id="week-list" class="todo-list" style="max-width:48rem"></ul>
+      <p><button type="button" class="linkchip ev-more" id="week-more" hidden>顯示更多</button></p>
     </section>
 
     <section aria-label="週末活動">
