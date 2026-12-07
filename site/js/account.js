@@ -60,7 +60,10 @@
             putRaw(ACCT, JSON.stringify(acct));
             pull();
           } else {
-            if (acct.on) { acct = {}; putRaw(ACCT, "{}"); say("已登出，設定只存在這台。"); }
+            var wasRedirect = sessionStorage.getItem("jdxs_acct_redirect");
+            sessionStorage.removeItem("jdxs_acct_redirect");
+            if (wasRedirect) { acct = {}; putRaw(ACCT, "{}"); say("這個瀏覽器擋住了登入（App 內建瀏覽器常見），請改用 Chrome 或 Safari 開啟本站再登入。"); }
+            else if (acct.on) { acct = {}; putRaw(ACCT, "{}"); say("已登出，設定只存在這台。"); }
           }
           draw();
         });
@@ -120,6 +123,7 @@
       if (e && e.code === "auth/popup-blocked") {
         say("這裡擋彈出視窗，改用整頁跳轉登入…");
         acct = { on: true }; putRaw(ACCT, JSON.stringify(acct));   // 跳回來時才會載 Firebase 收尾
+        sessionStorage.setItem("jdxs_acct_redirect", "1");          // 跳回來仍沒登入＝瀏覽器擋了跨網域登入
         return fb.fa.signInWithRedirect(fb.auth, new fb.fa.GoogleAuthProvider()).catch(function (e2) { say("登入沒有完成：" + msg(e2)); });
       }
       say(e && e.message === "缺少 Firebase 設定檔" ? "登入元件載入失敗（可能沒網路）。" : "登入沒有完成：" + msg(e));
