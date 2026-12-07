@@ -49,6 +49,13 @@
     <p class="lead">「釘選」會把那個工具放進最下面那排（中間三格，最多 3 個）。</p>
     <p class="result-note" id="pin-note"></p>
 
+    <section class="acct" id="acct-box" aria-labelledby="acct-title">
+      <h2 id="acct-title" class="board__group">帳號</h2>
+      <p class="acct__note">用 Google 登入後，首頁版面、分頁釘選、活動與親子篩選、待去清單和收藏會跟著帳號走，換手機也在。不登入照樣能用，資料只存在這台。</p>
+      <p class="acct__status" data-acct-status aria-live="polite">還沒登入：設定只存在這台。</p>
+      <p class="acct__btns"><button type="button" class="linkchip" data-acct-in>用 Google 登入</button><button type="button" class="linkchip" data-acct-out hidden>登出</button></p>
+    </section>
+
     <h2 class="board__group">行程</h2>
     <div class="more-grid">
       <div class="more-item"><a class="cell" href="holidays.html" style="--sheet:var(--color-hill-2)"><span class="cell__label">行事曆</span><span class="cell__meta">連假、待辦、習慣追蹤</span></a><button type="button" class="pin" data-pin="holidays">釘選</button></div>
@@ -65,6 +72,7 @@
     <div class="more-grid">
       <div class="more-item"><a class="cell" href="flights.html" style="--sheet:color-mix(in oklab, var(--color-accent-3) 42%, var(--color-card))"><span class="cell__label">機票促銷</span><span class="cell__meta">各航空官網促銷整理，每日更新</span></a><button type="button" class="pin" data-pin="flights">釘選</button></div>
       <div class="more-item"><a class="cell" href="events.html" style="--sheet:var(--color-accent)"><span class="cell__label">活動快報</span><span class="cell__meta">親子、週末活動與民生快訊</span></a><button type="button" class="pin" data-pin="events">釘選</button></div>
+      <div class="more-item"><a class="cell" href="kids.html" style="--sheet:var(--color-mint)"><span class="cell__label">親子出遊</span><span class="cell__meta">親子活動、公園遊戲場、親子館，看附近</span></a><button type="button" class="pin" data-pin="kids">釘選</button></div>
     </div>
 
     <h2 class="board__group">民生資訊</h2>

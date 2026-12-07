@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>親子出遊｜精打細算</title>
+<meta name="description" content="帶小孩出門找地方：親子活動、有遊戲場的公園、親子館、親子景點與住宿、圖書館、親子廁所，用政府開放資料整理，可看附近、看地圖、收藏到待去清單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chocolate+Classical+Sans&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chocolate+Classical+Sans&display=swap" rel="stylesheet"></noscript>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="7" fill="%23242634"/><circle cx="8.3" cy="8.3" r="3.1" fill="%23c3dcef"/><circle cx="15.7" cy="8.3" r="3.1" fill="%23f5d449"/><circle cx="8.3" cy="15.7" r="3.1" fill="%2390e0ae"/><circle cx="15.7" cy="15.7" r="3.1" fill="%23f59a8c"/></svg>'>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#242634">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="精打細算">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="kids" data-tint>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="wrap">
+    <a class="nav__mark" href="index.html" aria-label="精打細算 首頁"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="7" fill="var(--color-ink)"/><circle cx="8.3" cy="8.3" r="3.1" fill="var(--color-sugar)"/><circle cx="15.7" cy="8.3" r="3.1" fill="var(--color-accent)"/><circle cx="8.3" cy="15.7" r="3.1" fill="var(--color-mint)"/><circle cx="15.7" cy="15.7" r="3.1" fill="var(--color-accent-3)"/></svg><span>精打細算</span></a>
+    <div class="nav__links">
+      <a href="holidays.html">行事曆</a>
+      <a href="money.html">記帳</a>
+      <a href="events.html">活動</a>
+      <a href="flights.html">機票促銷</a>
+      <a href="wanted.html">待去清單</a>
+      <details class="nav__menu">
+        <summary>民生資訊</summary>
+        <div class="nav__drop">
+          <a href="electricity.html">用電</a>
+          <a href="oil.html">油價</a>
+          <a href="exchange.html">匯率</a>
+          <a href="salary.html">薪資實領</a>
+          <a href="photos.html">照片整理</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</nav>
+
+
+<main>
+  <div class="wrap">
+    <h1>親子出遊</h1>
+    <p class="lead">帶小孩出門找地方：活動、公園遊戲場、親子館、景點、住宿、圖書館、親子廁所，全部來自政府開放資料。看到想去的按「收藏」，會存進待去清單。全部類別的活動在<a href="events.html">活動快報</a>。</p>
+    <p class="result-note num" id="kd-updated"></p>
+
+    <div class="kd-alert" id="kd-alert" hidden></div>
+
+    <div class="kd-types ev-scroll" id="kd-types" role="radiogroup" aria-label="找什麼"></div>
+
+    <div class="kd-bar">
+      <select id="kd-city" class="kd-city" aria-label="縣市"></select>
+      <button type="button" class="kd-near" id="kd-near" aria-pressed="false">附近</button>
+      <button type="button" class="linkchip kd-pick-inline" data-pick>帶我探</button>
+      <div class="kd-view" role="group" aria-label="顯示方式">
+        <button type="button" id="kd-v-list" aria-pressed="true">清單</button>
+        <button type="button" id="kd-v-map" aria-pressed="false">地圖</button>
+      </div>
+    </div>
+
+    <div class="keys ev-scroll kd-time" id="kd-time" role="radiogroup" aria-label="時間">
+      <label class="key"><input type="radio" name="kd-time" value="two" checked><span>兩週內</span></label>
+      <label class="key"><input type="radio" name="kd-time" value="wk"><span>這週末</span></label>
+      <label class="key"><input type="radio" name="kd-time" value="end"><span>快結束</span></label>
+    </div>
+
+    <p class="result-note" id="kd-count" aria-live="polite"></p>
+    <div id="kd-map" class="kd-map" hidden></div>
+    <ul id="kd-list" class="todo-list kd-list"></ul>
+    <p><button type="button" class="linkchip ev-more" id="kd-more" hidden>顯示更多</button></p>
+  </div>
+</main>
+
+<button type="button" class="fab kd-fab" id="kd-pick" data-pick aria-haspopup="dialog" aria-controls="kd-dlg">帶我探</button>
+
+<dialog class="ev-map kd-dlg" id="kd-dlg" aria-labelledby="kd-dlg-title">
+  <div class="ev-map__in">
+    <div class="ev-map__head">
+      <h2 id="kd-dlg-title">帶我探</h2>
+      <button type="button" class="ev-map__x" id="kd-dlg-x" aria-label="關閉">關閉</button>
+    </div>
+    <p class="ev-map__hint" id="kd-dlg-hint"></p>
+    <div class="kd-dlg__card" id="kd-dlg-card" aria-live="polite"></div>
+    <div class="ev-map__foot">
+      <button type="button" class="linkchip" id="kd-dlg-again">換一個</button>
+      <span id="kd-dlg-acts"></span>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p>活動來自文化部「藝文活動」、交通部觀光署「觀光資訊資料庫」與臺南市政府文化局開放資料；公園、親子館、景點、住宿、圖書館、親子廁所來自各機關開放資料（逐項見<a href="sources.html">資料來源與授權</a>），依<a href="https://data.gov.tw/license">政府資料開放授權條款（第1版）</a>利用，每天自動更新。開放時間、費用與設施以現場與主辦單位公告為準。地圖底圖 &copy; OpenStreetMap 貢獻者。</p>
+  </div>
+</footer>
+
+<script src="data/events.js"></script>
+<script src="data/outing.js"></script>
+<script src="js/kids.js"></script>
+<script src="js/tabbar.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

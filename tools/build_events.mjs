@@ -36,6 +36,11 @@ const horizon = new Date(today); horizon.setDate(today.getDate() + 14);
 
 const CITY_RE = /(台北市|臺北市|新北市|桃園市|台中市|臺中市|台南市|臺南市|高雄市|基隆市|新竹市|新竹縣|苗栗縣|彰化縣|南投縣|雲林縣|嘉義市|嘉義縣|屏東縣|宜蘭縣|花蓮縣|台東縣|臺東縣|澎湖縣|金門縣|連江縣)/;
 
+// 座標：台灣範圍內才收，5 位小數；沒有就回傳 null（呼叫端省略欄位）
+function geo(lat, lng) {
+  const la = parseFloat(lat), lo = parseFloat(lng);
+  return la >= 21.5 && la <= 26.5 && lo >= 118 && lo <= 123 ? { lat: +la.toFixed(5), lng: +lo.toFixed(5) } : null;
+}
 const cityOf = t => { const m = t.match(CITY_RE); return m ? m[1].replace(/^臺/, "台") : ""; };
 const ymd = t => (t || "").slice(0, 10).replace(/\//g, "-");
 
@@ -45,13 +50,14 @@ function norm(e, lo, hi) {   // 只算在 [lo,hi] 內有場次的縣市
   const start = (e.startDate || "").replace(/\//g, "-");
   const end = (e.endDate || e.startDate || "").replace(/\//g, "-");
   const cities = [];
-  let place = "";
+  let place = "", g = null;
   for (const s of infos) {
-    const c = cityOf((s.location || "") + (s.locationName || ""));
-    if (!c) continue;
     const a = ymd(s.time), b = ymd(s.endTime) || a;
     // 場次沒填時間就用整體期間（不猜）
     const hit = a ? (a <= hi && b >= lo) : (start <= hi && end >= lo);
+    if (hit && !g) g = geo(s.latitude, s.longitude);   // 第一個命中範圍且有座標的場次
+    const c = cityOf((s.location || "") + (s.locationName || ""));
+    if (!c) continue;
     if (hit) { if (!cities.includes(c)) cities.push(c); if (!place) place = s.locationName || ""; }
   }
   return {
@@ -63,6 +69,7 @@ function norm(e, lo, hi) {   // 只算在 [lo,hi] 內有場次的縣市
     free: infos.every(s => s.onSales === "N" || s.price === "" || s.price === "0"),
     url: "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=" + encodeURIComponent(e.UID),
     src: "文化部",
+    ...(g || {}),
   };
 }
 const spanDays = ev => (new Date(ev.end) - new Date(ev.start)) / 864e5;
@@ -119,6 +126,7 @@ async function tainanCulture() {
       free: false,
       url: /^https?:\/\//.test(x.link || "") ? x.link : "https://culture.tainan.gov.tw/act_month/",
       src: "臺南市政府",
+      ...(geo(x.lat, x.lng) || {}),
     };
     if (!inWindow(ev)) continue;
     out.push(finish(ev, CAT_NAME_SET.has(x.category) ? x.category : "其他"));
@@ -173,6 +181,7 @@ async function tourismEvents() {
       free: x.IsAccessibleForFree === 1 || x.IsAccessibleForFree === true,
       url: /^https?:\/\//.test(x.WebsiteURL || "") ? x.WebsiteURL : "https://media.taiwan.net.tw/zh-tw/portal/travel/details/" + String(x.EventID).toLowerCase(),
       src: "觀光署",
+      ...(geo(x.PositionLat, x.PositionLon) || {}),
     };
     if (!inWindow(ev)) continue;
     out.push(finish(ev, FEST_RE.test(ev.title) ? "節慶市集" : "其他"));
@@ -273,4 +282,6 @@ writeFileSync(join(ROOT, "data", "events.json"), JSON.stringify(out, null, 1), "
 const cnt = c => events.filter(e => e.cities.includes(c)).length;
 console.log(`events ${events.length} 筆（台南 ${cnt("台南市")}、高雄 ${cnt("高雄市")}）、events.js ${(Buffer.byteLength(js) / 1024).toFixed(0)} KB`);
 console.log("各來源（去重前、範圍內）：" + JSON.stringify(srcCount) + "；最終依來源：" + JSON.stringify(events.reduce((o, e) => (o[e.src] = (o[e.src] || 0) + 1, o), {})));
+const withGeo = events.filter(e => e.lat != null).length;
+console.log(`有座標 ${withGeo}/${events.length}；依來源：` + JSON.stringify(Object.fromEntries([...new Set(events.map(e => e.src))].map(k => [k, events.filter(e => e.src === k && e.lat != null).length + "/" + events.filter(e => e.src === k).length]))));
 console.log(`市集報導 ${marketNews.length} 筆、民生快訊 ${lifeNews.length} 筆（API 全部 ${all.length}）`);

@@ -68,7 +68,7 @@ $("#f-create").addEventListener("submit", async e => {
       members: { [me.uid]: { name: me.displayName || me.email || "成員", joined: Date.now() } },
       created: Date.now(),
     });
-    await setDoc(doc(db, "users", me.uid), { famId: code });
+    await setDoc(doc(db, "users", me.uid), { famId: code }, { merge: true });
     famId = code;
     await enterFamily();
   } catch (err) { status("建立失敗：" + err.message); }
@@ -84,7 +84,7 @@ $("#f-join").addEventListener("submit", async e => {
     await updateDoc(doc(db, "families", code), {
       ["members." + me.uid]: { name: me.displayName || me.email || "成員", joined: Date.now() },
     });
-    await setDoc(doc(db, "users", me.uid), { famId: code });
+    await setDoc(doc(db, "users", me.uid), { famId: code }, { merge: true });
     famId = code;
     await enterFamily();
   } catch (err) { status("加入失敗：" + err.message); }
@@ -226,7 +226,7 @@ $("#btn-leave").addEventListener("click", async () => {
   if (!confirm("退出後看不到這個家庭的共用清單（無法復原，個人待辦也留在家庭裡給管理者）。確定退出？")) return;
   try {
     await updateDoc(doc(db, "families", famId), { ["members." + me.uid]: deleteField() });
-    await setDoc(doc(db, "users", me.uid), { famId: null });
+    await setDoc(doc(db, "users", me.uid), { famId: null }, { merge: true });
     leaveLocal();
   } catch (err) { status("退出失敗：" + err.message); }
 });

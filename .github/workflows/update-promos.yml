@@ -37,6 +37,9 @@ jobs:
       - name: 更新活動（親子/週末/市集）
         run: node tools/build_events.mjs
 
+      - name: 更新親子出遊地點
+        run: node tools/build_outing.mjs
+
       - name: 更新參考票價
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
@@ -46,7 +49,7 @@ jobs:
         run: |
           git config user.name "promo-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/promos.json site/data/promos.js site/data/fx.js site/data/oil.json site/data/oil.js data/events.json site/data/events.js data/fares.json site/data/fares.js
+          git add data/promos.json site/data/promos.js site/data/fx.js site/data/oil.json site/data/oil.js data/events.json site/data/events.js data/fares.json site/data/fares.js data/outing.json site/data/outing.js
           if git diff --cached --quiet; then
             echo "沒有變動，不提交"
           else

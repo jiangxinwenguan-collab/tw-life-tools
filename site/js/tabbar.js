@@ -31,6 +31,7 @@
     eat: S + '<path d="M4 11a8 8 0 0 0 16 0"/><path d="M4 11h16"/></svg>',
     flights: S + '<path d="M3 13.5 21 6l-7.5 14-2.3-6.2z"/><path d="M11.2 13.8 21 6"/></svg>',
     events: S + '<path d="M12 3.5 14.5 9l6 .6-4.5 4 1.3 5.9L12 16.4l-5.3 3.1L8 13.6l-4.5-4 6-.6z"/></svg>',
+    kids: S + '<circle cx="8" cy="6.5" r="2.3"/><circle cx="16.5" cy="9" r="1.8"/><path d="M4.5 20v-5.5a3.5 3.5 0 0 1 7 0V20M13.5 20v-4a3 3 0 0 1 6 0v4"/></svg>',
     electricity: S + '<path d="M13 3 5 13.5h5L10.5 21 19 10.5h-5z"/></svg>',
     oil: S + '<path d="M12 3.5c3.5 4.2 6 7.4 6 10.5a6 6 0 0 1-12 0c0-3.1 2.5-6.3 6-10.5z"/></svg>',
     exchange: S + '<path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
@@ -44,6 +45,7 @@
     holidays: ["holidays.html", "行事曆"], money: ["money.html", "記帳"],
     wanted: ["wanted.html", "待去"], eat: ["eat.html", "吃什麼"],
     flights: ["flights.html", "機票"], events: ["events.html", "活動"],
+    kids: ["kids.html", "親子"],
     electricity: ["electricity.html", "用電"], oil: ["oil.html", "油價"],
     exchange: ["exchange.html", "匯率"], salary: ["salary.html", "薪資"],
     photos: ["photos.html", "照片"], family: ["family.html", "家人"], cloud: ["cloud.html", "雲端"]
@@ -69,6 +71,13 @@
       '><span class="tabbar__ic">' + t[2] + "</span><span>" + t[1] + "</span></a>";
   }).join("");
   document.body.appendChild(nav);
+
+  // 帳號同步（選用，js/account.js）：單一來源由這裡注入，不用改每頁 HTML
+  if (!document.querySelector('script[src$="js/account.js"]')) {
+    var ac = document.createElement("script");
+    ac.src = "js/account.js";
+    document.body.appendChild(ac);
+  }
 
   // 給更多頁的釘選設定用
   window.JDXS_TABS = { PAGES: PAGES, DEFAULT: DEFAULT, pins: pins, KEY: "jdxs_tabs_v1", IC: IC, el: nav };
