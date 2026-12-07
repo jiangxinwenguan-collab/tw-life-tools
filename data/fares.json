@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06 08:00",
+ "updated": "2026-12-07 08:50",
  "origin": "TPE",
  "note": "Aviasales 搜尋快取的歷史最低來回價（約 2–7 天內），非即時報價；幣別 TWD。實際價格以訂票網站為準。",
  "routes": [
   {
    "dest": "TYO",
    "city": "東京",
-   "price": 7471,
+   "price": 6443,
    "airline": "SL",
    "depart": "2027-04-22",
    "ret": "2027-04-27"
@@ -14,10 +14,10 @@
   {
    "dest": "OSA",
    "city": "大阪",
-   "price": 6512,
+   "price": 6727,
    "airline": "MM",
-   "depart": "2026-12-16",
-   "ret": "2026-12-22"
+   "depart": "2026-12-27",
+   "ret": "2027-01-06"
   },
   {
    "dest": "FUK",
@@ -30,7 +30,7 @@
   {
    "dest": "OKA",
    "city": "沖繩",
-   "price": 4249,
+   "price": 4428,
    "airline": "IT",
    "depart": "2027-01-05",
    "ret": "2027-01-09"
@@ -62,15 +62,15 @@
   {
    "dest": "MFM",
    "city": "澳門",
-   "price": 8099,
-   "airline": "BR",
-   "depart": "2026-12-18",
-   "ret": "2026-12-22"
+   "price": 8092,
+   "airline": "NX",
+   "depart": "2027-02-05",
+   "ret": "2027-02-12"
   },
   {
    "dest": "BKK",
    "city": "曼谷",
-   "price": 5524,
+   "price": 5551,
    "airline": "FD",
    "depart": "2027-09-13",
    "ret": "2027-09-18"
@@ -78,18 +78,18 @@
   {
    "dest": "SIN",
    "city": "新加坡",
-   "price": 6463,
+   "price": 6686,
    "airline": "AK",
    "depart": "2027-01-12",
-   "ret": "2027-01-17"
+   "ret": "2027-01-16"
   },
   {
    "dest": "DAD",
    "city": "峴港",
-   "price": 8247,
+   "price": 8330,
    "airline": "9G",
-   "depart": "2027-01-09",
-   "ret": "2027-01-14"
+   "depart": "2027-01-05",
+   "ret": "2027-01-09"
   },
   {
    "dest": "SGN",

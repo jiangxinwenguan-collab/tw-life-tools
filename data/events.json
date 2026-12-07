@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 02:53",
+ "updated": "2026-12-07 08:49",
  "source": "文化部藝文活動資訊、交通部觀光署觀光資訊資料庫、臺南市政府文化局每月藝文活動（均為政府資料開放授權條款），內容以主辦單位公告為準",
  "from": "2026-12-07",
  "to": "2026-12-21",
@@ -1740,60 +1740,6 @@
    "wk": true
   },
   {
-   "title": "藝姿舞集:童顏舞記XI-鹽來有你",
-   "cats": [
-    "舞蹈"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "歸仁文化中心",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25455",
-   "src": "臺南市政府",
-   "lat": 22.96273,
-   "lng": 120.29907,
-   "wk": true
-  },
-  {
-   "title": "假日廣場-《聖誕魔法奇幻夜》",
-   "cats": [
-    "親子"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南文化中心",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25538",
-   "src": "臺南市政府",
-   "lat": 22.97472,
-   "lng": 120.22159,
-   "wk": true
-  },
-  {
-   "title": "【藝感週末】藝文饗宴系列—台江偶劇團《偶來說故事》",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "新化演藝廳",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,23237",
-   "src": "臺南市政府",
-   "lat": 23.03827,
-   "lng": 120.31629,
-   "wk": true
-  },
-  {
    "title": "2026金沙歡樂聖誕×時光繁星假日市集",
    "cats": [
     "節慶市集"
@@ -1900,6 +1846,24 @@
    "src": "觀光署",
    "lat": 22.62222,
    "lng": 120.39043,
+   "wk": true
+  },
+  {
+   "title": "2026年第四屆布袋音樂節",
+   "cats": [
+    "節慶市集"
+   ],
+   "cities": [
+    "嘉義縣"
+   ],
+   "place": "岑海里中山路334-1號",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "free": true,
+   "url": "https://taiwan-ligro.com/",
+   "src": "觀光署",
+   "lat": 23.37933,
+   "lng": 120.13942,
    "wk": true
   },
   {
@@ -2330,42 +2294,6 @@
    "wk": true
   },
   {
-   "title": "假日廣場--《聖誕魔法奇幻夜》",
-   "cats": [
-    "親子"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南文化中心",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25539",
-   "src": "臺南市政府",
-   "lat": 22.97472,
-   "lng": 120.22159,
-   "wk": true
-  },
-  {
-   "title": "星光聖誕音樂會",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "新化演藝廳",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25528",
-   "src": "臺南市政府",
-   "lat": 23.03827,
-   "lng": 120.31629,
-   "wk": true
-  },
-  {
    "title": "2026臺南總舖師四季辦桌",
    "cats": [
     "節慶市集"
@@ -2720,23 +2648,6 @@
    "src": "文化部",
    "lat": 25.00938,
    "lng": 121.45962
-  },
-  {
-   "title": "維也納柏林首席獨奏家合奏團",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南文化中心",
-   "start": "2026-12-17",
-   "end": "2026-12-17",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25508",
-   "src": "臺南市政府",
-   "lat": 22.97472,
-   "lng": 120.22159
   },
   {
    "title": "絢麗系列 — HIMARI 小提琴獨奏會",
@@ -4825,25 +4736,6 @@
    "wk": true
   },
   {
-   "title": "未完，正好 - 臺南藝術節國際串聯週 × 青年藝術家展",
-   "cats": [
-    "展覽",
-    "節慶市集"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南文化中心",
-   "start": "2026-11-15",
-   "end": "2027-01-03",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25513",
-   "src": "臺南市政府",
-   "lat": 22.97472,
-   "lng": 120.22159,
-   "wk": true
-  },
-  {
    "title": "感恩十載謝平安系列活動｜文化展示Ｘ平安遶境Ｘ民俗體驗",
    "cats": [
     "其他"
@@ -5169,24 +5061,6 @@
    "free": true,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696805eb26b3243b1ca0bfac",
    "src": "文化部",
-   "wk": true
-  },
-  {
-   "title": "歸仁文化中心-12月兒童故事屋",
-   "cats": [
-    "親子"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "歸仁文化中心",
-   "start": "2026-12-05",
-   "end": "2026-12-27",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25512",
-   "src": "臺南市政府",
-   "lat": 22.96273,
-   "lng": 120.29907,
    "wk": true
   },
   {
@@ -11790,26 +11664,6 @@
    "wk": true
   },
   {
-   "title": "2026總爺和風文化祭-高知縣工藝特展",
-   "cats": [
-    "展覽",
-    "節慶市集"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "總爺藝文中心",
-   "start": "2026-08-28",
-   "end": "2026-12-13",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,23322",
-   "src": "臺南市政府",
-   "lat": 23.18458,
-   "lng": 120.26832,
-   "long": true,
-   "wk": true
-  },
-  {
    "title": "建築版『穿著Prada的惡魔』Zaha Hadid特輯",
    "cats": [
     "講座"
@@ -12053,44 +11907,6 @@
    "free": false,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69de905826b3242a48a9e331",
    "src": "文化部",
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "開江紀．未來世",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "台江文化中心",
-   "start": "2026-10-02",
-   "end": "2026-12-13",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25419",
-   "src": "臺南市政府",
-   "lat": 23.04611,
-   "lng": 120.18796,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "「好塑花生：日常廢材的藝術轉生」微型展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "新化演藝廳",
-   "start": "2026-10-04",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,23239",
-   "src": "臺南市政府",
-   "lat": 23.03827,
-   "lng": 120.31629,
    "long": true,
    "wk": true
   },
@@ -12894,12 +12710,12 @@
    "long": true
   }
  ],
- "marketNews": [],
- "lifeNews": [
+ "marketNews": [
   {
-   "title": "渦輪供油管鬆脫恐起火！BMW M3 及 M4 Competition 性能車召回",
-   "url": "https://auto.ltn.com.tw/news/33650",
+   "title": "惜物尋寶！屏東職人町二手市集 12/12、12/26登場",
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/5665513",
    "source": "自由時報"
   }
- ]
+ ],
+ "lifeNews": []
 }
