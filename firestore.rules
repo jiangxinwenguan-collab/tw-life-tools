@@ -51,6 +51,80 @@ service cloud.firestore {
       }
     }
 
+    // ── 親子出遊社群（2026-12-07）──
+    // 管理者名單：meta/admins 的 uids 陣列，只能在 Firebase 控制台手動改
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/meta/admins)
+        && request.auth.uid in get(/databases/$(database)/documents/meta/admins).data.uids;
+    }
+    match /meta/{d} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // 地點留言：本人建立、本人或管理者刪；別人只能按「有幫助」（一人一次，+1）
+    match /posts/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['pk', 'pname', 'ptype', 'city', 'tag', 'text', 'uid', 'name', 'helpful', 'created'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.tag in ['去過', '想問']
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+        && request.resource.data.pk is string && request.resource.data.pk.size() <= 200
+        && request.resource.data.pname is string && request.resource.data.pname.size() <= 60
+        && request.resource.data.name is string && request.resource.data.name.size() <= 10
+        && request.resource.data.helpful == 0
+        && request.resource.data.created == request.time;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['helpful'])
+        && request.resource.data.helpful == resource.data.helpful + 1
+        && existsAfter(/databases/$(database)/documents/posts/$(id)/helps/$(request.auth.uid))
+        && !exists(/databases/$(database)/documents/posts/$(id)/helps/$(request.auth.uid));
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      match /helps/{uid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && uid == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+
+    // 地點統計：只能 +1（收藏、去過、留言），名稱等欄位第一次建立後不能改
+    match /stats/{pk} {
+      function cnt(d, f) { return d.get(f, 0); }
+      function step(f) {
+        return cnt(request.resource.data, f) == cnt(resource.data, f)
+          || cnt(request.resource.data, f) == cnt(resource.data, f) + 1;
+      }
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['pname', 'ptype', 'city', 'saves', 'been', 'posts', 'last'])
+        && cnt(request.resource.data, 'saves') in [0, 1]
+        && cnt(request.resource.data, 'been') in [0, 1]
+        && cnt(request.resource.data, 'posts') in [0, 1]
+        && request.resource.data.pname is string && request.resource.data.pname.size() <= 60;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['saves', 'been', 'posts', 'last'])
+        && step('saves') && step('been') && step('posts');
+      allow delete: if isAdmin();
+    }
+
+    // 回報區：本人建立；管理者標已處理、寫處理說明；本人或管理者刪
+    match /reports/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['tag', 'text', 'uid', 'name', 'status', 'reply', 'created'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.tag in ['資料有錯', '新增地點', '功能建議']
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+        && request.resource.data.name is string && request.resource.data.name.size() <= 10
+        && request.resource.data.status == 'open' && request.resource.data.reply == ''
+        && request.resource.data.created == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reply'])
+        && request.resource.data.reply is string && request.resource.data.reply.size() <= 100;
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
     match /wrooms/{code} {
       allow get: if signedIn();
       allow list: if false;

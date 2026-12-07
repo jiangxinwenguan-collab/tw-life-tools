@@ -9,3 +9,7 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "580448743294",
   appId: "1:580448743294:web:59ccd7e48cc549070fcd2f",
 };
+
+/* 網頁推播的公開金鑰（VAPID，Firebase 控制台 → 專案設定 → Cloud Messaging → Web Push 憑證）。
+   這是公開值不是密碼；空字串＝還沒設定，「通知我」按鈕會說明還在設定中。 */
+window.FIREBASE_VAPID = "";

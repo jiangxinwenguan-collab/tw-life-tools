@@ -68,12 +68,45 @@
       <label class="key"><input type="radio" name="kd-time" value="two" checked><span>兩週內</span></label>
       <label class="key"><input type="radio" name="kd-time" value="wk"><span>這週末</span></label>
       <label class="key"><input type="radio" name="kd-time" value="end"><span>快結束</span></label>
+      <label class="key"><input type="radio" name="kd-time" value="soon"><span>即將登場</span></label>
+    </div>
+    <div class="kd-flags">
+      <button type="button" class="kd-near" data-flag="rain" aria-pressed="false">雨天也能去</button>
+      <button type="button" class="kd-near" data-flag="free" id="kd-free" aria-pressed="false">只看免費</button>
     </div>
 
     <p class="result-note" id="kd-count" aria-live="polite"></p>
     <div id="kd-map" class="kd-map" hidden></div>
     <ul id="kd-list" class="todo-list kd-list"></ul>
     <p><button type="button" class="linkchip ev-more" id="kd-more" hidden>顯示更多</button></p>
+
+    <section class="kd-radar" aria-labelledby="radar-title">
+      <h2 id="radar-title">爸媽雷達</h2>
+      <p class="result-note">其他爸媽去過哪、說了什麼。每筆地點按「看看」可以留言（去過或想問）。</p>
+      <div class="keys ev-scroll" id="radar-tabs" role="radiogroup" aria-label="雷達排序">
+        <label class="key"><input type="radio" name="radar" value="new" checked><span>最近有動靜</span></label>
+        <label class="key"><input type="radio" name="radar" value="been"><span>最多人去過</span></label>
+        <label class="key"><input type="radio" name="radar" value="posts"><span>最多留言</span></label>
+        <label class="key"><input type="radio" name="radar" value="saves"><span>最多人收藏</span></label>
+      </div>
+      <ul class="todo-list kd-list" id="radar-list"><li class="ev-empty"><p>載入中…</p></li></ul>
+    </section>
+
+    <section class="kd-report" aria-labelledby="report-title">
+      <h2 id="report-title">回報區</h2>
+      <p class="result-note">資料有錯、想加新地點、想要什麼功能，都寫在這裡。處理好會標「已處理」並寫怎麼改的。</p>
+      <form id="report-form" class="kd-form">
+        <div class="keys" role="radiogroup" aria-label="回報類型">
+          <label class="key"><input type="radio" name="rtag" value="資料有錯" checked><span>資料有錯</span></label>
+          <label class="key"><input type="radio" name="rtag" value="新增地點"><span>新增地點</span></label>
+          <label class="key"><input type="radio" name="rtag" value="功能建議"><span>功能建議</span></label>
+        </div>
+        <label class="kd-form__label" for="report-text">內容（300 字內）</label>
+        <textarea id="report-text" maxlength="300" rows="3" required placeholder="例：某某公園遊戲場已經拆了"></textarea>
+        <p class="kd-form__foot"><button type="submit" class="linkchip">送出回報</button><span class="kd-form__msg" id="report-msg" aria-live="polite"></span></p>
+      </form>
+      <ul class="todo-list kd-list" id="report-list"></ul>
+    </section>
   </div>
 </main>
 
@@ -103,6 +136,7 @@
 <script src="data/events.js"></script>
 <script src="data/outing.js"></script>
 <script src="js/kids.js"></script>
+<script src="js/kids-community.js"></script>
 <script src="js/tabbar.js"></script>
 <script src="js/pwa.js"></script>
 </body>

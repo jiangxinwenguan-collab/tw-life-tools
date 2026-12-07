@@ -54,10 +54,27 @@
   const st = {
     type: TYPE_NAME[saved.type] ? saved.type : "ev",
     city: CITY_ORDER.includes(saved.city) ? saved.city : "",
-    view: "list", near: null, shown: PAGE,
+    view: "list", near: null, shown: PAGE, free: false, rain: false,
   };
   const keep = () => { try { localStorage.setItem(LS, JSON.stringify({ type: st.type, city: st.city })); } catch (err) {} };
   const timeVal = () => (document.querySelector('input[name="kd-time"]:checked') || {}).value || "two";
+
+  // 雨天備案：親子館、圖書館、住宿算室內；景點看名稱、活動看場地名稱（字面判斷，沒逐筆查）
+  const INDOOR_RE = /館|劇場|劇院|廳|中心|室|堂|書店|百貨|商場|工廠|藝文|樂園|水族|科學|探索/;
+  const indoor = it => it.k === "center" || it.k === "library" || it.k === "hotel" ||
+    ((it.k === "spot") && INDOOR_RE.test(it.name)) || (it.k === "ev" && INDOOR_RE.test(it.sub + it.name));
+  // 活動倒數：還沒開始 → 「12/20 起」；今天結束 →「今天最後一天」；一週內 →「剩 N 天」
+  const dayN = s => Math.round((new Date(s + "T00:00:00") - t0) / 86400000);
+  function countdown(it) {
+    if (it.k !== "ev" || it.long || !it.end) return "";
+    if (it.start > today) return it.start === it.end ? "" : fmtD(it.start) + " 起";
+    const n = dayN(it.end);
+    if (n === 0) return "今天最後一天";
+    if (n > 0 && n <= 7) return "剩 " + n + " 天";
+    return "";
+  }
+  // 地點的固定鍵（留言、統計用）：類型｜縣市｜名稱，不能有斜線
+  const pk = it => (it.k + "|" + (it.city || "") + "|" + it.name).replace(/[\/]/g, "／").replace(/^\.+/, "").slice(0, 200);
 
   // ── 距離 ──
   const dist = (a, b, c, d) => {
@@ -74,7 +91,10 @@
     if (type === "ev") {
       if (tv === "wk") list = list.filter(it => it.wk);
       if (tv === "end") list = list.filter(it => !it.long && it.end >= today && it.end <= soon);
+      if (tv === "soon") list = list.filter(it => it.start > today);
+      if (st.free) list = list.filter(it => it.free);
     }
+    if (st.rain) list = list.filter(indoor);
     if (st.near) {
       list = list.map(it => [km(it), it]).sort((a, b) => (a[0] == null) - (b[0] == null) || a[0] - b[0]).map(x => x[1]);
     } else if (type === "ev") {
@@ -98,11 +118,15 @@
   citySel.innerHTML = `<option value="">全部縣市</option>` + CITY_ORDER.filter(c => have.has(c)).map(c => `<option${c === st.city ? " selected" : ""}>${c}</option>`).join("");
   citySel.addEventListener("change", () => { st.city = citySel.value; st.shown = PAGE; keep(); drawTypes(); render(); });
   $("#kd-time").addEventListener("change", () => { st.shown = PAGE; render(); });
+  document.querySelectorAll("[data-flag]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.flag; st[k] = !st[k]; b.setAttribute("aria-pressed", String(st[k])); st.shown = PAGE; render();
+  }));
 
   // ── 附近 ──
   const nearBtn = $("#kd-near");
-  nearBtn.addEventListener("click", () => {
-    if (st.near) { st.near = null; nearBtn.setAttribute("aria-pressed", "false"); nearBtn.textContent = "附近"; render(); return; }
+  nearBtn.addEventListener("click", () => locate(true));
+  function locate(user) {
+    if (user && st.near) { st.near = null; nearBtn.setAttribute("aria-pressed", "false"); nearBtn.textContent = "附近"; render(); return; }
     if (!navigator.geolocation) { $("#kd-count").textContent = "這個瀏覽器不支援定位。"; return; }
     nearBtn.textContent = "定位中…";
     navigator.geolocation.getCurrentPosition(pos => {
@@ -111,9 +135,13 @@
       st.shown = PAGE; render();
     }, () => {
       nearBtn.textContent = "附近";
-      $("#kd-count").textContent = "拿不到位置：請允許這個網站使用定位，或改用縣市選單。";
+      if (user) $("#kd-count").textContent = "拿不到位置：請允許這個網站使用定位，或改用縣市選單。";
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
-  });
+  }
+  // 預設附近：之前已經允許過定位，就直接用附近排序（不會再跳詢問）
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "granted" && !st.near) locate(false); }).catch(() => {});
+  }
 
   // ── 卡片 ──
   function navUrl(it) {
@@ -129,16 +157,37 @@
       (safeUrl(it.url) ? `<a class="linkchip" href="${safeUrl(it.url)}" target="_blank" rel="noopener">詳情</a>` : "") +
       `<button type="button" class="linkchip" data-save="${i}"${has ? " disabled" : ""}>${has ? "已收藏" : "收藏"}</button>`;
   }
+  // 展開：分享、附近順遊、附近停車場、爸媽留言（留言由 kids-community.js 填）
+  function detail(it) {
+    const near = it.lat == null ? [] : items
+      .filter(x => x !== it && x.lat != null && x.k !== "toilet" && x.name !== it.name)
+      .map(x => [dist(it.lat, it.lng, x.lat, x.lng), x]).filter(x => x[0] <= 3)
+      .sort((a, b) => a[0] - b[0]).slice(0, 5);
+    const toilets = it.lat == null ? [] : items.filter(x => x.k === "toilet" && x.lat != null)
+      .map(x => [dist(it.lat, it.lng, x.lat, x.lng), x]).filter(x => x[0] <= 1).sort((a, b) => a[0] - b[0]).slice(0, 2);
+    const P = window.DATA_PARKING;
+    const parks = (it.lat == null || !P) ? [] : (P.lots || [])
+      .map(x => [dist(it.lat, it.lng, x.lat, x.lng), x]).filter(x => x[0] <= 1.5).sort((a, b) => a[0] - b[0]).slice(0, 3);
+    const li = ([d, x]) => `<li><span>${esc(x.name)}</span><small>${esc(TYPE_NAME[x.k] || "")}　${fmtKm(d)}</small></li>`;
+    return `<div class="kd-detail">
+      <p class="kd-detail__acts"><button type="button" class="linkchip" data-share>分享</button></p>
+      ${near.length ? `<h3>附近順遊（3 公里內）</h3><ul class="kd-near-list">${near.map(li).join("")}</ul>` : ""}
+      ${toilets.length ? `<h3>附近親子廁所</h3><ul class="kd-near-list">${toilets.map(li).join("")}</ul>` : ""}
+      ${parks.length ? `<h3>附近停車場</h3><ul class="kd-near-list">${parks.map(([d, x]) => `<li><span>${esc(x.name)}</span><small>${x.total ? x.total + " 格　" : ""}${fmtKm(d)}${x.fare ? "　" + esc(x.fare) : ""}</small></li>`).join("")}</ul>` : ""}
+      <div class="kd-comm" data-pk="${esc(pk(it))}"></div>
+    </div>`;
+  }
   function card(it, i, saved) {
-    const d = km(it);
+    const d = km(it), cd = countdown(it);
     const head = it.k === "ev"
-      ? `<span class="num">${esc(it.note)}</span>${it.free ? `<small class="tagchip tagchip--free">免費</small>` : ""}`
+      ? `<span class="num">${esc(it.note)}</span>${cd ? `<small class="tagchip tagchip--due">${cd}</small>` : ""}${it.free ? `<small class="tagchip tagchip--free">免費</small>` : ""}`
       : `<small class="tagchip">${esc(TYPE_NAME[it.k])}</small>${it.note ? `<span>${esc(it.note)}</span>` : ""}`;
     return `<li class="ev">
       <p class="ev__head">${head}${d != null ? `<span class="kd-km num">${fmtKm(d)}</span>` : ""}</p>
       <p class="ev__title">${esc(it.name)}</p>
       <p class="ev__place">${esc(it.cities.join("、"))}${it.sub ? "　" + esc(it.sub) : ""}${it.src ? `<small class="ev__src">　來源：${esc(it.src)}</small>` : ""}</p>
-      <p class="ev__act">${acts(it, i, saved)}</p>
+      <p class="ev__act">${acts(it, i, saved)}<button type="button" class="linkchip" data-more="${i}" aria-expanded="false">看看</button></p>
+      <div class="kd-slot" hidden></div>
     </li>`;
   }
 
@@ -147,6 +196,7 @@
   const listEl = $("#kd-list"), moreBtn = $("#kd-more");
   function render() {
     $("#kd-time").hidden = st.type !== "ev";
+    $("#kd-free").hidden = st.type !== "ev";
     cur = filtered(st.type);
     const where = st.city || "全台";
     const noGeo = cur.filter(it => it.lat == null).length;
@@ -235,6 +285,7 @@
         status: "want", lat: it.lat, lon: it.lng, created: Date.now(), end: it.k === "ev" && !it.long ? it.end : undefined,
       });
       try { localStorage.setItem(WANT, JSON.stringify(s)); } catch (err) {}
+      if (window.KD && window.KD.onSave) window.KD.onSave(it);   // 收藏人數 +1（kids-community.js）
     }
     b.textContent = "已收藏"; b.disabled = true;
     drawAlert();
@@ -282,6 +333,41 @@
   $("#kd-dlg-again").addEventListener("click", pickOne);
   $("#kd-dlg-x").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  // ── 看看（展開）與分享 ──
+  document.addEventListener("click", e => {
+    const mb = e.target.closest("[data-more]");
+    if (mb) {
+      const li = mb.closest("li"), slot = li.querySelector(".kd-slot"), it = cur[Number(mb.dataset.more)];
+      if (!it) return;
+      const open = slot.hidden;
+      if (open && !slot.innerHTML) {
+        slot.innerHTML = detail(it);
+        document.dispatchEvent(new CustomEvent("kd:detail", { detail: { it, el: slot.querySelector(".kd-comm"), pk: pk(it) } }));
+      }
+      slot.hidden = !open;
+      mb.setAttribute("aria-expanded", String(open));
+      mb.textContent = open ? "收起" : "看看";
+      return;
+    }
+    const sb = e.target.closest("[data-share]");
+    if (sb) {
+      const li = sb.closest("li"), it = li && cur[Number((li.querySelector("[data-more]") || {}).dataset?.more)];
+      if (!it) return;
+      const text = it.name + "（" + (it.cities.join("、") || "") + (it.k === "ev" ? "，" + it.note : "") + "）";
+      const url = /^https?:\/\//i.test(it.url || "") ? it.url : navUrl(it);
+      if (navigator.share) navigator.share({ title: it.name, text, url }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(() => { sb.textContent = "已複製連結"; }, () => {});
+    }
+  });
+
+  // 給留言、統計模組（kids-community.js）用
+  window.KD = { pk, items, TYPE_NAME, cur: () => cur, onSave: null, render: () => render(), fmtKm, km };
+
+  // 停車場（TDX，每日更新；還沒有金鑰時檔案不存在，載不到就算了）
+  const ps = document.createElement("script");
+  ps.src = "data/parking.js"; ps.onerror = () => {};
+  document.body.appendChild(ps);
 
   drawTypes();
   drawAlert();

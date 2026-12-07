@@ -40,6 +40,12 @@ jobs:
       - name: 更新親子出遊地點
         run: node tools/build_outing.mjs
 
+      - name: 更新停車場（TDX）
+        env:
+          TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
+          TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
+        run: node tools/build_parking.mjs
+
       - name: 更新參考票價
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
@@ -50,9 +56,18 @@ jobs:
           git config user.name "promo-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/promos.json site/data/promos.js site/data/fx.js site/data/oil.json site/data/oil.js data/events.json site/data/events.js data/fares.json site/data/fares.js data/outing.json site/data/outing.js
+          for f in data/parking.json site/data/parking.js; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "沒有變動，不提交"
           else
             git commit -m "自動更新航空促銷資料"
             git push
           fi
+
+      - name: 送出推播（收藏快結束）
+        continue-on-error: true
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: node tools/send_push.mjs

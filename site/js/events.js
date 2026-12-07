@@ -50,7 +50,7 @@
       <p class="ev__title">${esc(ev.title)}</p>
       <p class="ev__place">${esc(ev.cities.join("、"))}${ev.place ? "　" + esc(ev.place) : ""}${ev.src ? `<small class="ev__src">　來源：${esc(ev.src)}</small>` : ""}</p>
       <p class="ev__act"><a class="linkchip" href="${safeUrl(ev.url)}">詳情</a>
-      <button type="button" class="linkchip" data-save="${esc(ev.title)}" data-url="${safeUrl(ev.url)}" aria-label="存到待去清單">存到待去</button></p>
+      <button type="button" class="linkchip" data-save="${esc(ev.title)}" data-url="${safeUrl(ev.url)}" data-end="${ev.long ? "" : esc(ev.end || "")}" aria-label="存到待去清單">存到待去</button></p>
     </li>`;
   }
 
@@ -277,6 +277,7 @@
       id: Date.now() + "" + Math.floor(Math.random() * 1000),
       name: b.dataset.save.slice(0, 40), url: b.dataset.url, tag: "spot", note: "",
       status: "want", lat: null, lon: null, created: Date.now(),
+      end: b.dataset.end || undefined,   // 推播「收藏的活動快結束」用
     });
     try { localStorage.setItem("jdxs_wanted_v1", JSON.stringify(store)); } catch (err) {}
     b.textContent = "已存入";
