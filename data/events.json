@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 08:49",
+ "updated": "2026-12-07 11:36",
  "source": "文化部藝文活動資訊、交通部觀光署觀光資訊資料庫、臺南市政府文化局每月藝文活動（均為政府資料開放授權條款），內容以主辦單位公告為準",
  "from": "2026-12-07",
  "to": "2026-12-21",
@@ -3339,22 +3339,6 @@
    "lng": 120.34243
   },
   {
-   "title": "2026洄瀾藝術節 夢回心聲・唱響洄瀾",
-   "cats": [
-    "戲劇",
-    "節慶市集"
-   ],
-   "cities": [
-    "花蓮縣"
-   ],
-   "place": "花蓮縣立中正體育館",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aec434c26b3245efc753791",
-   "src": "文化部"
-  },
-  {
    "title": "《我是馬小克：世界暫停五分鐘》",
    "cats": [
     "戲劇"
@@ -4754,37 +4738,6 @@
    "wk": true
   },
   {
-   "title": "STAYREAL PARK 擁抱公園",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [],
-   "place": "松山文創園區 藝境空間、椰林口",
-   "start": "2026-11-19",
-   "end": "2026-12-07",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6afe6eee647ad3bb538f97a9",
-   "src": "文化部"
-  },
-  {
-   "title": "花蓮縣百大文化基地整合串聯推廣計畫：藝文據點清單",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [
-    "花蓮縣"
-   ],
-   "place": "花蓮縣全區",
-   "start": "2026-11-24",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b0560fa26b3245efc75386b",
-   "src": "文化部",
-   "lat": 23.99107,
-   "lng": 121.61119,
-   "wk": true
-  },
-  {
    "title": "傳承─梓作坊師生斲琴展",
    "cats": [
     "展覽"
@@ -6000,6 +5953,19 @@
    "lng": 120.35984
   },
   {
+   "title": "煙雨．半窗．一潭夜 - 堉泉個展",
+   "cats": [
+    "展覽"
+   ],
+   "cities": [],
+   "place": "穎川畫廊",
+   "start": "2026-12-19",
+   "end": "2027-01-31",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1501d4647a94570fc7aef9",
+   "src": "文化部"
+  },
+  {
    "title": "蚵女",
    "cats": [
     "電影"
@@ -6049,6 +6015,19 @@
    "src": "文化部",
    "lat": 23.54419,
    "lng": 120.43205
+  },
+  {
+   "title": "墨境無界：楊忠銘個展",
+   "cats": [
+    "展覽"
+   ],
+   "cities": [],
+   "place": "曜畫廊",
+   "start": "2026-12-20",
+   "end": "2027-01-31",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b13ec0feb435b8d5058a7b1",
+   "src": "文化部"
   },
   {
    "title": "付費課程 【線上 online】高獲利訂價策略實戰班",
@@ -10603,25 +10582,6 @@
    "wk": true
   },
   {
-   "title": "花蓮的野性讀本- 巡迴書展暨講座計畫",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [
-    "花蓮縣"
-   ],
-   "place": "花蓮縣十三鄉鎮圖書館",
-   "start": "2026-03-14",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69ba56f426b3242a48a9dc4d",
-   "src": "文化部",
-   "lat": 23.99107,
-   "lng": 121.61119,
-   "long": true,
-   "wk": true
-  },
-  {
    "title": "鹽埕埔文武聖殿聖諭宣講 (高雄市無形文化資產)",
    "cats": [
     "講座"
@@ -11788,23 +11748,6 @@
    "wk": true
   },
   {
-   "title": "2026太平洋左岸藝術季 節目總表",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [],
-   "place": "花蓮市",
-   "start": "2026-09-13",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aa6541f26b324165c32e3d0",
-   "src": "文化部",
-   "lat": 23.99107,
-   "lng": 121.61119,
-   "long": true,
-   "wk": true
-  },
-  {
    "title": "二結王公文化祭｜二結王公廟240週年系列活動",
    "cats": [
     "節慶市集"
@@ -12051,74 +11994,6 @@
    "src": "觀光署",
    "lat": 22.63025,
    "lng": 120.34391,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "「石的詩意：地底、表層與回聲」2026花蓮國際石雕藝術季藝術洄家",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [],
-   "place": "花蓮美術館A B D展廳",
-   "start": "2026-10-31",
-   "end": "2027-01-24",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6ae1b49026b3245efc753733",
-   "src": "文化部",
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "「青年石雕創作營成果展」2026花蓮國際石雕藝術季",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [],
-   "place": "花蓮美術館C展廳",
-   "start": "2026-10-31",
-   "end": "2027-01-24",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aeaf13f26b3245efc753784",
-   "src": "文化部",
-   "lat": 23.99107,
-   "lng": 121.61119,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "2026花蓮國際石雕藝術季文件展《拾憶石憶》",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [
-    "花蓮縣"
-   ],
-   "place": "花蓮縣石雕博物館(第二企劃室)",
-   "start": "2026-10-31",
-   "end": "2027-01-24",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aeaf13f26b3245efc753785",
-   "src": "文化部",
-   "lat": 23.99107,
-   "lng": 121.61119,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "2026花蓮國際石雕藝術季主題特展《化生 Co-Becoming》",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [
-    "花蓮縣"
-   ],
-   "place": "花蓮縣石雕博物館(大廳、第一企劃室)",
-   "start": "2026-10-31",
-   "end": "2027-01-24",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aeaf13f26b3245efc753786",
-   "src": "文化部",
    "long": true,
    "wk": true
   },
