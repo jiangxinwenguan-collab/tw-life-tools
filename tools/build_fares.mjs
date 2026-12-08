@@ -1,7 +1,8 @@
 // 參考票價：Travelpayouts（Aviasales）Data API v1/prices/cheap
 // 快取歷史價（約 2–7 天內的搜尋快取，非即時報價）。TPE 出發熱門航線，每天 Actions 跑一次。
 // 需要環境變數 TRAVELPAYOUTS_TOKEN（GitHub Secrets，絕不寫進程式或 log）。
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
+import { addObservation, judge, spark, twDate } from "./fares_stats.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -40,12 +41,25 @@ for (const [code, city] of DESTS) {
   }
 }
 
-if (!routes.length) throw new Error("一條航線都沒拿到，來源可能出問題，不覆蓋舊檔");
+// 一條都沒拿到：不覆蓋舊檔、正常結束（不擋後面的提交與推播）；頁面看 updated 超過 2 天會顯示警示
+if (!routes.length) { console.log("[警告] 一條航線都沒拿到，來源可能出問題，不覆蓋舊檔"); process.exit(0); }
+
+// 累積走勢：data/fares-history.json（一天一筆，留 400 天），並算低價判斷
+const HIST = join(ROOT, "data", "fares-history.json");
+const hist = existsSync(HIST) ? JSON.parse(readFileSync(HIST, "utf-8")) : {};
+const day = twDate();
+for (const r of routes) {
+  const dm = (r.depart || "").slice(0, 7);
+  Object.assign(r, judge(hist[r.dest], day, r.price, dm));
+  addObservation(hist, r.dest, day, r.price, dm);
+  r.spark = spark(hist[r.dest]);
+}
+writeFileSync(HIST, JSON.stringify(hist), "utf-8");
 
 const out = {
   updated: new Date().toISOString().slice(0, 16).replace("T", " "),
   origin: "TPE",
-  note: "Aviasales 搜尋快取的歷史最低來回價（約 2–7 天內），非即時報價；幣別 TWD。實際價格以訂票網站為準。",
+  note: "Aviasales 搜尋快取的歷史最低來回價（約 2–7 天內），非即時報價；幣別 TWD。實際價格以訂票網站為準。deal＝本站依每日紀錄判斷的低價（規則見 tools/fares_stats.mjs）。",
   routes,
 };
 writeFileSync(join(ROOT, "site", "data", "fares.js"), "window.DATA_FARES=" + JSON.stringify(out) + ";", "utf-8");

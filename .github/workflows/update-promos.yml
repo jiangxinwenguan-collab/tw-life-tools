@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "promo-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/promos.json site/data/promos.js site/data/fx.js site/data/oil.json site/data/oil.js data/events.json site/data/events.js data/fares.json site/data/fares.js data/outing.json site/data/outing.js
+          git add data/promos.json site/data/promos.js site/data/fx.js site/data/oil.json site/data/oil.js data/events.json site/data/events.js data/fares.json data/fares-history.json site/data/fares.js data/outing.json site/data/outing.js
           for f in data/parking.json site/data/parking.js; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
@@ -66,7 +66,7 @@ jobs:
             git push
           fi
 
-      - name: 送出推播（收藏快結束）
+      - name: 送出推播（收藏快結束、機票低價）
         continue-on-error: true
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

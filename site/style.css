@@ -900,3 +900,19 @@ html.has-gate { overflow: hidden; }
 .kd-form__foot { display: flex; align-items: center; gap: var(--space-xs); margin: 0; }
 .kd-form__msg { font-size: var(--text-sm); color: var(--color-ink-2); }
 .kd-radar, .kd-report { margin-top: var(--space-xl); }
+
+/* ── 機票低價提醒（參考票價卡） ── */
+.fare:hover, .fare:active { translate: none; box-shadow: var(--shadow-card); }
+.fare__head { display: flex; align-items: center; gap: var(--space-2xs); flex-wrap: wrap; }
+.fare__head .tagchip { margin-left: 0; }
+.fare__link { display: flex; flex-direction: column; gap: var(--space-3xs); color: var(--color-ink); text-decoration: none; min-height: 44px; }
+.fare__link .promo__price { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fare__link:hover .promo__price { text-decoration: none; }
+.fare__spark { width: 100%; height: 28px; color: var(--color-muted); }
+.fare--deal .fare__spark { color: var(--color-accent-2); }
+.fare__watch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-top: auto; }
+.fare__watch .linkchip { min-height: 44px; }
+.fare__watch .linkchip[aria-pressed="true"] { background: color-mix(in oklab, var(--color-accent-3) 40%, var(--color-card)); }
+.fare__max { font-size: var(--text-sm); color: var(--color-ink-2); display: inline-flex; align-items: center; gap: var(--space-3xs); }
+.fare__max input[type="text"] { width: 6.5em; height: 44px; font-variant-numeric: tabular-nums; }
+.fare-warn { color: var(--color-accent-2); }

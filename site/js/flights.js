@@ -63,22 +63,79 @@
     `<a class="linkchip" href="${safeUrl(a.home)}">${esc(a.name)} 官網</a>`
   ).join("");
 
-  // 參考票價（Travelpayouts 快取歷史價；第一次自動更新跑完才有資料檔）
+  // 參考票價（Travelpayouts 快取歷史價）＋低價判斷與走勢（tools/fares_stats.mjs 每天算好）
   const F = window.DATA_FARES;
   const faresSec = document.querySelector('[aria-label="參考票價"]');
   if (!F || !F.routes || !F.routes.length) {
     if (faresSec) faresSec.hidden = true;
   } else {
-    document.getElementById("fares-note").textContent =
-      `搜尋快取裡的歷史最低來回價（新台幣），不是即時報價——當作「大概多少錢」的參考，點卡片開 Google 航班查現價。上次更新 ${F.updated}。`;
-    document.getElementById("fares-list").innerHTML = F.routes.map(r => {
-      const g = "https://www.google.com/travel/flights?q=" + encodeURIComponent(`TPE to ${r.dest}`);
-      const dates = r.depart ? `${esc(r.depart.slice(5))} 去${r.ret ? `、${esc(r.ret.slice(5))} 回` : ""}` : "";
-      return `<a class="promo" href="${g}">
-        <span class="promo__air" style="--tint:var(--color-paper-3)">${esc(r.city)}</span>
-        <span class="promo__title">NT$ ${Number(r.price).toLocaleString("zh-Hant-TW")} 起</span>
-        <span class="promo__date num">${dates}</span>
-      </a>`;
-    }).join("");
+    const WKEY = "jdxs_fares_watch_v1";
+    const loadW = () => { try { return JSON.parse(localStorage.getItem(WKEY)) || { w: {} }; } catch (e) { return { w: {} }; } };
+    const saveW = w => { try { localStorage.setItem(WKEY, JSON.stringify(w)); } catch (e) {} };
+    const money = n => "NT$ " + Number(n).toLocaleString("zh-Hant-TW");
+
+    // 超過 2 天沒更新＝來源可能出問題（每日排程默默失敗時看得出來）
+    const upMs = Date.parse(F.updated.replace(" ", "T") + ":00Z");   // updated 是 UTC
+    const age = (Date.now() - upMs) / 3600000;
+    const upTw = new Date(upMs + 8 * 3600000).toISOString().slice(5, 16).replace("-", "/").replace("T", " ");
+    document.getElementById("fares-note").innerHTML = esc(
+      `搜尋快取裡的歷史最低來回價（新台幣），不是即時報價，點價格開 Google 航班查現價。上次更新 ${upTw}。`) +
+      (age > 48 ? `<br><strong class="fare-warn">票價已經 ${Math.floor(age / 24)} 天沒更新，來源可能出問題，提醒暫停。</strong>` : "");
+
+    function sparkSvg(ps) {
+      if (!ps || ps.length < 3) return "";
+      const lo = Math.min(...ps), hi = Math.max(...ps), W = 120, H = 28, span = hi - lo || 1;
+      const pts = ps.map((p, i) => `${(i / (ps.length - 1) * W).toFixed(1)},${(H - 3 - (p - lo) / span * (H - 6)).toFixed(1)}`);
+      const last = pts[pts.length - 1].split(",");
+      return `<svg class="fare__spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="近 ${ps.length} 天走勢，最低 ${money(lo)}、最高 ${money(hi)}">
+        <polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        <circle cx="${last[0]}" cy="${last[1]}" r="2.5" fill="currentColor"/></svg>`;
+    }
+
+    function drawFares() {
+      const W = loadW();
+      document.getElementById("fares-list").innerHTML = F.routes.map(r => {
+        const g = "https://www.google.com/travel/flights?q=" + encodeURIComponent(`TPE to ${r.dest}`);
+        const dates = r.depart ? `${esc(r.depart.slice(5))} 去${r.ret ? `、${esc(r.ret.slice(5))} 回` : ""}` : "";
+        const w = W.w[r.dest];
+        const stat = r.avg ? `平常約 ${money(r.avg)}` : (r.low30 ? `前 30 天最低 ${money(r.low30)}` : "");
+        return `<div class="promo fare${r.deal ? " fare--deal" : ""}">
+          <span class="fare__head"><span class="promo__air" style="--tint:var(--color-paper-3)">${esc(r.city)}</span>${r.deal ? `<span class="tagchip tagchip--due">${esc(r.why)}</span>` : ""}</span>
+          <a class="fare__link" href="${g}"><span class="promo__price">${money(r.price)} <small>起</small></span><span class="promo__meta num">${dates}</span></a>
+          ${sparkSvg(r.spark)}
+          ${stat ? `<span class="promo__meta">${stat}${r.n < 7 ? "（紀錄還少，滿 7 天才判斷低價）" : ""}</span>` : ""}
+          <span class="fare__watch">
+            <button type="button" class="linkchip" data-watch="${esc(r.dest)}" aria-pressed="${w ? "true" : "false"}">${w ? "已開低價提醒" : "低價提醒"}</button>
+            ${w ? `<label class="fare__max">低於 NT$ <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" data-max="${esc(r.dest)}" value="${w.max || ""}" placeholder="不填" aria-label="${esc(r.city)} 低於多少也通知"> 也通知</label>` : ""}
+          </span>
+        </div>`;
+      }).join("");
+    }
+    drawFares();
+
+    const list = document.getElementById("fares-list");
+    list.addEventListener("click", e => {
+      const b = e.target.closest("[data-watch]");
+      if (!b) return;
+      const W = loadW(), k = b.dataset.watch;
+      if (W.w[k]) delete W.w[k]; else W.w[k] = { max: 0 };
+      saveW(W); drawFares();
+      const nb = list.querySelector(`[data-watch="${k}"]`); if (nb) nb.focus();
+    });
+    list.addEventListener("change", e => {
+      const i = e.target.closest("[data-max]");
+      if (!i) return;
+      const W = loadW(), k = i.dataset.max, v = parseInt(String(i.value).replace(/[^0-9]/g, ""), 10) || 0;
+      if (W.w[k]) { W.w[k].max = v; saveW(W); i.value = v || ""; }
+    });
+
+    // 通知狀態提示：提醒要靠推播送
+    const hint = document.getElementById("fares-hint");
+    if (hint) {
+      const on = localStorage.getItem("jdxs_push_v1") === "1";
+      hint.innerHTML = on
+        ? "開了提醒的航線，每天早上判斷到低價（或低於你設的價格）就推播通知你，同一條航線 7 天內不重複，除非又更便宜。"
+        : '開了提醒的航線，低價時會推播通知你。<a href="more.html#acct-box">先到「更多」開啟通知</a>。';
+    }
   }
 })();

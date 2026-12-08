@@ -10,7 +10,7 @@
   var SDK = "https://www.gstatic.com/firebasejs/12.6.0/";
   var SYNC = {
     jdxs_home_v1: "首頁版面", jdxs_tabs_v1: "分頁釘選", jdxs_events_filter_v2: "活動篩選",
-    jdxs_kids_v1: "親子出遊篩選", jdxs_wanted_v1: "待去清單與收藏",
+    jdxs_kids_v1: "親子出遊篩選", jdxs_wanted_v1: "待去清單與收藏", jdxs_fares_watch_v1: "機票低價提醒",
   };
   var META = "jdxs_sync_meta", ACCT = "jdxs_acct_v1";
   var ls = window.localStorage;
@@ -178,7 +178,7 @@
     if (pb) {
       var pon = ls.getItem("jdxs_push_v1") === "1";
       pb.hidden = !me;
-      pb.textContent = pon ? "關掉快結束通知" : "收藏快結束時通知我";
+      pb.textContent = pon ? "關掉通知" : "開啟通知（收藏快結束、機票低價）";
       pb.dataset.on = pon ? "1" : "0";
     }
     var idEl = box.querySelector("[data-acct-uid]");

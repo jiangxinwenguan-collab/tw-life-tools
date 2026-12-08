@@ -1,15 +1,25 @@
-// 每日推播：使用者收藏的活動（end 在今天～2 天後、狀態不是 been）快結束時，用 FCM 推一則給他
+// 每日推播（FCM）兩種：
+//   1. 收藏的活動（end 在今天～2 天後、狀態不是 been）快結束
+//   2. 機票低價：使用者在機票頁開了提醒的航線（prefs.jdxs_fares_watch_v1），data/fares.json 判斷為低價（deal）
+//      或低於他自己設的價格（max）。同一條航線 7 天內不重複，除非又更便宜；紀錄在 users/{uid}.fareSent
+//      票價超過 2 天沒更新就不送（資料可能壞了）
 // 需要環境變數 FIREBASE_SA（服務帳戶 JSON 字串）；沒有就略過（exit 0）
 // 用法：node tools/send_push.mjs            （正式：讀 Firestore users、送 FCM）
 //       node tools/send_push.mjs --dry 檔案.json   （不連網，讀本機 JSON 陣列模擬 users，只印出會送什麼）
 //   dry 檔案格式：[ { "uid": "u1", "push": { "token": "t", "on": true }, "prefs": { "jdxs_wanted_v1": { "v": "{\"items\":[...]}", "t": 0 } } } ]
 // 沒驗證：Firestore 與 FCM 的真實回應（沒有金鑰、沒實跑）；FCM 錯誤碼判斷依官方文件 UNREGISTERED / INVALID_ARGUMENT / 404。
 import { createSign } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
 const LINK = "https://jiangxinwenguan-collab.github.io/tw-life-tools/wanted.html";
 const ICON = "https://jiangxinwenguan-collab.github.io/tw-life-tools/icons/icon-192.png";
 const TITLE = "收藏的活動快結束了";
+const FARE_LINK = "https://jiangxinwenguan-collab.github.io/tw-life-tools/flights.html";
+const FARE_TITLE = "機票低價提醒";
+const FARE_REPEAT_DAYS = 7;
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DAYS_AHEAD = 2;
 
 // ---------- 判斷哪些項目快結束（台灣時間） ----------
@@ -28,6 +38,42 @@ function endingItems(user, today) {
 function buildBody(list) {
   const names = list.slice(0, 3).map(x => String(x.name || "活動")).join("、");
   return list.length > 3 ? `${names} 等 ${list.length} 個` : names;
+}
+
+// ---------- 機票低價（讀 repo 裡當天的 data/fares.json） ----------
+function loadFares() {
+  const f = join(ROOT, "data", "fares.json");
+  if (!existsSync(f)) return null;
+  const j = JSON.parse(readFileSync(f, "utf-8"));
+  const age = (Date.now() - Date.parse(String(j.updated).replace(" ", "T") + ":00Z")) / 3600000;
+  if (!(age <= 48)) { console.log(`票價已 ${Math.round(age)} 小時沒更新，這次不送機票提醒`); return null; }
+  return j;
+}
+const dayDiff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
+const money = n => "NT$ " + Number(n).toLocaleString("en-US");
+
+function fareHits(user, fares, today) {
+  const raw = user?.prefs?.jdxs_fares_watch_v1?.v;
+  if (!raw || !fares) return [];
+  let w;
+  try { w = JSON.parse(raw).w; } catch { return []; }
+  if (!w || typeof w !== "object") return [];
+  const sent = user.fareSent || {};
+  const hits = [];
+  for (const r of fares.routes || []) {
+    const cfg = w[r.dest];
+    if (!cfg) continue;
+    const max = Number(cfg.max) || 0;
+    const why = r.deal ? r.why : (max > 0 && r.price <= max ? `低於你設的 ${money(max)}` : "");
+    if (!why) continue;
+    const s0 = sent[r.dest];
+    if (s0 && typeof s0.d === "string" && dayDiff(s0.d, today) < FARE_REPEAT_DAYS && !(r.price < Number(s0.p))) continue;
+    hits.push({ dest: r.dest, city: r.city, price: r.price, why });
+  }
+  return hits;
+}
+function fareBody(hits) {
+  return hits.slice(0, 3).map(h => `${h.city} ${money(h.price)}（${h.why}）`).join("、") + (hits.length > 3 ? ` 等 ${hits.length} 條` : "");
 }
 
 // ---------- Firestore typed value → 一般物件 ----------
@@ -89,14 +135,28 @@ async function disablePush(pid, at, uid) {
   if (!r.ok) throw new Error("關閉 push.on 失敗 HTTP " + r.status);
 }
 
-function message(token, body) {
-  return { message: { token, webpush: { notification: { title: TITLE, body, icon: ICON }, data: { link: LINK }, fcm_options: { link: LINK } } } };
+async function saveFareSent(pid, at, uid, prev, hits, today) {
+  const all = { ...(prev || {}) };
+  for (const h of hits) all[h.dest] = { p: h.price, d: today };
+  const fields = {};
+  for (const [k, v] of Object.entries(all)) fields[k] = { mapValue: { fields: { p: { integerValue: String(Math.round(Number(v.p) || 0)) }, d: { stringValue: String(v.d || "") } } } };
+  const url = `https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/users/${encodeURIComponent(uid)}?updateMask.fieldPaths=fareSent`;
+  const r = await fetch(url, {
+    method: "PATCH", headers: { authorization: "Bearer " + at, "content-type": "application/json" },
+    body: JSON.stringify({ fields: { fareSent: { mapValue: { fields } } } }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!r.ok) throw new Error("記錄 fareSent 失敗 HTTP " + r.status);
 }
 
-async function sendFcm(pid, at, token, body) {
+function message(token, body, title = TITLE, link = LINK) {
+  return { message: { token, webpush: { notification: { title, body, icon: ICON }, data: { link }, fcm_options: { link } } } };
+}
+
+async function sendFcm(pid, at, token, body, title, link) {
   const r = await fetch(`https://fcm.googleapis.com/v1/projects/${pid}/messages:send`, {
     method: "POST", headers: { authorization: "Bearer " + at, "content-type": "application/json" },
-    body: JSON.stringify(message(token, body)), signal: AbortSignal.timeout(30000),
+    body: JSON.stringify(message(token, body, title, link)), signal: AbortSignal.timeout(30000),
   });
   if (r.ok) return { ok: true };
   const text = await r.text();
@@ -108,6 +168,7 @@ async function sendFcm(pid, at, token, body) {
 const args = process.argv.slice(2);
 const dry = args[0] === "--dry";
 const today = twToday();
+const fares = loadFares();
 
 if (dry) {
   if (!args[1]) { console.log("用法：--dry 檔案.json"); process.exit(1); }
@@ -117,9 +178,9 @@ if (dry) {
     if (!u.push?.token || u.push.on === false || u.push.on == null) continue;
     withToken++;
     const list = endingItems(u, today);
-    if (!list.length) continue;
-    would++;
-    console.log(`[dry] ${u.uid} → ${TITLE}｜${buildBody(list)}｜點開 ${LINK}`);
+    if (list.length) { would++; console.log(`[dry] ${u.uid} → ${TITLE}｜${buildBody(list)}｜點開 ${LINK}`); }
+    const hits = fareHits(u, fares, today);
+    if (hits.length) { would++; console.log(`[dry] ${u.uid} → ${FARE_TITLE}｜${fareBody(hits)}｜點開 ${FARE_LINK}`); }
   }
   console.log(`[dry] 今天(台灣) ${today}；使用者 ${users.length}、有 token 且開啟 ${withToken}、會送出 ${would}`);
   process.exit(0);
@@ -144,13 +205,22 @@ for (const u of users) {
   try {
     if (!u.push?.token || u.push.on !== true) continue;
     withToken++;
+    const jobs = [];
     const list = endingItems(u, today);
-    if (!list.length) continue;
-    const res = await sendFcm(pid, at, u.push.token, buildBody(list));
-    if (res.ok) { sent++; continue; }
-    failed++;
-    console.log(`使用者 ${u.uid} 送出失敗 HTTP ${res.status}${res.dead ? "（token 失效，關閉推播）" : ""}`);
-    if (res.dead) await disablePush(pid, at, u.uid);
+    if (list.length) jobs.push({ body: buildBody(list), title: TITLE, link: LINK });
+    const hits = fareHits(u, fares, today);
+    if (hits.length) jobs.push({ body: fareBody(hits), title: FARE_TITLE, link: FARE_LINK, hits });
+    for (const j of jobs) {
+      const res = await sendFcm(pid, at, u.push.token, j.body, j.title, j.link);
+      if (res.ok) {
+        sent++;
+        if (j.hits) await saveFareSent(pid, at, u.uid, u.fareSent, j.hits, today);
+        continue;
+      }
+      failed++;
+      console.log(`使用者 ${u.uid} 送出失敗 HTTP ${res.status}${res.dead ? "（token 失效，關閉推播）" : ""}`);
+      if (res.dead) { await disablePush(pid, at, u.uid); break; }
+    }
   } catch (e) { failed++; console.log(`使用者 ${u.uid} 例外：${e.message}`); }
 }
 console.log(`推播完成：使用者 ${users.length}、有 token 且開啟 ${withToken}、送出 ${sent}、失敗 ${failed}`);
