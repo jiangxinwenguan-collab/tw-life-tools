@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07 11:37",
+ "updated": "2026-12-08 11:11",
  "origin": "TPE",
  "note": "Aviasales 搜尋快取的歷史最低來回價（約 2–7 天內），非即時報價；幣別 TWD。實際價格以訂票網站為準。",
  "routes": [
   {
    "dest": "TYO",
    "city": "東京",
-   "price": 6430,
+   "price": 6428,
    "airline": "SL",
    "depart": "2027-04-22",
    "ret": "2027-04-27"
@@ -14,7 +14,7 @@
   {
    "dest": "OSA",
    "city": "大阪",
-   "price": 6859,
+   "price": 6857,
    "airline": "AK",
    "depart": "2026-12-27",
    "ret": "2027-01-06"
@@ -22,15 +22,15 @@
   {
    "dest": "FUK",
    "city": "福岡",
-   "price": 6504,
-   "airline": "IT",
-   "depart": "2026-12-28",
-   "ret": "2027-01-07"
+   "price": 6933,
+   "airline": "AK",
+   "depart": "2027-01-12",
+   "ret": "2027-01-14"
   },
   {
    "dest": "OKA",
    "city": "沖繩",
-   "price": 4452,
+   "price": 4451,
    "airline": "IT",
    "depart": "2027-01-05",
    "ret": "2027-01-09"
@@ -70,7 +70,7 @@
   {
    "dest": "BKK",
    "city": "曼谷",
-   "price": 5507,
+   "price": 5505,
    "airline": "FD",
    "depart": "2027-09-13",
    "ret": "2027-09-18"
