@@ -3,6 +3,7 @@
    2026-12：參考 Wanderlog／Funliday／Google 清單／Yaay 補功能（文件/細節/行程App功能研究-2026-12.md）。 */
 (function () {
   "use strict";
+  const F = window.jdxsFilter;   // 分類、營業時間、篩選：wanted-filter.js
   const $ = s => document.querySelector(s);
   const LS = "jdxs_wanted_v1";
   const TAGS = { food: "美食", spot: "景點", shop: "店家", other: "其他" };
@@ -97,6 +98,7 @@
   }
   $("#w-groups").addEventListener("change", () => {
     groupSel = document.querySelector('input[name="wgroup"]:checked').value;
+    limit = PAGE;
     render();
   });
   $("#w-plan").addEventListener("click", () => { planMode = !planMode; render(); });
@@ -105,7 +107,7 @@
   const planSibs = d => {
     const f = filterSel();
     return store.items
-      .filter(x => x.list === groupSel && (x.day || 0) === d && (f === "all" || x.status === f))
+      .filter(x => x.list === groupSel && (x.day || 0) === d && (f === "all" || x.status === f) && (d > 0 || F.match(x)))
       .sort((a, b) => (a.ord ?? a.created) - (b.ord ?? b.created));
   };
   // 兩站之間：直線距離＋估時（路線係數 1.3；步行 4.5 km/h、市區開車 30 km/h。只是估，不是導航）
@@ -127,8 +129,8 @@
       const arr = planSibs(d);
       const col = d ? DAY_COLOR[(d - 1) % DAY_COLOR.length] : "";
       const sub = arr.reduce((s, x) => s + (Number(x.cost) || 0), 0);
-      return `<li class="plan-day">${d ? `<span class="plan-no" style="background:${col}">${d}</span>第 ${d} 天` : "還沒排天的"}${sub ? `<small class="tagchip">${nt(sub)}</small>` : ""}</li>` +
-        (arr.length ? arr.map((it, i) => `${d && i ? legHtml(arr[i - 1], it) : ""}
+      return `<li class="plan-day">${d ? `<span class="plan-no" style="background:${col}">${d}</span>第 ${d} 天` : "還沒排天的" + (arr.length > PAGE ? "（" + arr.length + " 筆，先列 " + PAGE + " 筆，用篩選縮小）" : "")}${sub ? `<small class="tagchip">${nt(sub)}</small>` : ""}</li>` +
+        (arr.length ? (d ? arr : arr.slice(0, PAGE)).map((it, i) => `${d && i ? legHtml(arr[i - 1], it) : ""}
         <li class="todo-item" data-id="${it.id}">
           <span class="plan-no"${d ? ` style="background:${col}"` : ""}>${d ? i + 1 : "–"}</span>
           <span class="plan-name">${esc(it.name)}${it.lat == null ? `<small class="tagchip">沒標位置</small>` : ""}</span>
@@ -186,40 +188,102 @@
   // ── 清單畫面 ──
   function filterSel() { return document.querySelector('input[name="wfilter"]:checked').value; }
   function gmapsUrl(it) {
-    return it.lat != null
+    if (it.g && /^\d+$/.test(it.g)) return "https://www.google.com/maps?cid=" + it.g;   // 直接開到那家店
+    return it.lat != null && !it.ad
       ? "https://www.google.com/maps/search/?api=1&query=" + it.lat + "," + it.lon
-      : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.name);
+      : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.name + (it.ad ? " " + it.ad : ""));
   }
   let editId = null;   // 展開備註編輯的那一筆
+  const PAGE = 40;
+  let limit = PAGE;    // 清單先列幾筆
+  // 這家今天的營業時間；資料多半是查來的或自己填的，不保證最新
+  function hoursHtml(it) {
+    const t = F.today(it);
+    if (!t) return "";
+    if (t === "休") return "今天公休";
+    const o = F.openNow(it);
+    return `<span class="wf-hr${o ? " is-open" : ""}">${o ? "營業中" : o === false ? "現在沒開" : ""}</span> 今天 ${esc(t)}`;
+  }
+  function editorHtml(it) {
+    const opt = (list, v, empty) => `<option value="">${empty}</option>` + [...new Set([...list, v].filter(Boolean))].map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("");
+    const ty = it.ty || [];
+    const co = it.co || (it.ci ? "台灣" : "");
+    const dis = [...new Set(store.items.filter(x => x.ci && x.ci === it.ci && x.di).map(x => x.di))];
+    return `<div class="todo-editor">
+      <div class="todo-editor__row">
+        <label>類型<select data-f="ty0">${opt(F.TYPES, ty[0], "沒填")}</select></label>
+        <label>第二個類型<select data-f="ty1">${opt(F.TYPES, ty[1], "沒有")}</select></label>
+      </div>
+      <div class="todo-editor__row">
+        <label>國家<input type="text" data-f="co" maxlength="20" value="${esc(co)}" placeholder="例：台灣、日本"></label>
+        <label>縣市${!co || co === "台灣" ? `<select data-f="ci">${opt(F.CITIES, it.ci, "沒填")}</select>` : `<input type="text" data-f="ci" maxlength="20" value="${esc(it.ci || "")}" placeholder="例：東京都">`}</label>
+        <label>分區<input type="text" data-f="di" maxlength="20" value="${esc(it.di || "")}" list="w-dis" placeholder="例：中西區"></label>
+        <datalist id="w-dis">${dis.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+      </div>
+      <label>營業時間<textarea data-f="hr" rows="3" maxlength="600" placeholder="例：11:00-14:00,17:00-21:00 週二公休">${esc((it.hr || "").replace(/;/g, "\n"))}</textarea></label>
+      <p class="result-note" data-hr-note role="status">Google 地圖上的營業時間整段複製，貼上就會自己整理。</p>
+      <label>備註<textarea data-f="note" rows="3" maxlength="200" placeholder="自己的筆記、分享來的文案">${esc(it.note || "")}</textarea></label>
+      ${it.status === "been" ? `<label>評分<select data-f="stars"><option value="">無</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}"${it.stars === n ? " selected" : ""}>${"★".repeat(n)}</option>`).join("")}</select></label>` : ""}
+      ${it.ad ? `<p class="result-note">${esc(it.ad)}</p>` : ""}
+      <div class="calbar" style="margin:0">
+        <button type="button" class="linkchip" data-place>${it.lat == null ? "標位置" : "改位置"}</button>
+        <button type="button" class="linkchip" data-group>換清單</button>
+      </div></div>`;
+  }
+  function itemHtml(it, near) {
+    const tag = s => `<small class="tagchip">${esc(s)}</small>`;
+    const types = it.ty && it.ty.length ? it.ty : [TAGS[it.tag] || "其他"];
+    const hr = hoursHtml(it);
+    return `
+      <li class="todo-item${it.status === "been" ? " is-done" : ""}" data-id="${esc(it.id)}">
+        <label><input type="checkbox" ${it.status === "been" ? "checked" : ""} aria-label="去過了">
+          <span>${esc(it.name)}${types.map(tag).join("")}${F.place(it) ? tag(F.place(it)) : ""}${it.shut ? `<small class="tagchip tagchip--due">${esc(it.shut)}</small>` : ""}${it.list && groupSel === "all" ? tag(it.list) : ""}${it.url ? tag(hostOf(it.url)) : ""}${it.status === "been" && it.stars ? tag("★".repeat(it.stars)) : ""}${near && it.lat != null ? tag("距你 " + fmtKm(distKm(mePos, [it.lat, it.lon]))) : ""}</span></label>
+        ${it.url ? `<a class="linkchip" href="${safeUrl(it.url)}" style="font-size:var(--text-xs)">原文</a>` : ""}
+        <a class="linkchip" href="${gmapsUrl(it)}" style="font-size:var(--text-xs)">Google 地圖</a>
+        <button type="button" class="todo-edit${editId === it.id ? " is-on" : ""}" data-note aria-label="編輯 ${esc(it.name)}" aria-expanded="${editId === it.id}">✎</button>
+        ${it.lat == null ? `<button type="button" class="todo-edit" data-place aria-label="標位置">標位置</button>` : ""}
+        <button type="button" class="todo-del" aria-label="刪除 ${esc(it.name)}">✕</button>
+        ${hr && editId !== it.id ? `<p class="w-note">${hr}</p>` : ""}
+        ${it.note && editId !== it.id ? `<p class="w-note">${esc(it.note)}</p>` : ""}
+        ${editId === it.id ? editorHtml(it) : ""}
+      </li>`;
+  }
   function render() {
     renderGroupSelect(); renderGroupChips();
     const f = filterSel();
-    let shown = store.items.filter(it =>
+    const pool = store.items.filter(it =>
       (f === "all" || it.status === f) && (groupSel === "all" || it.list === groupSel));
+    const planning = planMode && groupSel !== "all";
+    let shown = pool.filter(it => F.match(it) || (planning && it.day > 0));
+    F.draw(pool);
+    const by = $("#w-sort").value;
+    if (by) shown = F.sort(shown, by);
     const near = $("#w-near").checked && mePos;
     if (near) shown = [...shown].sort((a, b) =>
       (a.lat == null ? 1e9 : distKm(mePos, [a.lat, a.lon])) - (b.lat == null ? 1e9 : distKm(mePos, [b.lat, b.lon])));
     lastShown = shown;
     const want = store.items.filter(i => i.status === "want").length;
     $("#w-count").textContent = "想去 " + want + "，去過 " + (store.items.length - want);
-    if (planMode && groupSel !== "all") { renderPlan(shown); renderMarkers(); return; }
-    $("#w-list").innerHTML = shown.length ? shown.map(it => `
-      <li class="todo-item${it.status === "been" ? " is-done" : ""}" data-id="${it.id}">
-        <label><input type="checkbox" ${it.status === "been" ? "checked" : ""} aria-label="去過了">
-          <span>${esc(it.name)}<small class="tagchip">${TAGS[it.tag] || "其他"}</small>${it.list ? `<small class="tagchip">${esc(it.list)}</small>` : ""}${it.url ? `<small class="tagchip">${esc(hostOf(it.url))}</small>` : ""}${it.status === "been" && it.stars ? `<small class="tagchip">${"★".repeat(it.stars)}</small>` : ""}${near && it.lat != null ? `<small class="tagchip">距你 ${fmtKm(distKm(mePos, [it.lat, it.lon]))}</small>` : (it.lat != null ? `<small class="tagchip">已標位置</small>` : "")}</span></label>
-        ${it.url ? `<a class="linkchip" href="${safeUrl(it.url)}" style="font-size:var(--text-xs)">原文</a>` : ""}
-        <a class="linkchip" href="${gmapsUrl(it)}" style="font-size:var(--text-xs)">Google 地圖</a>
-        <button type="button" class="todo-edit${editId === it.id ? " is-on" : ""}" data-note aria-label="備註" aria-expanded="${editId === it.id}">✎</button>
-        <button type="button" class="todo-edit" data-place aria-label="標位置">標位置</button>
-        <button type="button" class="todo-edit" data-group aria-label="歸入清單">清單</button>
-        <button type="button" class="todo-del" aria-label="刪除">✕</button>
-        ${it.note && editId !== it.id ? `<p class="w-note">${esc(it.note)}</p>` : ""}
-        ${editId === it.id ? `<div class="todo-editor"><label>備註<textarea data-f="note" rows="3" maxlength="200" placeholder="自己的筆記、分享來的文案">${esc(it.note || "")}</textarea></label>${it.status === "been" ? `<label>評分<select data-f="stars"><option value="">無</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}"${it.stars === n ? " selected" : ""}>${"★".repeat(n)}</option>`).join("")}</select></label>` : ""}</div>` : ""}
-      </li>`).join("")
-      : `<li class="result-note" style="padding:var(--space-2xs) 0">${f === "been" ? "還沒有打勾去過的。" : "清單是空的，上面貼個連結或打個名字加一筆。"}</li>`;
+    const gone = pool.filter(it => it.shut === "永久歇業" && !shown.includes(it)).length;
+    $("#w-shown").textContent = pool.length ? "符合 " + shown.length + " 筆" + (gone && !F.count() ? "，另有 " + gone + " 家永久歇業沒列出" : "") : "";
+    $("#w-more").hidden = planning || shown.length <= limit;
+    $("#w-more").textContent = "再看 " + Math.min(PAGE, shown.length - limit) + " 筆（還有 " + (shown.length - limit) + " 筆）";
+    if (planning) { renderPlan(shown); renderMarkers(); return; }
+    let head = null;
+    $("#w-list").innerHTML = shown.length ? shown.slice(0, limit).map(it => {
+      const g = by && !near ? F.groupOf(it, by) : null;
+      const h = g !== head ? `<li class="plan-day">${esc(g)}<small class="tagchip">${shown.filter(x => F.groupOf(x, by) === g).length}</small></li>` : "";
+      head = g;
+      return h + itemHtml(it, near);
+    }).join("")
+      : `<li class="result-note" style="padding:var(--space-2xs) 0">${F.count() ? "沒有符合的，拿掉一個條件試試。" : f === "been" ? "還沒有打勾去過的。" : "清單是空的，上面貼個連結或打個名字加一筆。"}</li>`;
     renderMarkers();
   }
-  $("#w-filter").addEventListener("change", render);
+  const fresh = () => { limit = PAGE; render(); };
+  $("#w-filter").addEventListener("change", fresh);
+  $("#w-sort").addEventListener("change", fresh);
+  $("#w-more").addEventListener("click", () => { limit += PAGE; render(); });
+  F.mount($("#w-facets"), changed => changed ? fresh() : render());
   $("#w-list").addEventListener("click", e => {
     const li = e.target.closest(".todo-item");
     if (!li) return;
@@ -269,6 +333,17 @@
     const it = li && store.items.find(x => String(x.id) === li.dataset.id);
     if (!it) return;
     if (f === "note") it.note = e.target.value.trim();
+    if (f === "ty0" || f === "ty1") it.ty = [...new Set([...li.querySelectorAll('[data-f^="ty"]')].map(x => x.value).filter(Boolean))];
+    if (f === "co" || f === "ci" || f === "di") {
+      it[f] = e.target.value.trim().replace(/臺/g, "台");
+      if (f === "ci" && it.ci && !it.co) it.co = "台灣";
+      if (f === "ci") it.di = "";   // 換縣市，原本的分區就不對了
+    }
+    if (f === "hr") {
+      const t = e.target.value.trim(), n = F.normal(t);
+      if (t && !n) { li.querySelector("[data-hr-note]").textContent = "看不懂這段時間，沒有存。寫成「11:00-21:00 週二公休」這樣就可以。"; return; }
+      it.hr = n;
+    }
     if (f === "stars") it.stars = Number(e.target.value) || 0;
     if (f === "cost") it.cost = Math.max(0, Number(e.target.value) || 0);
     if (f === "day") { it.day = Number(e.target.value) || 0; it.ord = 1e15; }   // 換天先排到那天最後
@@ -309,10 +384,28 @@
   $("#w-csv").addEventListener("click", () => {
     const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
     dl("精打細算-待去清單-" + today() + ".csv",
-      "﻿名稱,分類,清單,狀態,評分,備註,連結,緯度,經度\n" +
-      store.items.map(i => [i.name, TAGS[i.tag] || "其他", i.list || "", i.status === "been" ? "去過" : "想去", i.stars || "", i.note || "", i.url || "", i.lat == null ? "" : i.lat, i.lon == null ? "" : i.lon].map(q).join(",")).join("\n"),
+      "﻿名稱,分類,清單,狀態,評分,備註,連結,緯度,經度,類型,國家,縣市,分區,地址,營業時間,歇業\n" +
+      store.items.map(i => [i.name, TAGS[i.tag] || "其他", i.list || "", i.status === "been" ? "去過" : "想去", i.stars || "", i.note || "", i.url || "", i.lat == null ? "" : i.lat, i.lon == null ? "" : i.lon,
+        (i.ty || []).join("、"), i.co || "", i.ci || "", i.di || "", i.ad || "", i.hr || "", i.shut || ""].map(q).join(",")).join("\n"),
       "text/csv");
   });
+  // 地點清單（從 Google 地圖整理來的）：加進來，不取代；已經有的只補空欄位，打勾、備註、行程都不動
+  function importPlaces(d, items) {
+    const list = String(d.list || "匯入的").slice(0, 20);
+    const ok = items.filter(x => x && x.name);
+    const same = x => store.items.find(y => x.g && y.g ? y.g === x.g : y.list === list && y.name === x.name);
+    const fresh = ok.filter(x => !same(x));
+    if (!confirm("把 " + fresh.length + " 筆加進「" + list + "」？" + (ok.length > fresh.length ? "另外 " + (ok.length - fresh.length) + " 筆已經有了，只補上缺的資料。" : "") + "不會動到原有的。")) return;
+    for (const x of ok) {
+      const y = same(x);
+      if (!y) { store.items.push({ ...x, list }); continue; }
+      for (const k of ["ty", "co", "ci", "di", "ad", "hr", "g", "lat", "lon"]) if ((y[k] == null || y[k] === "" || (Array.isArray(y[k]) && !y[k].length)) && x[k] != null) y[k] = x[k];
+      if (x.shut) y.shut = x.shut; else delete y.shut;
+    }
+    groupSel = list; limit = PAGE;
+    save(); render();
+    $("#w-facets").scrollIntoView({ block: "start" });
+  }
   $("#w-import").addEventListener("change", e => {
     const f = e.target.files[0];
     if (!f) return;
@@ -322,6 +415,7 @@
         const d = JSON.parse(reader.result);
         const items = Array.isArray(d) ? d : d.items;
         if (!Array.isArray(items)) throw new Error("格式不對");
+        if (d.kind === "places") { importPlaces(d, items); e.target.value = ""; return; }
         if (!confirm("匯入 " + items.length + " 筆，取代現有的 " + store.items.length + " 筆？")) return;
         store.items = items.filter(x => x && x.name);
         if (d.pack && typeof d.pack === "object" && !Array.isArray(d.pack)) store.pack = d.pack;
@@ -574,6 +668,7 @@
     const items = store.items.filter(x => x.list === groupSel).map(x => ({
       n: x.name, t: x.tag, s: x.status, la: x.lat, lo: x.lon,
       d: x.day || 0, o: x.ord ?? 0, u: x.url || "", m: (x.note || "").slice(0, 80), c: Number(x.cost) || 0,
+      ...(x.ty && x.ty.length ? { y: x.ty } : {}), ...(x.ci ? { p: [x.co || "", x.ci, x.di || ""] } : {}), ...(x.hr ? { h: x.hr } : {}), ...(x.g ? { g: x.g } : {}),
     }));
     return location.origin + location.pathname + "#share=" + b64e({ l: groupSel, i: items });
   }
@@ -631,6 +726,9 @@
             day: Number(x.d) || 0, ord: Number(x.o) || 0, cost: Math.max(0, Number(x.c) || 0),
             url: /^https?:\/\//i.test(x.u) ? String(x.u).slice(0, 300) : "",
             note: String(x.m || "").slice(0, 200), created: Date.now(),
+            ty: Array.isArray(x.y) ? x.y.slice(0, 2).map(v => String(v).slice(0, 20)) : [],
+            co: Array.isArray(x.p) ? String(x.p[0] || "").slice(0, 20) : "", ci: Array.isArray(x.p) ? String(x.p[1] || "").slice(0, 20) : "", di: Array.isArray(x.p) ? String(x.p[2] || "").slice(0, 20) : "",
+            hr: F.normal(String(x.h || "").slice(0, 600)), g: /^\d+$/.test(x.g || "") ? x.g : "",
           });
         }
         groupSel = list;

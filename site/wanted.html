@@ -133,12 +133,28 @@
           <button type="submit" class="linkchip">加</button>
         </form>
       </details>
+      <div id="w-facets">
+        <details class="wf-box" hidden>
+          <summary>篩選</summary>
+          <div class="wf-body"></div>
+        </details>
+        <div class="wf-picked calbar" aria-label="已選的條件" hidden></div>
+      </div>
+      <div class="calbar" style="margin-bottom:var(--space-2xs)">
+        <span class="result-note" id="w-shown" role="status" aria-live="polite"></span>
+        <label class="wf-sort">排列 <select id="w-sort">
+          <option value="">加入順序</option>
+          <option value="place">依地區</option>
+          <option value="type">依類型</option>
+        </select></label>
+      </div>
       <ul id="w-list" class="todo-list" style="max-width:48rem"></ul>
+      <button type="button" class="linkchip" id="w-more" hidden></button>
       <div class="calbar">
         <button type="button" class="linkchip" id="w-export">匯出備份（JSON）</button>
         <button type="button" class="linkchip" id="w-kml">匯出 KML（地圖用）</button>
         <button type="button" class="linkchip" id="w-csv">匯出 CSV</button>
-        <label class="linkchip" for="w-import" style="cursor:pointer">匯入備份</label>
+        <label class="linkchip" for="w-import" style="cursor:pointer">匯入</label>
         <input type="file" id="w-import" accept=".json,application/json" hidden>
       </div>
     </section>
@@ -172,6 +188,7 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/wanted-filter.js"></script>
 <script src="js/wanted.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/wanted-sync.js"></script>

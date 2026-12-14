@@ -13,7 +13,7 @@
     try {
       const s = JSON.parse(localStorage.getItem("jdxs_wanted_v1")) || {};
       return (Array.isArray(s.items) ? s.items : [])
-        .filter(it => it.tag === "food" && it.status === "want" && it.name)
+        .filter(it => it.tag === "food" && it.status === "want" && it.name && it.shut !== "永久歇業")
         .map(it => String(it.name));
     } catch (e) { return []; }
   }
