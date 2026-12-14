@@ -221,6 +221,20 @@ public class LineTest {
     }
 
     @Test
+    public void styleTestShowsOneAtATime() {
+        for (int i = 0; i < StyleTest.COUNT; i++) {
+            StyleTest.show(c, i);
+            android.service.notification.StatusBarNotification s = only(StyleTest.TAG);
+            assertEquals(i + 1, s.getId());
+            assertEquals("樣式 " + (char) ('A' + i), s.getNotification().extras.getCharSequence(Notification.EXTRA_TITLE).toString());
+            assertNotNull("頻道要先建好才發得出去", nm.getNotificationChannel(s.getNotification().getChannelId()));
+        }
+        // 自己排版的那種要真的畫得出來
+        View v = StyleTest.build(c, 3).contentView.apply(c, null);
+        assertNotNull(v);
+    }
+
+    @Test
     public void serviceHidesOnlyLineMessages() {
         LineListener s = Robolectric.buildService(LineListener.class).create().get();
         org.robolectric.shadows.ShadowNotificationListenerService sh = Shadows.shadowOf(s);

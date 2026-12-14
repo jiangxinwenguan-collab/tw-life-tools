@@ -220,6 +220,12 @@ public final class LineActivity extends Activity {
             Toast.makeText(this, "10 秒後傳，現在關掉螢幕", Toast.LENGTH_LONG).show();
         }));
         root.addView(lock);
+        root.addView(button("試 4 種樣式", false, v -> {
+            if (!LineNotifier.canNotify(this)) { askNotify(); return; }
+            StyleTest.start(getApplicationContext());
+            Toast.makeText(this, "現在關掉螢幕，每 10 秒換一種", Toast.LENGTH_LONG).show();
+        }));
+        root.addView(note("鎖定時通知很小：記下樣式 A、B、C、D 哪一個大小正常。"));
         root.addView(toggle("鎖定時保留 LINE 原本的通知", LineStore.prefs(this).getBoolean(LineListener.PREF_KEEP_LOCKED, true),
                 LineListener.PREF_KEEP_LOCKED), full());
         root.addView(note("解鎖後自動收掉。測試通知在鎖定時看得到，就可以關掉這個，才不會跳兩則。"));
