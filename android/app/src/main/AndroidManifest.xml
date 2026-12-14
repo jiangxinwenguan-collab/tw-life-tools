@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 刻意不要 INTERNET 權限：LINE 訊息只留在手機裡。之後把網站包進來若需要網路，訊息畫面仍不可經過網頁 -->
+    <!-- 刻意不要 INTERNET 權限：LINE 訊息只留在手機裡。網站由 Chrome 開，App 自己不連網 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <queries>
@@ -36,12 +36,56 @@
         <activity
             android:name=".line.LineActivity"
             android:exported="true"
-            android:launchMode="singleTop">
+            android:label="@string/line_label"
+            android:launchMode="singleTop"
+            android:taskAffinity="tw.jdxs.life.line">
+            <!-- 網站「更多」頁的「LINE 訊息」點過來；只開畫面，不收任何資料 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="jdxs" android:host="line" />
+            </intent-filter>
+        </activity>
+
+        <!-- 網站 -->
+        <meta-data
+            android:name="asset_statements"
+            android:resource="@string/asset_statements" />
+        <activity
+            android:name=".web.WebActivity"
+            android:exported="true">
+            <meta-data
+                android:name="android.support.customtabs.trusted.DEFAULT_URL"
+                android:value="https://jiangxinwenguan-collab.github.io/tw-life-tools/index.html?src=apk" />
+            <meta-data
+                android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR"
+                android:resource="@color/paper" />
+            <meta-data
+                android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR"
+                android:resource="@color/ink" />
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter android:label="@string/share_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity>
+        <service
+            android:name=".web.PushService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.support.customtabs.trusted.TRUSTED_WEB_ACTIVITY_SERVICE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
 
         <!-- 通知上的「開 LINE」：先清掉這個對話再跳去 LINE（Android 12 起不能從廣播開畫面，所以用透明 Activity） -->
         <activity

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 長按圖示的捷徑 -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="line"
+        android:icon="@drawable/ic_chat"
+        android:shortcutShortLabel="@string/line_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="tw.jdxs.life.line.LineActivity"
+            android:targetPackage="tw.jdxs.life" />
+    </shortcut>
+</shortcuts>

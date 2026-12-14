@@ -6,6 +6,9 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if (document.prerendering) document.addEventListener("prerenderingchange", go, { once: true }); else go();
 }
 
+/* 安卓 App 開進來會帶 ?src=apk：記住，更多頁才顯示 App 專屬的「LINE 訊息」 */
+try { if (new URLSearchParams(location.search).get("src") === "apk") sessionStorage.setItem("jdxs_apk", "1"); } catch (e) { /* 存不了就不顯示 */ }
+
 /* 下拉重新整理：只在「加到主畫面」的全螢幕模式開（一般瀏覽器有自己的，不搶） */
 (function () {
   "use strict";

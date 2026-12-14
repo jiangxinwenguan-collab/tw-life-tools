@@ -2,6 +2,11 @@ plugins {
     id 'com.android.application'
 }
 
+// 簽章放在不進 git 的 私人/安卓簽章/；沒有那個資料夾時照樣能編譯測試，只是不能出正式 APK
+def signFile = rootProject.file('../私人/安卓簽章/sign.properties')
+def sign = new Properties()
+if (signFile.exists()) signFile.withInputStream { sign.load(it) }
+
 android {
     namespace 'tw.jdxs.life'
     compileSdk 36
@@ -11,7 +16,22 @@ android {
         minSdk 27
         targetSdk 36
         versionCode 1
-        versionName '0.1'
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            if (signFile.exists()) {
+                storeFile new File(signFile.parentFile, 'jdxs.p12')
+                storePassword sign.getProperty('password')
+                keyAlias 'jdxs'
+                keyPassword sign.getProperty('password')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (signFile.exists()) signingConfig signingConfigs.release
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -24,6 +44,7 @@ android {
 
 dependencies {
     implementation 'androidx.core:core:1.17.0'
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.16'
 }

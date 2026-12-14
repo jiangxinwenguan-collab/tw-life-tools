@@ -1,6 +1,6 @@
 # 安卓 App 與 LINE 通知整合
 
-使用者要的：做在精打細算裡，最後轉成 APK；**先不打包 APK，等所有新功能寫完再一次打包**（2026-12-14）。
+使用者要的：做在精打細算裡，轉成 APK 自己裝。
 
 ## 功能
 - 讀 LINE 通知 → 一個對話一則通知，展開看得到最近 8 則；兩個以上對話會多一則收合標題。
@@ -19,7 +19,7 @@
 | line/LineListener | 監聽服務，只看 `jp.naver.line.android` |
 | line/WatchApps | 認得的手錶 App 清單與相容模式判斷；加牌子改這裡＋AndroidManifest 的 queries |
 | line/LineActivity | 預覽頁、權限引導、設定 |
-| check.cmd | 編譯＋lint＋模擬測試，**不產生 APK**；畫面截圖在 `app/build/shots/` |
+| check.cmd | 編譯＋lint＋模擬測試，不產生 APK（出 APK 用 make-apk.cmd）；畫面截圖在 `app/build/shots/` |
 
 開發工具沿用 markpilot 的 `C:\Users\User\android-dev`（JDK 21＋SDK 36），不用 Android Studio。
 
@@ -37,7 +37,12 @@
 - Android 15 起系統會遮住含驗證碼的通知，這種保留原通知。
 - LINE 的通知格式沒有公開，真機沒驗過；格式不合時用預覽頁的「複製診斷資料」（不含訊息）回報。
 
-## 打包時才做
-- 網站怎麼包進 App：Google 不允許在一般 WebView 裡登入，而本站強制登入；候選是 TWA（要在網域根目錄放驗證檔，GitHub Pages 專案頁放不到根目錄）或 WebView＋原生 Google 登入（要在 Firebase 登記 App）。還沒決定。
-- 簽章金鑰要固定並備份，換了就不能直接更新、要解除安裝重裝。
-- 套件識別碼暫定 `tw.jdxs.life`，裝到手機前確認；上 Google Play 後不能改。
+## 打包（2026-12-14 打出 1.0）
+- 做法：`android/make-apk.cmd` 跑測試、lint、出正式 APK；成品另存 `私人/APK/`。每次出新版把 `app/build.gradle` 的 versionCode 加 1。
+- 網站用 Chrome 的 Trusted Web Activity 開（`web/WebActivity`，Google 官方 androidbrowserhelper 2.8.0）：登入在 Chrome 裡完成，不會被 Google 擋；App 自己仍沒有網路權限。只會開自己的網站，外面傳來的網址不採用。改網站不用重打 APK。
+- 進 LINE 訊息：網站「更多」頁（網址帶 `src=apk` 才顯示）、長按圖示、點通知。
+- 從別的 App 分享文字 →「加到待去清單」。
+- 簽章：`私人/安卓簽章/`（jdxs.p12＋sign.properties，不進 git，隨備份到 F 槽）。弄丟就不能直接更新，要解除安裝重裝。憑證 SHA-256：`07:9C:01:AF:7E:3B:DF:59:FD:AB:92:3A:2C:C9:41:E2:CE:2D:1F:AE:DA:B9:F2:18:3F:96:E9:55:72:8A:B0:94`。
+- 上方網址列：要在網域根目錄放 `/.well-known/assetlinks.json` 才會消失。專案頁放不到，要另開公開倉庫 `jiangxinwenguan-collab.github.io`；還沒開，等使用者同意。放了之後網站推播也會改用 App 名義顯示。
+- 套件識別碼 `tw.jdxs.life`：上 Google Play 後不能改。
+- 沒驗：這台電腦沒開虛擬化、跑不動模擬器，真機安裝與開啟都還沒試。
