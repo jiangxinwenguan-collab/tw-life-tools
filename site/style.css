@@ -772,7 +772,7 @@ a, button, select, textarea, input, label, summary { touch-action: manipulation;
 .wf-done:hover{color:var(--color-card)}
 #w-facets{scroll-margin-top:var(--space-lg)}
 @media (min-width: 52.01rem){ .wf-done{bottom:var(--space-sm)} }   /* 桌面沒有底部分頁列 */
-body:has(.wf-box[open]) .fab{display:none}   /* 篩選打開時讓位給「看結果」 */
+body:has(.wf-box[open]) .fab, body:has(#w-list .todo-editor) .fab{display:none}   /* 篩選打開時讓位給「看結果」 */
 @media (max-width: 40rem){
   #w-list .todo-item > label{flex:1 0 100%}
   #w-list .todo-item > .linkchip:first-of-type{margin-left:28px}

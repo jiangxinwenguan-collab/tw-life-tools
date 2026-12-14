@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   const F = window.jdxsFilter;   // 分類、營業時間、篩選：wanted-filter.js
+  const A = window.jdxsAuto;     // 自動分類：wanted-auto.js
   const $ = s => document.querySelector(s);
   const LS = "jdxs_wanted_v1";
   const TAGS = { food: "美食", spot: "景點", shop: "店家", other: "其他" };
@@ -40,6 +41,7 @@
   const sp = new URLSearchParams(location.search);
   const sharedRaw = [sp.get("url"), sp.get("text"), sp.get("title")].filter(Boolean).join(" ");
   let pendingCap = "";   // 分享帶來的文案：先存著，加入時放進備註
+  let pendingMap = null; // Google 地圖分享來的 { full 完整店名, addr 地址 }
   if (sharedRaw) {
     const um = sharedRaw.match(/https?:\/\/\S+/);
     if (um) $("#w-url").value = um[0];
@@ -50,7 +52,14 @@
     else if (pendingCap) $("#w-name").value = pendingCap.split(/[，。！!？?\n]/)[0].slice(0, 20);   // 沒標題就拿文案第一句當名字
     const note = $("#share-note");
     note.hidden = false;
-    note.textContent = pendingCap
+    if (um && A.isMaps(um[0])) {
+      pendingMap = A.fromShare(title, [sp.get("text"), sp.get("url")].filter(Boolean).join("\n"));
+      $("#w-name").value = pendingMap.name || (A.fromUrl(um[0]).name || "").slice(0, 40);
+      pendingCap = "";   // 店名和地址各有欄位，不用再塞備註
+    }
+    note.textContent = pendingMap
+      ? ($("#w-name").value ? "收到 Google 地圖的店，按「加入」就會自動分類。" : "收到 Google 地圖的連結，但裡面沒有店名。打上店名再按「加入」。")
+      : pendingCap
       ? "收到分享的連結，文案會一起存進備註。名字對不對看一下，按「加入」。"
       : "收到分享的連結，取個名字按「加入」就存起來。";
     $("#w-name").focus();
@@ -67,6 +76,10 @@
       groupsOf().map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join("") +
       `<option value="__new">＋新清單…</option>`;
     if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    if (pendingMap && !cur) {
+      const from = store.items.find(x => x.g && x.list);
+      if (from) sel.value = from.list;
+    }
   }
   $("#w-group").addEventListener("change", () => {
     if ($("#w-group").value !== "__new") return;
@@ -172,22 +185,69 @@
     if (!name) return;
     const url = $("#w-url").value.trim();
     const g = $("#w-group").value;
-    store.items.unshift({
+    const maps = A.isMaps(url), here = A.fromUrl(url);
+    if (!maps) pendingMap = null;   // 連結被換掉了，分享來的地址就不算數
+    const dup = store.items.find(x => (url && x.url === url) || (here.g && x.g === here.g) || (maps && x.name === name));
+    if (dup && !confirm("清單裡已經有「" + dup.name + "」，還要再加一筆？")) return;
+    const it = {
       id: Date.now() + "" + Math.floor(Math.random() * 1000),
       name, url: /^https?:\/\//i.test(url) ? url : "",
       tag: $("#w-tag").value, note: pendingCap, status: "want",
       list: g === "__new" ? "" : g,
-      lat: null, lon: null, created: Date.now(),
-    });
-    pendingCap = "";
+      lat: here.lat == null ? null : here.lat, lon: here.lon == null ? null : here.lon, created: Date.now(),
+    };
+    if (here.g) it.g = here.g;
+    if (it.tag === "food") it.ty = A.types((pendingMap && pendingMap.full) || here.name || name);
+    if (pendingMap && pendingMap.addr) { it.ad = pendingMap.addr; Object.assign(it, A.region(it.ad)); }
+    store.items.unshift(it);
+    pendingCap = ""; pendingMap = null;
     $("#w-name").value = ""; $("#w-url").value = "";
     $("#share-note").hidden = true;
     save(); render();
+    if (maps) { tellAuto(it.id, true); fillFromOsm(it.id); }
   });
+  // 自動填了什麼、還缺什麼，說清楚，旁邊就能改
+  function tellAuto(id, busy, byName) {
+    const it = store.items.find(x => x.id === id);
+    if (!it) return;
+    const got = [...(it.ty || []), F.place(it) || it.co].filter(Boolean), miss = [it.tag === "food" && !(it.ty || []).length && "類型", !it.ci && "地區"].filter(Boolean);
+    const note = $("#share-note");
+    note.hidden = false;
+    note.innerHTML = `加入了「${esc(it.name)}」${got.length ? "，自動填：" + esc(got.join("、")) : ""}。` +
+      (busy ? "正在查地區…" : (byName ? "地區是用店名查的，有分店的話確認一下。" : "") + (miss.length ? esc(miss.join("和") + "查不到，要自己選。") : "")) +
+      (busy ? "" : ` <button type="button" class="linkchip" data-fix="${esc(id)}">${miss.length ? "去選" : "不對，改一下"}</button>`);
+  }
+  $("#share-note").addEventListener("click", e => {
+    const b = e.target.closest("[data-fix]");
+    if (!b) return;
+    F.clear();
+    document.querySelector('input[name="wfilter"][value="all"]').checked = true;
+    $("#w-sort").value = "";
+    groupSel = "all"; planMode = false; editId = b.dataset.fix; limit = Math.max(PAGE, store.items.findIndex(x => x.id === editId) + 1);
+    render();
+    const li = [...document.querySelectorAll("#w-list .todo-item")].find(x => x.dataset.id === editId);
+    if (li) li.scrollIntoView({ block: "start" });
+  });
+  async function fillFromOsm(id) {
+    const find = () => store.items.find(x => x.id === id);   // 等的時候清單可能被共編或同步換過，用代號重找
+    let o = null;
+    try { o = await A.lookup(find()); } catch (e) { /* 查不到就留給使用者自己選 */ }
+    const it = find();
+    if (!it) return;
+    const byName = !!o && !it.ci && it.lat == null;
+    if (o) {
+      for (const k of ["co", "ci", "di", "hr"]) if (!it[k] && o[k]) it[k] = o[k];
+      if (it.lat == null && o.lat != null) { it.lat = Math.round(o.lat * 1e6) / 1e6; it.lon = Math.round(o.lon * 1e6) / 1e6; }
+      if (it.tag === "food" && !(it.ty || []).length && o.ty) it.ty = o.ty;
+      save(); render();
+    }
+    tellAuto(id, false, byName);
+  }
 
   // ── 清單畫面 ──
   function filterSel() { return document.querySelector('input[name="wfilter"]:checked').value; }
   function gmapsUrl(it) {
+    if (A.isMaps(it.url)) return it.url;
     if (it.g && /^\d+$/.test(it.g)) return "https://www.google.com/maps?cid=" + it.g;   // 直接開到那家店
     return it.lat != null && !it.ad
       ? "https://www.google.com/maps/search/?api=1&query=" + it.lat + "," + it.lon
@@ -237,9 +297,9 @@
     return `
       <li class="todo-item${it.status === "been" ? " is-done" : ""}" data-id="${esc(it.id)}">
         <label><input type="checkbox" ${it.status === "been" ? "checked" : ""} aria-label="去過了">
-          <span>${esc(it.name)}${types.map(tag).join("")}${F.place(it) ? tag(F.place(it)) : ""}${it.shut ? `<small class="tagchip tagchip--due">${esc(it.shut)}</small>` : ""}${it.list && groupSel === "all" ? tag(it.list) : ""}${it.url ? tag(hostOf(it.url)) : ""}${it.status === "been" && it.stars ? tag("★".repeat(it.stars)) : ""}${near && it.lat != null ? tag("距你 " + fmtKm(distKm(mePos, [it.lat, it.lon]))) : ""}</span></label>
-        ${it.url ? `<a class="linkchip" href="${safeUrl(it.url)}" style="font-size:var(--text-xs)">原文</a>` : ""}
-        <a class="linkchip" href="${gmapsUrl(it)}" style="font-size:var(--text-xs)">Google 地圖</a>
+          <span>${esc(it.name)}${types.map(tag).join("")}${F.place(it) ? tag(F.place(it)) : ""}${it.shut ? `<small class="tagchip tagchip--due">${esc(it.shut)}</small>` : ""}${it.list && groupSel === "all" ? tag(it.list) : ""}${it.url && !A.isMaps(it.url) ? tag(hostOf(it.url)) : ""}${it.status === "been" && it.stars ? tag("★".repeat(it.stars)) : ""}${near && it.lat != null ? tag("距你 " + fmtKm(distKm(mePos, [it.lat, it.lon]))) : ""}</span></label>
+        ${it.url && !A.isMaps(it.url) ? `<a class="linkchip" href="${safeUrl(it.url)}" style="font-size:var(--text-xs)">原文</a>` : ""}
+        <a class="linkchip" href="${esc(gmapsUrl(it))}" style="font-size:var(--text-xs)">Google 地圖</a>
         <button type="button" class="todo-edit${editId === it.id ? " is-on" : ""}" data-note aria-label="編輯 ${esc(it.name)}" aria-expanded="${editId === it.id}">✎</button>
         ${it.lat == null ? `<button type="button" class="todo-edit" data-place aria-label="標位置">標位置</button>` : ""}
         <button type="button" class="todo-del" aria-label="刪除 ${esc(it.name)}">✕</button>

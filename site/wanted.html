@@ -49,7 +49,7 @@
     <h1>待去清單</h1>
     <p class="lead">脆、IG 看到想去的店？把<mark>連結存進來</mark>、標在地圖上，出門前看一眼附近有哪些想去的。清單只存在這台裝置。</p>
 
-    <p class="result-note" id="share-note" hidden style="color:var(--color-ink);background:color-mix(in oklab, var(--color-mint) 45%, transparent);border-radius:var(--radius-input);padding:var(--space-xs) var(--space-sm)"></p>
+    <p class="result-note" id="share-note" role="status" aria-live="polite" hidden style="color:var(--color-ink);background:color-mix(in oklab, var(--color-mint) 45%, transparent);border-radius:var(--radius-input);padding:var(--space-xs) var(--space-sm)"></p>
 
     <form id="w-form" class="todo-form" aria-label="新增待去" style="max-width:48rem">
       <input type="url" id="w-url" placeholder="貼上連結（IG、脆、網頁，可不填）" autocomplete="off" aria-label="連結" style="flex:1 1 14rem">
@@ -62,7 +62,7 @@
       </select>
       <select id="w-group" aria-label="清單"></select>
       <button type="submit" class="linkchip">加入</button>
-      <p class="result-note" style="flex:1 0 100%;margin:0">Android 裝了主畫面 App 後，在 IG／脆按「分享」選「精打細算」可直接丟進來；iPhone 用複製連結再回來貼。</p>
+      <p class="result-note" style="flex:1 0 100%;margin:0">Android 裝了主畫面 App 後，在 IG／脆按「分享」選「精打細算」可直接丟進來；iPhone 用複製連結再回來貼。Google 地圖的店會自動填類型和地區。</p>
     </form>
 
     <div class="calbar" style="margin-top:var(--space-2xs)">
@@ -183,12 +183,13 @@
 
 <footer>
   <div class="wrap">
-    <p>清單只存在這台裝置的瀏覽器裡，請用「匯出備份」保存。連結內容（圖片、文字）屬原平台，這裡只存你自己寫的名稱與備註。開了「旅伴共編」的清單會存在站主的 Firebase（Google 的雲端服務），房間裡的成員都看得到。地圖資料 © OpenStreetMap 貢獻者。</p>
+    <p>清單只存在這台裝置的瀏覽器裡，請用「匯出備份」保存。連結內容（圖片、文字）屬原平台，這裡只存你自己寫的名稱與備註。開了「旅伴共編」的清單會存在站主的 Firebase（Google 的雲端服務），房間裡的成員都看得到。從 Google 地圖加店時，會拿店名或位置去 OpenStreetMap 查地區。地圖資料 © OpenStreetMap 貢獻者。</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/wanted-filter.js"></script>
+<script src="js/wanted-auto.js"></script>
 <script src="js/wanted.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/wanted-sync.js"></script>
