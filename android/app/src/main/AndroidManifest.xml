@@ -87,6 +87,22 @@
             </intent-filter>
         </service>
 
+        <!-- 函式庫要用的畫面，一個都不能少：androidbrowserhelper 2.8.0 每次開啟都會切換 ManageDataLauncherActivity，沒宣告會直接當掉 -->
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
+            android:excludeFromRecents="true"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL"
+                android:value="https://jiangxinwenguan-collab.github.io/tw-life-tools/index.html" />
+        </activity>
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.FocusActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity"
+            android:exported="false" />
+
         <!-- 通知上的「開 LINE」：先清掉這個對話再跳去 LINE（Android 12 起不能從廣播開畫面，所以用透明 Activity） -->
         <activity
             android:name=".line.OpenLineActivity"

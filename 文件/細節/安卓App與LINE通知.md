@@ -39,6 +39,7 @@
 
 ## 打包（2026-12-14 打出 1.0）
 - 做法：`android/make-apk.cmd` 跑測試、lint、出正式 APK；成品另存 `私人/APK/`。每次出新版把 `app/build.gradle` 的 versionCode 加 1。
+- 1.0 在真機一開就當：androidbrowserhelper 2.8.0 每次開啟都會切換 ManageDataLauncherActivity，App 沒宣告就當掉（官方 PR 651 已修，2026-12-15 查還沒發新版）。1.0.1 起在 AndroidManifest 宣告函式庫要用的三個畫面，並關掉會故意當掉的 QualityEnforcer。模擬環境測不出這種當機，`WebTest` 改查有沒有宣告；升級函式庫前先對官方 demo 的 AndroidManifest。
 - 網站用 Chrome 的 Trusted Web Activity 開（`web/WebActivity`，Google 官方 androidbrowserhelper 2.8.0）：登入在 Chrome 裡完成，不會被 Google 擋；App 自己仍沒有網路權限。只會開自己的網站，外面傳來的網址不採用。改網站不用重打 APK。
 - 進 LINE 訊息：網站「更多」頁（網址帶 `src=apk` 才顯示）、長按圖示、點通知。
 - 從別的 App 分享文字 →「加到待去清單」。

@@ -78,4 +78,14 @@ public class WebTest {
         assertEquals("jiangxinwenguan-collab.github.io", WebActivity.urlFor(new Intent(Intent.ACTION_VIEW, Uri.parse("https://evil.example/"))).getHost());
         assertEquals(WebActivity.SITE + "index.html?src=apk", WebActivity.urlFor(new Intent().putExtra("page", "../../x")).toString());
     }
+
+    /** 真的手機：函式庫每次開啟都會去切換 ManageDataLauncherActivity，沒宣告就當掉（1.0 打不開的原因）；模擬環境不會當，所以直接查有沒有宣告。 */
+    @Test
+    public void 函式庫要用的畫面都有宣告() throws Exception {
+        Application app = RuntimeEnvironment.getApplication();
+        for (String name : new String[]{"ManageDataLauncherActivity", "FocusActivity", "NotificationPermissionRequestActivity"}) {
+            app.getPackageManager().getActivityInfo(
+                    new ComponentName(app, "com.google.androidbrowserhelper.trusted." + name), 0);
+        }
+    }
 }
