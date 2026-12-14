@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 顏色照網站 manifest 的紙色與墨色 -->
+    <color name="paper">#F7F4EA</color>
+    <color name="card">#FFFDF7</color>
+    <color name="line">#DDD7C4</color>
+    <color name="ink">#242634</color>
+    <color name="muted">#5E6070</color>
+    <color name="accent">#F3D21F</color>
+
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorAccent">@color/ink</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/ink</item>
+    </style>
+</resources>
