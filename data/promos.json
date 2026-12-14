@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13 13:45",
+ "fetched_at": "2026-12-14 14:45",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -116,17 +116,17 @@
     {
      "title": "華航增班 紐澳全開",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261116_oceania",
-     "deadline": "2027-03-05"
+     "deadline": "2027-08-31"
     },
     {
      "title": "漫旅假期-把時間留給喜歡的風景",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261113_vacation",
-     "deadline": "2027-05-22"
+     "deadline": "2027-03-11"
     },
     {
      "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261110_night_flight",
-     "deadline": "2027-02-24"
+     "deadline": "2027-07-12"
     },
     {
      "title": "華航旅客 獨享三井向日葵渡輪7折優惠",
@@ -141,7 +141,7 @@
     {
      "title": "華航攜手加拿大育空北方航空",
      "url": "https://flights.china-airlines.com/zh-tw/se_20250829_cix4n",
-     "deadline": "2027-02-10"
+     "deadline": "2027-02-25"
     },
     {
      "title": "中華航空 × INNN接送服務",
@@ -159,12 +159,12 @@
     {
      "title": "高雄-大阪增班，每週10班，不出國太可惜！",
      "url": "https://flights.china-airlines.com/zh-tw/20231006_khh_kix",
-     "deadline": "2027-02-24"
+     "deadline": "2027-02-26"
     },
     {
      "title": "飛熊厲害 華航帶您探索熊本魅力",
      "url": "https://flights.china-airlines.com/zh-tw/20230619_tpe_kmj",
-     "deadline": "2027-05-29"
+     "deadline": "2027-08-15"
     },
     {
      "title": "歐洲任你行",
@@ -181,10 +181,6 @@
     {
      "title": "雙12年末限時購：預訂香港及東北亞機票，輸入優惠編號最高現折TWD600*。立即出發！ * 香港優惠限萬事達卡持卡人專屬，須受細則及條款限",
      "url": "https://flights.cathaypacific.com/zh_TW/offers/double-12-offer.html"
-    },
-    {
-     "title": "秋冬出遊限時價：預訂香港、東北亞、中國及東南亞精選航點，享限時優惠票價 TWD8,316 起*。把握秋冬優惠，即刻啟程！",
-     "url": "https://flights.cathaypacific.com/zh_TW/offers/short-term-flight-offer.html"
     }
    ]
   },
