@@ -159,6 +159,67 @@ public class LineTest {
         assertFalse(LineListener.shouldHide(c));
     }
 
+    private void install(String pkg) {
+        android.content.pm.PackageInfo i = new android.content.pm.PackageInfo();
+        i.packageName = pkg;
+        Shadows.shadowOf(c.getPackageManager()).installPackage(i);
+    }
+
+    private android.service.notification.StatusBarNotification only(String conv) {
+        android.service.notification.StatusBarNotification hit = null;
+        for (android.service.notification.StatusBarNotification s : nm.getActiveNotifications()) {
+            if (!conv.equals(s.getTag())) continue;
+            assertNull("同一個對話只能有一則", hit);
+            hit = s;
+        }
+        return hit;
+    }
+
+    @Test
+    public void xiaomiWatchTurnsOnCompatMode() {
+        assertFalse(WatchApps.compat(c));
+        install("com.google.android.wearable.app");
+        assertFalse("Wear OS 用標準模式", WatchApps.compat(c));
+        install("com.xiaomi.wearable");
+        assertTrue(WatchApps.compat(c));
+        LineStore.prefs(c).edit().putBoolean(WatchApps.PREF_COMPAT, false).commit();
+        assertFalse("使用者自己選的優先", WatchApps.compat(c));
+    }
+
+    @Test
+    public void compatModeRepostsEachMessageAsNew() {
+        install("com.xiaomi.wearable");
+        LineListener.handle(c, plain("小明", "第一句", now - 3000), now);
+        android.service.notification.StatusBarNotification a = only("n:小明");
+        LineListener.handle(c, plain("小明", "第二句", now - 2000), now);
+        android.service.notification.StatusBarNotification b = only("n:小明");
+        assertTrue("換新編號，手錶才當成新通知", a.getId() != b.getId());
+
+        // 阿姨的訊息比較舊但比較晚到，時間仍要比上一則新，不然手錶軟體會丟掉
+        LineListener.handle(c, plain("阿姨", "吃飯", now - 60000), now);
+        Notification late = only("n:阿姨").getNotification();
+        assertTrue(a.getNotification().when < b.getNotification().when);
+        assertTrue(b.getNotification().when < late.when);
+
+        Notification n = b.getNotification();
+        assertEquals("第二句", n.extras.getCharSequence(Notification.EXTRA_TEXT).toString());
+        assertEquals("第二句\n第一句", n.extras.getCharSequence(Notification.EXTRA_BIG_TEXT).toString());
+        assertEquals(0, n.flags & (Notification.FLAG_LOCAL_ONLY | Notification.FLAG_GROUP_SUMMARY | Notification.FLAG_ONGOING_EVENT));
+        assertNull("相容模式不發收合標題", only(LineNotifier.TAG_SUMMARY));
+
+        new ActionReceiver().onReceive(c, new Intent(ActionReceiver.CLEAR).putExtra(LineNotifier.EXTRA_CONV, "n:小明"));
+        assertNull(only("n:小明"));
+        assertNotNull(only("n:阿姨"));
+    }
+
+    @Test
+    public void testNotificationUsesSameModeAsRealOnes() {
+        install("com.xiaomi.wearable");
+        LineNotifier.test(c);
+        assertNotNull(only(LineNotifier.TEST).getNotification().extras.getCharSequence(Notification.EXTRA_BIG_TEXT));
+        assertEquals(0, LineStore.get(c).conversations().size());
+    }
+
     @Test
     public void serviceHidesOnlyLineMessages() {
         LineListener s = Robolectric.buildService(LineListener.class).create().get();
@@ -217,6 +278,7 @@ public class LineTest {
     public void screens() throws Exception {
         shot("1-setup");
         Shadows.shadowOf(nm).setNotificationListenerAccessGranted(new ComponentName(c, LineListener.class), true);
+        install("com.xiaomi.wearable");
         shot("2-empty");
         String[] t = {"在嗎", "晚上要不要一起吃飯", "我訂七點", "地點在你公司附近那間，走路五分鐘就到，我先過去排隊占位子喔", "到了跟我說"};
         for (int i = 0; i < t.length; i++) LineListener.handle(c, plain("小明", t[i], now - 600000 + i * 1000), now);

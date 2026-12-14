@@ -6,6 +6,22 @@
 
     <queries>
         <package android:name="jp.naver.line.android" />
+        <!-- 手錶 App，跟 WatchApps.java 同一份清單 -->
+        <package android:name="com.xiaomi.wearable" />
+        <package android:name="com.mi.health" />
+        <package android:name="com.xiaomi.hm.health" />
+        <package android:name="com.huami.watch.hmwatchmanager" />
+        <package android:name="com.garmin.android.apps.connectmobile" />
+        <package android:name="com.huawei.health" />
+        <package android:name="com.fitbit.FitbitMobile" />
+        <package android:name="com.heytap.health.international" />
+        <package android:name="com.withings.wiscale2" />
+        <package android:name="com.stt.android.suunto" />
+        <package android:name="com.watch.life" />
+        <package android:name="nodomain.freeyourgadget.gadgetbridge" />
+        <package android:name="com.samsung.android.app.watchmanager" />
+        <package android:name="com.google.android.apps.wear.companion" />
+        <package android:name="com.google.android.wearable.app" />
     </queries>
 
     <!-- allowBackup=false：訊息不進 Google 雲端備份 -->

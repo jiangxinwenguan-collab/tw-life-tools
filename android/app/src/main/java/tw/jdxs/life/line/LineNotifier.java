@@ -8,10 +8,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Icon;
 import android.net.Uri;
+import android.service.notification.StatusBarNotification;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.Person;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,7 +21,7 @@ import java.util.Map;
 import tw.jdxs.life.R;
 
 /**
- * 重新發通知：一個對話一則，展開看得到最近幾則；多個對話收成一組。
+ * 重新發通知：一個對話一則，展開看得到最近幾則。
  * 不設 localOnly，手錶才收得到（Wear OS 預設會同步手機 App 的通知）。
  */
 final class LineNotifier {
@@ -27,12 +29,16 @@ final class LineNotifier {
     static final String GROUP = "line";
     static final String TAG_SUMMARY = "summary";
     static final int ID = 1;
+    static final String TEST = "test";
     static final int SHOWN = 8;
     static final String EXTRA_CONV = "conv";
 
     /** LINE 原通知的跳轉與頭像，只放記憶體；App 重啟後沒有就退回「開啟 LINE 首頁」。 */
     static final Map<String, PendingIntent> openers = new HashMap<>();
     static final Map<String, Icon> avatars = new HashMap<>();
+
+    /** 相容模式下各對話目前用的通知編號。 */
+    private static final Map<String, Integer> ids = new HashMap<>();
 
     private LineNotifier() {}
 
@@ -58,44 +64,91 @@ final class LineNotifier {
 
     /** 發出或更新一個對話的通知。alert=false 時不響不震。 */
     static void show(Context c, String conv, boolean alert) {
-        ensureChannel(c);
         List<LineMsg> all = LineStore.get(c).messages(conv, true);
-        if (all.isEmpty()) {
-            manager(c).cancel(conv, ID);
-            summary(c);
-            return;
-        }
-        manager(c).notify(conv, ID, build(c, conv, all, alert));
+        if (all.isEmpty()) cancel(c, conv);
+        else post(c, conv, all, alert);
         summary(c);
     }
 
-    private static Notification build(Context c, String conv, List<LineMsg> all, boolean alert) {
+    /**
+     * 標準：同一則通知更新內容，並跟其他對話收成一組（Wear OS）。
+     * 相容：每次有新訊息就收掉舊的、換新編號重發，也不分組。很多手錶 App 不理會「更新」，也不轉送分組標題。
+     */
+    private static void post(Context c, String conv, List<LineMsg> all, boolean alert) {
+        ensureChannel(c);
+        boolean compat = WatchApps.compat(c);
+        int id = ID;
+        if (compat) {
+            Integer old = ids.get(conv);
+            if (alert || old == null) {
+                cancel(c, conv);
+                id = (int) (stamp(c) % 1_000_000_000L) + 2;
+                ids.put(conv, id);
+            } else {
+                id = old;
+            }
+        }
+        manager(c).notify(conv, id, build(c, conv, all, alert, compat));
+    }
+
+    /** 收掉一個對話的通知，不管它用哪個編號發的。 */
+    private static void cancel(Context c, String conv) {
+        Integer old = ids.remove(conv);
+        if (old != null) manager(c).cancel(conv, old);
+        for (StatusBarNotification s : manager(c).getActiveNotifications()) {
+            if (conv.equals(s.getTag())) manager(c).cancel(conv, s.getId());
+        }
+    }
+
+    /** 一定比上一次大的時間：有些手錶軟體（例如 Gadgetbridge）會丟掉時間沒有比上一則新的通知。 */
+    private static long stamp(Context c) {
+        long t = Math.max(System.currentTimeMillis(), LineStore.prefs(c).getLong("last_when", 0) + 1);
+        LineStore.prefs(c).edit().putLong("last_when", t).apply();
+        return t;
+    }
+
+    private static Notification build(Context c, String conv, List<LineMsg> all, boolean alert, boolean compat) {
         LineMsg last = all.get(all.size() - 1);
         boolean group = false;
         for (LineMsg m : all) if (!m.sender.equals(last.name)) group = true;
-
-        NotificationCompat.MessagingStyle style =
-                new NotificationCompat.MessagingStyle(new Person.Builder().setName("我").build());
-        if (group) style.setConversationTitle(last.name).setGroupConversation(true);
-        for (LineMsg m : all.subList(Math.max(0, all.size() - SHOWN), all.size())) {
-            style.addMessage(m.text, m.time, new Person.Builder().setName(m.sender).setKey(m.sender).build());
-        }
+        List<LineMsg> recent = all.subList(Math.max(0, all.size() - SHOWN), all.size());
 
         NotificationCompat.Builder b = base(c)
-                .setStyle(style)
                 .setContentTitle(last.name)
-                .setContentText(last.text)   // 群組的寄件人由系統的 MessagingStyle 補進標題
-                .setWhen(last.time)
+                .setWhen(alert ? stamp(c) : last.time)
                 .setShowWhen(true)
                 .setSilent(!alert)
                 .setContentIntent(preview(c, conv))
                 .setDeleteIntent(action(c, ActionReceiver.DISMISS, conv))
                 .addAction(0, "開 LINE", open(c, conv))
                 .addAction(0, "清除", action(c, ActionReceiver.CLEAR, conv));
+        if (compat) {
+            // 內文放最新一則；展開的內容最新排最上面，手錶字數不夠時被切掉的才會是舊訊息
+            StringBuilder big = new StringBuilder();
+            for (int i = recent.size() - 1; i >= 0; i--) {
+                if (big.length() > 0) big.append('\n');
+                big.append(line(recent.get(i), group));
+            }
+            b.setGroup(null)
+                    .setContentText(line(last, group))
+                    .setStyle(new NotificationCompat.BigTextStyle().bigText(big));
+        } else {
+            NotificationCompat.MessagingStyle style =
+                    new NotificationCompat.MessagingStyle(new Person.Builder().setName("我").build());
+            if (group) style.setConversationTitle(last.name).setGroupConversation(true);
+            for (LineMsg m : recent) {
+                style.addMessage(m.text, m.time, new Person.Builder().setName(m.sender).setKey(m.sender).build());
+            }
+            b.setStyle(style).setContentText(last.text);   // 群組的寄件人由系統的 MessagingStyle 補進標題
+        }
         if (all.size() > 1) b.setSubText("共 " + all.size() + " 則").setNumber(all.size());
         Icon avatar = avatars.get(conv);
         if (avatar != null) b.setLargeIcon(avatar);
         return b.build();
+    }
+
+    private static String line(LineMsg m, boolean group) {
+        return group ? m.sender + "：" + m.text : m.text;
     }
 
     /** 多個對話時的收合標題。 */
@@ -110,7 +163,7 @@ final class LineNotifier {
             total += m.size();
             if (convs <= 6) inbox.addLine(v.name + "　" + m.get(m.size() - 1).text);
         }
-        if (convs < 2) {
+        if (convs < 2 || WatchApps.compat(c)) {
             manager(c).cancel(TAG_SUMMARY, ID);
             return;
         }
@@ -143,25 +196,18 @@ final class LineNotifier {
                 .setAutoCancel(false);
     }
 
-    /** 測試通知：讓使用者確認手機與手錶都收得到。不寫進訊息資料庫。 */
+    /** 測試通知：跟真的訊息走同一條路，確認手機與手錶都收得到。不寫進訊息資料庫。 */
     static void test(Context c) {
-        ensureChannel(c);
         long now = System.currentTimeMillis();
-        Person p = new Person.Builder().setName("測試").build();
-        manager(c).notify("test", ID, base(c)
-                .setGroup(null)
-                .setStyle(new NotificationCompat.MessagingStyle(new Person.Builder().setName("我").build())
-                        .addMessage("第一則測試訊息", now - 2000, p)
-                        .addMessage("第二則，展開看得到兩則", now - 1000, p)
-                        .addMessage("手錶也出現這則就設定好了", now, p))
-                .setContentTitle("測試")
-                .setContentText("手錶也出現這則就設定好了")
-                .setContentIntent(preview(c, null))
-                .setAutoCancel(true)
-                .build());
+        List<LineMsg> m = new ArrayList<>();
+        m.add(new LineMsg("", TEST, "測試", "測試", "第一則測試訊息", now - 2000));
+        m.add(new LineMsg("", TEST, "測試", "測試", "第二則，展開看得到全部", now - 1000));
+        m.add(new LineMsg("", TEST, "測試", "測試", "手錶也出現這則就設定好了", now));
+        post(c, TEST, m, true);
     }
 
     static void cancelAll(Context c) {
+        ids.clear();
         manager(c).cancelAll();
     }
 

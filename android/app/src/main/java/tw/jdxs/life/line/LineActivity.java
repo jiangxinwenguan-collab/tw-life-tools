@@ -32,6 +32,7 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 import tw.jdxs.life.R;
@@ -209,35 +210,59 @@ public final class LineActivity extends Activity {
 
     // ── 設定 ──
     private void settings() {
-        root.addView(top(text("設定", 18, R.color.ink, true), 32));
-
-        Switch hide = new Switch(this);
-        hide.setText("收掉 LINE 原本的通知");
-        hide.setTextSize(16);
-        hide.setTextColor(getColor(R.color.ink));
-        hide.setMinHeight(dp(48));
-        hide.setChecked(LineStore.prefs(this).getBoolean(LineListener.PREF_HIDE, true));
-        hide.setOnCheckedChangeListener((b, on) ->
-                LineStore.prefs(this).edit().putBoolean(LineListener.PREF_HIDE, on).apply());
-        root.addView(hide, full());
-        root.addView(text("關掉的話，每則訊息手機和手錶會各出現兩次。來電通知不會收掉。", 14, R.color.muted, false));
-
+        root.addView(top(text("手錶", 18, R.color.ink, true), 32));
+        Map<String, String> apps = WatchApps.installed(this);
+        if (apps.isEmpty()) {
+            root.addView(note("沒找到認得的手錶 App。在手錶 App 的通知設定裡打開「精打細算」也可以用。"));
+        }
+        for (Map.Entry<String, String> e : apps.entrySet()) {
+            root.addView(note("在「" + e.getValue() + "」的通知設定裡，打開「精打細算」、關掉 LINE，手錶才不會震兩次。LINE 來電也想在手錶上看到，就不要關 LINE。"));
+            root.addView(button("打開 " + e.getValue(), false, v -> {
+                Intent i = getPackageManager().getLaunchIntentForPackage(e.getKey());
+                if (i != null) startActivity(i);
+            }));
+        }
+        root.addView(toggle("手錶相容模式", WatchApps.compat(this), WatchApps.PREF_COMPAT), full());
+        root.addView(note("小米、Garmin、華為、Amazfit、Fitbit 等手錶請打開；三星和 Wear OS 手錶關掉。"));
         root.addView(top(button("傳測試通知", false, v -> {
             if (LineNotifier.canNotify(this)) LineNotifier.test(this);
             else askNotify();
-        }), 16));
-        root.addView(text("手錶沒跳出來：到手錶的手機 App，在通知設定裡把「精打細算」打開。", 14, R.color.muted, false));
-        root.addView(top(text("會響兩次：到手機的 LINE 通知設定改成靜音，但不要關掉通知，關了這裡也讀不到。", 14, R.color.muted, false), 8));
-        root.addView(top(text("只看到「您有新訊息」：到 LINE 的通知設定，打開顯示訊息內容。", 14, R.color.muted, false), 8));
+        }), 12));
+        root.addView(note("手錶沒跳出來：確認藍牙有連上，手錶沒開勿擾或睡眠模式。"));
+        root.addView(top(note("過一陣子就收不到：在手機設定裡，把「精打細算」和手錶 App 的省電限制關掉；小米手機還要允許自動啟動。"), 8));
+
+        root.addView(top(text("LINE 通知", 18, R.color.ink, true), 32));
+        root.addView(toggle("收掉 LINE 原本的通知", LineStore.prefs(this).getBoolean(LineListener.PREF_HIDE, true),
+                LineListener.PREF_HIDE), full());
+        root.addView(note("關掉的話，手機上每則訊息會出現兩次。來電通知不會收掉。"));
+        root.addView(top(note("手機響兩次：把 LINE 的通知改成靜音，但不要關掉，關了這裡也讀不到。"), 8));
+        root.addView(top(note("只看到「您有新訊息」：到 LINE 的通知設定，打開顯示訊息內容。"), 8));
 
         String diag = LineStore.prefs(this).getString(LineListener.PREF_DIAG, "");
         if (!diag.isEmpty()) {
             root.addView(top(button("複製診斷資料（不含訊息）", false, v -> {
                 getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("LINE 通知格式",
-                        "Android " + Build.VERSION.SDK_INT + " " + Build.MANUFACTURER + "\n" + diag));
+                        "Android " + Build.VERSION.SDK_INT + " " + Build.MANUFACTURER
+                                + "\nwatch=" + WatchApps.installed(this).keySet() + " compat=" + WatchApps.compat(this)
+                                + "\n" + diag));
                 Toast.makeText(this, "已複製", Toast.LENGTH_SHORT).show();
             }), 16));
         }
+    }
+
+    private Switch toggle(String label, boolean on, String pref) {
+        Switch s = new Switch(this);
+        s.setText(label);
+        s.setTextSize(16);
+        s.setTextColor(getColor(R.color.ink));
+        s.setMinHeight(dp(48));
+        s.setChecked(on);
+        s.setOnCheckedChangeListener((b, v) -> LineStore.prefs(this).edit().putBoolean(pref, v).apply());
+        return s;
+    }
+
+    private TextView note(String s) {
+        return text(s, 14, R.color.muted, false);
     }
 
     private boolean hasAccess() {
