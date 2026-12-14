@@ -240,6 +240,36 @@ public class LineTest {
     }
 
     @Test
+    public void originalStaysWhileLockedAndGoesAfterUnlock() {
+        org.robolectric.shadows.ShadowKeyguardManager lock = Shadows.shadowOf(c.getSystemService(android.app.KeyguardManager.class));
+        lock.setKeyguardLocked(true);
+        LineListener s = Robolectric.buildService(LineListener.class).create().get();
+        org.robolectric.shadows.ShadowNotificationListenerService sh = Shadows.shadowOf(s);
+        sh.addActiveNotification(LineParser.LINE_PKG, 1, plain("小明", "在嗎", now));
+        Notification call = plain("小明", "來電", now);
+        call.category = Notification.CATEGORY_CALL;
+        sh.addActiveNotification(LineParser.LINE_PKG, 2, call);
+        s.onListenerConnected();
+        assertEquals("鎖定時 LINE 的要留著", 2, s.getActiveNotifications().length);
+        assertNotNull("我們的照樣發，手錶才收得到", posted("n:小明"));
+
+        c.sendBroadcast(new Intent(Intent.ACTION_SCREEN_ON));
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertEquals("亮螢幕但還沒解鎖，不能收", 2, s.getActiveNotifications().length);
+
+        lock.setKeyguardLocked(false);
+        c.sendBroadcast(new Intent(Intent.ACTION_USER_PRESENT));
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertEquals("解鎖後只留來電", 1, s.getActiveNotifications().length);
+        assertEquals(2, s.getActiveNotifications()[0].getId());
+
+        lock.setKeyguardLocked(true);
+        assertFalse(LineListener.hideNow(c));
+        LineStore.prefs(c).edit().putBoolean(LineListener.PREF_KEEP_LOCKED, false).commit();
+        assertTrue("使用者關掉保留，就照舊馬上收", LineListener.hideNow(c));
+    }
+
+    @Test
     public void swipeKeepsPreviewButClearErases() {
         LineListener.handle(c, plain("小明", "第一句", now - 3000), now);
         new ActionReceiver().onReceive(c, new Intent(ActionReceiver.DISMISS).putExtra(LineNotifier.EXTRA_CONV, "n:小明"));

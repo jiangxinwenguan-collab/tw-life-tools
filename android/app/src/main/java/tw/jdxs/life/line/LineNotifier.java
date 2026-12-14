@@ -1,5 +1,6 @@
 package tw.jdxs.life.line;
 
+import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -204,6 +205,12 @@ final class LineNotifier {
         m.add(new LineMsg("", TEST, "測試", "測試", "第二則，展開看得到全部", now - 1000));
         m.add(new LineMsg("", TEST, "測試", "測試", "手錶也出現這則就設定好了", now));
         post(c, TEST, m, true);
+    }
+
+    /** 10 秒後傳測試通知，留時間關螢幕。用鬧鐘，手機睡著也會準時。 */
+    static void testLater(Context app) {
+        app.getSystemService(AlarmManager.class).setExact(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 10_000,
+                "line-test", () -> test(app), null);
     }
 
     static void cancelAll(Context c) {

@@ -210,6 +210,20 @@ public final class LineActivity extends Activity {
 
     // ── 設定 ──
     private void settings() {
+        root.addView(top(text("鎖定畫面", 18, R.color.ink, true), 32));
+        root.addView(note("鎖定時沒跳通知：在手機的通知設定裡，打開「精打細算」的鎖定螢幕通知和懸浮通知。"));
+        LinearLayout lock = new LinearLayout(this);
+        lock.addView(button("通知設定", false, v -> openNotifySettings()));
+        lock.addView(button("關螢幕測試", false, v -> {
+            if (!LineNotifier.canNotify(this)) { askNotify(); return; }
+            LineNotifier.testLater(getApplicationContext());
+            Toast.makeText(this, "10 秒後傳，現在關掉螢幕", Toast.LENGTH_LONG).show();
+        }));
+        root.addView(lock);
+        root.addView(toggle("鎖定時保留 LINE 原本的通知", LineStore.prefs(this).getBoolean(LineListener.PREF_KEEP_LOCKED, true),
+                LineListener.PREF_KEEP_LOCKED), full());
+        root.addView(note("解鎖後自動收掉。測試通知在鎖定時看得到，就可以關掉這個，才不會跳兩則。"));
+
         root.addView(top(text("手錶", 18, R.color.ink, true), 32));
         Map<String, String> apps = WatchApps.installed(this);
         if (apps.isEmpty()) {
@@ -286,9 +300,13 @@ public final class LineActivity extends Activity {
             LineStore.prefs(this).edit().putBoolean("asked_notify", true).apply();
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
         } else {
-            startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
+            openNotifySettings();
         }
+    }
+
+    private void openNotifySettings() {
+        startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
     }
 
     // ── 小元件 ──
