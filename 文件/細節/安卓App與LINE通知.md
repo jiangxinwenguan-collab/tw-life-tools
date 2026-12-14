@@ -43,6 +43,6 @@
 - 進 LINE 訊息：網站「更多」頁（網址帶 `src=apk` 才顯示）、長按圖示、點通知。
 - 從別的 App 分享文字 →「加到待去清單」。
 - 簽章：`私人/安卓簽章/`（jdxs.p12＋sign.properties，不進 git，隨備份到 F 槽）。弄丟就不能直接更新，要解除安裝重裝。憑證 SHA-256：`07:9C:01:AF:7E:3B:DF:59:FD:AB:92:3A:2C:C9:41:E2:CE:2D:1F:AE:DA:B9:F2:18:3F:96:E9:55:72:8A:B0:94`。
-- 上方網址列：要在網域根目錄放 `/.well-known/assetlinks.json` 才會消失。專案頁放不到，要另開公開倉庫 `jiangxinwenguan-collab.github.io`；還沒開，等使用者同意。放了之後網站推播也會改用 App 名義顯示。
+- 去掉上方網址列：驗證檔放在公開倉庫 `jiangxinwenguan-collab/jiangxinwenguan-collab.github.io` 的 `/.well-known/assetlinks.json`（2026-12-14 開，Google 的 assetlinks:check 回 linked: true）。倉庫不能刪；換簽章就要改裡面的指紋。真機還沒看。
 - 套件識別碼 `tw.jdxs.life`：上 Google Play 後不能改。
 - 沒驗：這台電腦沒開虛擬化、跑不動模擬器，真機安裝與開啟都還沒試。
