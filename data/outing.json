@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "places": [
   {
    "t": "park",
@@ -8841,8 +8841,8 @@
    "addr": "新北市貢寮區研海街45號",
    "lat": 25.042,
    "lng": 121.9273,
-   "note": "09:00～17:00",
-   "url": "https://www.bluebaypark.com.tw/",
+   "note": "暫不開放，後續依公告為主。",
+   "url": "",
    "src": "att"
   },
   {
@@ -20194,7 +20194,7 @@
    "lat": 25.2594,
    "lng": 121.5012,
    "note": "",
-   "url": "https://www.library.ntpc.gov.tw/branch",
+   "url": "https://www.library.ntpc.gov.tw/branch#gsc.tab=0",
    "src": "lib"
   },
   {

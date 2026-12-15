@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14 14:45",
+ "fetched_at": "2026-12-15 19:47",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -116,12 +116,12 @@
     {
      "title": "華航增班 紐澳全開",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261116_oceania",
-     "deadline": "2027-08-31"
+     "deadline": "2027-03-05"
     },
     {
      "title": "漫旅假期-把時間留給喜歡的風景",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261113_vacation",
-     "deadline": "2027-03-11"
+     "deadline": "2027-05-15"
     },
     {
      "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
@@ -159,12 +159,12 @@
     {
      "title": "高雄-大阪增班，每週10班，不出國太可惜！",
      "url": "https://flights.china-airlines.com/zh-tw/20231006_khh_kix",
-     "deadline": "2027-02-26"
+     "deadline": "2027-02-22"
     },
     {
      "title": "飛熊厲害 華航帶您探索熊本魅力",
      "url": "https://flights.china-airlines.com/zh-tw/20230619_tpe_kmj",
-     "deadline": "2027-08-15"
+     "deadline": "2027-07-26"
     },
     {
      "title": "歐洲任你行",
@@ -190,6 +190,10 @@
    "home": "https://www.tigerairtw.com/zh-TW/news",
    "items": [
     {
+     "title": "台灣虎航招募提醒與叮嚀",
+     "url": "https://www.tigerairtw.com/zh-TW/news/261215"
+    },
+    {
      "title": "反詐騙聲明暨網路安全自我保護",
      "url": "https://www.tigerairtw.com/zh-TW/news/Antifraud"
     },
@@ -204,10 +208,6 @@
     {
      "title": "因應熊本地震 台灣虎航票務作業辦法",
      "url": "https://www.tigerairtw.com/zh-TW/news/260729"
-    },
-    {
-     "title": "系統維護與暫停服務公告",
-     "url": "https://www.tigerairtw.com/zh-TW/news/260709"
     }
    ],
    "note": "本期最新消息沒有促銷類公告，先列最新 5 則"
