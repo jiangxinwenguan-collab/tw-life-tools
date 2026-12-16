@@ -1,5 +1,5 @@
 /* 待去清單：連結＋名稱＋分類＋想去/去過；自訂清單、離我最近、Leaflet＋OSM 彩色標點；
-   KML/CSV 匯出；Android 分享接收。全部存 localStorage，不上傳。
+   KML/CSV 匯出；Android 分享接收。存 localStorage，登入後由 account.js 同步到自己的帳號。
    2026-12：參考 Wanderlog／Funliday／Google 清單／Yaay 補功能（文件/細節/行程App功能研究-2026-12.md）。 */
 (function () {
   "use strict";

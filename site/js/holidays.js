@@ -68,21 +68,34 @@
   if (curY * 100 + curM > maxYM) { curY = Number(YEARS[YEARS.length - 1]); curM = 12; }
   let selected = BY_DATE[TODAY] ? TODAY : null;
 
-  // ── 待辦（存 localStorage，只在這台裝置） ──
+  // ── 待辦（存 localStorage；登入後由 account.js 逐筆同步到自己的帳號） ──
   const LS_KEY = "jdxs_todos_v1";
+  let seen;   // 手上這份是從哪個內容讀來的
   function loadStore() {
+    seen = localStorage.getItem(LS_KEY);
+    let s = null;
     try {
-      const d = JSON.parse(localStorage.getItem(LS_KEY));
-      if (d && Array.isArray(d.todos)) return d;
+      const d = JSON.parse(seen);
+      if (d && Array.isArray(d.todos)) s = d;
     } catch (e) { /* 讀不到就當空 */ }
-    return { todos: [], filters: [], lastBackup: null };
+    s = s || { todos: [], filters: [], lastBackup: null };
+    if (!Array.isArray(s.filters)) s.filters = [];   // 舊備份沒有這欄
+    if (!s.checks || typeof s.checks !== "object") s.checks = {};   // 重複待辦「哪一天有勾」的紀錄
+    return s;
   }
   function saveStore() {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) { /* 存不進去（無痕等）就算了 */ }
+    try { const s = JSON.stringify(store); localStorage.setItem(LS_KEY, s); seen = s; } catch (e) { /* 存不進去（無痕等）就算了 */ }
   }
   let store = loadStore();
-  if (!Array.isArray(store.filters)) store.filters = [];   // 舊備份沒有這欄
-  if (!store.checks || typeof store.checks !== "object") store.checks = {};   // 重複待辦「哪一天有勾」的紀錄
+  // 同步下來、別的分頁改過、從背景或上一頁回來：先換成最新的，之後存檔才不會蓋掉新資料
+  function refreshStore() {
+    if (localStorage.getItem(LS_KEY) === seen) return;
+    store = loadStore();
+    renderFilters(); refresh();
+  }
+  ["jdxs:ledger", "storage", "pageshow"].forEach(ev => window.addEventListener(ev, refreshStore));
+  ["visibilitychange", "prerenderingchange"].forEach(ev => document.addEventListener(ev, refreshStore));
+  window.JDXS_LEDGER_LIVE = true;
   const COLORS = { "accent": "var(--color-accent)", "accent-2": "var(--color-accent-2)", "mint": "var(--color-mint-deep)", "accent-3": "var(--color-accent-3)", "kraft": "var(--color-kraft)" };
   const PRI_TAG = { hi: "高", lo: "低" };
   const ICONS = window.TODO_ICONS || {};
@@ -445,7 +458,7 @@
     const warn = $("#backup-warn");
     const days = store.lastBackup ? Math.floor((Date.now() - store.lastBackup) / 864e5) : null;
     $("#backup-note").textContent = store.lastBackup ? "上次備份：" + new Date(store.lastBackup).toLocaleDateString("zh-TW") : "還沒備份過";
-    if (n > 0 && (days === null || days > 30)) {
+    if (n > 0 && !localStorage.getItem("jdxs_base_" + LS_KEY) && (days === null || days > 30)) {   // 已同步到帳號就不用催備份
       warn.hidden = false;
       warn.textContent = days === null
         ? `你有 ${n} 筆待辦還沒備份過，建議按下面的「匯出備份」存一份。`
@@ -729,7 +742,7 @@
         const d = JSON.parse(reader.result);
         const todos = Array.isArray(d) ? d : d.todos;
         if (!Array.isArray(todos)) throw new Error("格式不對");
-        if (!confirm("匯入 " + todos.length + " 筆待辦，並取代現有的 " + store.todos.length + " 筆？")) return;
+        if (!confirm("匯入 " + todos.length + " 筆待辦，並取代現有的 " + store.todos.length + " 筆？帳號裡的也會一起換掉（無法復原）。")) return;
         store.todos = todos.filter(t => t && t.date && t.text);
         if (Array.isArray(d.filters)) store.filters = d.filters.filter(f => typeof f === "string");
         if (d.checks && typeof d.checks === "object") store.checks = d.checks;

@@ -1,4 +1,4 @@
-/* 極簡記帳：localStorage（jdxs_money_v1），不離開裝置。 */
+/* 極簡記帳：localStorage（jdxs_money_v1）；登入後由 account.js 逐筆同步到自己的帳號。 */
 (function () {
   "use strict";
   const KEY = "jdxs_money_v1";
@@ -27,11 +27,20 @@
   const CAT_NAME = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
   const CAT_TINT = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
 
-  let store;
-  try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
-  if (!Array.isArray(store.entries)) store.entries = [];
-  if (typeof store.budget !== "number") store.budget = null;
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+  let store, seen;   // seen＝手上這份是從哪個內容讀來的
+  function readStore() {
+    seen = localStorage.getItem(KEY);
+    try { store = JSON.parse(seen) || {}; } catch (e) { store = {}; }
+    if (!Array.isArray(store.entries)) store.entries = [];
+    if (typeof store.budget !== "number") store.budget = null;
+  }
+  readStore();
+  const save = () => { try { const s = JSON.stringify(store); localStorage.setItem(KEY, s); seen = s; } catch (e) {} };
+  // 同步下來、別的分頁改過、從背景或上一頁回來：先換成最新的，之後存檔才不會蓋掉新資料
+  const refreshStore = () => { if (localStorage.getItem(KEY) !== seen) { readStore(); render(); } };
+  ["jdxs:ledger", "storage", "pageshow"].forEach(ev => window.addEventListener(ev, refreshStore));
+  ["visibilitychange", "prerenderingchange"].forEach(ev => document.addEventListener(ev, refreshStore));
+  window.JDXS_LEDGER_LIVE = true;
 
   const pad = n => String(n).padStart(2, "0");
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
@@ -191,7 +200,7 @@
     try {
       const j = JSON.parse(await f.text());
       if (!Array.isArray(j.entries)) throw new Error("格式不對");
-      if (!confirm(`備份檔有 ${j.entries.length} 筆，會取代現有的 ${store.entries.length} 筆（無法復原）。確定匯入？`)) return;
+      if (!confirm(`備份檔有 ${j.entries.length} 筆，會取代現有的 ${store.entries.length} 筆，帳號裡的也會一起換掉（無法復原）。確定匯入？`)) return;
       store = { entries: j.entries, budget: typeof j.budget === "number" ? j.budget : null };
       save(); render();
     } catch (err) { alert("讀不懂這個備份檔：" + err.message); }

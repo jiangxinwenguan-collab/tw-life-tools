@@ -115,7 +115,8 @@ async function listUsers(pid, at) {
   const out = [];
   let pageToken = "";
   do {
-    const url = `https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/users?pageSize=300` + (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : "");
+    const url = `https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/users?pageSize=300&mask.fieldPaths=push&mask.fieldPaths=prefs&mask.fieldPaths=fareSent` +   // 只拿推播要用的欄位，不碰記帳與行事曆
+      (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : "");
     const r = await fetch(url, { headers: { authorization: "Bearer " + at }, signal: AbortSignal.timeout(60000) });
     if (!r.ok) throw new Error("讀 Firestore users 失敗 HTTP " + r.status);
     const j = await r.json();

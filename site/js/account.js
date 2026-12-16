@@ -3,6 +3,8 @@
    - 沒登入：蓋一層登入畫面（gate）。登入過的這台先放行，Firebase 確認沒登入才蓋上（離線也能用已登入過的這台）。
    - 同步哪些：SYNC 清單。一個 key 一整包，比「最後修改時間」，新的贏。
    - 有登入過才載 Firebase（tabbar.js 每頁注入這支）；被預載（prerender）時等真的切過來才連線。
+   - 記帳、行事曆（LEDGER）另外走逐筆合併（ledger-merge.js），存 users/{uid}.ledger；兩台同時記不會互蓋。
+   - 同一台換人登入：前一個人的資料先收到 jdxs_stash_{uid}，不混在一起（switchOwner）。
    - 安全規則：users/{uid} 只有本人讀寫（repo 根目錄 firestore.rules，已存在的規則，不用改）。 */
 (function () {
   "use strict";
@@ -12,6 +14,8 @@
     jdxs_home_v1: "首頁版面", jdxs_tabs_v1: "分頁釘選", jdxs_events_filter_v2: "活動篩選",
     jdxs_kids_v1: "親子出遊篩選", jdxs_wanted_v1: "待去清單與收藏", jdxs_fares_watch_v1: "機票低價提醒",
   };
+  var LEDGER = { jdxs_money_v1: "記帳", jdxs_todos_v1: "行事曆" }, BASE = "jdxs_base_", OWNER = "jdxs_owner";
+  var LEDGER_MAX = 900000;   // Firestore 一份文件上限 1 MiB，留空間給其他設定
   var META = "jdxs_sync_meta", ACCT = "jdxs_acct_v1";
   var ls = window.localStorage;
   var rawSet = Storage.prototype.setItem;
@@ -29,6 +33,7 @@
       var m = getJ(META, {}); m[k] = Date.now(); putRaw(META, JSON.stringify(m));
       if (me) schedulePush();
     }
+    if (this === ls && LEDGER[k] && me) scheduleLedger(1500);
   };
 
   function load() {
@@ -45,6 +50,11 @@
     return loading;
   }
   function start() {
+    if (!window.JDXS_MERGE) {
+      var ms = document.createElement("script");
+      ms.src = "js/ledger-merge.js"; ms.onload = function () { scheduleLedger(0); };
+      document.head.appendChild(ms);
+    }
     return Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js"), import(SDK + "firebase-firestore.js")])
       .then(function (m) {
         // 用獨立名稱的 app，不跟家人共用、旅伴共編的預設 app 互撞（各自登入狀態）
@@ -52,6 +62,11 @@
         fb = { auth: m[1].getAuth(app), db: m[2].getFirestore(app), fa: m[1], fs: m[2] };
         fb.fa.getRedirectResult(fb.auth).catch(function (e) { say("登入沒有完成：" + msg(e)); });
         fb.fa.onAuthStateChanged(fb.auth, function (u) {
+          if (u) {
+            var sw = switchOwner(u.uid);
+            if (sw === "switched") { location.reload(); return; }   // 頁面手上還是前一個人的資料，重載再用
+            if (sw === "full") { say("這台的儲存空間滿了，沒辦法換帳號。請先用原本的帳號登入。"); fb.fa.signOut(fb.auth); return; }
+          }
           me = u;
           warm = true;
           if (statusText === PREP) statusText = "";
@@ -61,6 +76,7 @@
             acct = { on: true, name: u.displayName || u.email || "" };
             putRaw(ACCT, JSON.stringify(acct));
             pull();
+            scheduleLedger(0);
           } else {
             var wasRedirect = sessionStorage.getItem("jdxs_acct_redirect");
             sessionStorage.removeItem("jdxs_acct_redirect");
@@ -81,6 +97,101 @@
   }
   function say(t) { statusText = t; draw(); }
 
+  // 換人登入：前一個人的資料收起來，換成這個人的（沒有就是空的，等雲端拉下來）
+  function switchOwner(uid) {
+    var old = ls.getItem(OWNER);
+    if (old === uid) return "same";
+    if (!old) { putRaw(OWNER, uid); return "same"; }   // 第一次登入：這台原有的資料就算他的
+    var keys = Object.keys(SYNC).concat(Object.keys(LEDGER), Object.keys(LEDGER).map(function (k) { return BASE + k; }), [META]);
+    var box = {}, restore = function (o) { keys.forEach(function (k) { if (typeof o[k] === "string") putRaw(k, o[k]); else ls.removeItem(k); }); };
+    keys.forEach(function (k) { var v = ls.getItem(k); if (v != null) box[k] = v; });
+    var str = JSON.stringify(box), mine = getJ("jdxs_stash_" + uid, {});
+    restore({});   // 先清再收，免得同一份資料佔兩份空間
+    putRaw("jdxs_stash_" + old, str);
+    if (ls.getItem("jdxs_stash_" + old) !== str) { restore(box); return "full"; }
+    restore(mine);
+    ls.removeItem("jdxs_stash_" + uid);
+    putRaw(OWNER, uid);
+    return "switched";
+  }
+
+  // ── 記帳、行事曆：在一次交易裡讀雲端、合併、寫回 ──
+  var ledTimer = null, ledBusy = false, ledAgain = false, ledAt = 0;
+  var PAGE = location.pathname.split("/").pop() || "index.html";
+  function ledgerSay(t) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ledger-status]"), function (el) { el.textContent = t; });
+  }
+  function scheduleLedger(ms) { clearTimeout(ledTimer); ledTimer = setTimeout(syncLedger, ms); }
+  function syncLedger() {
+    clearTimeout(ledTimer); ledTimer = null;
+    var M = window.JDXS_MERGE;
+    if (!me || !fb || !M) return;
+    // 這一頁的程式還是舊版（不會重讀資料）就先不同步，免得它用舊資料蓋回去
+    if (/^(money|holidays)(\.html)?$/.test(PAGE) && !window.JDXS_LEDGER_LIVE) return;
+    if (ledBusy) { ledAgain = true; return; }
+    ledBusy = true;
+    var uid = me.uid, ref = fb.fs.doc(fb.db, "users", uid);
+    fb.fs.runTransaction(fb.db, function (tx) {
+      return tx.get(ref).then(function (snap) {
+        var cloud = (snap.exists() && snap.data().ledger) || {}, up = {}, size = 0, plan = [];
+        Object.keys(LEDGER).forEach(function (k) {
+          var rv = cloud[k] && typeof cloud[k].v === "string" ? cloud[k].v : null;
+          var R = M.flat(k, rv);
+          if (rv && !R) throw new Error("雲端的" + LEDGER[k] + "資料讀不懂，先不同步");
+          var L = M.flat(k, ls.getItem(k)), out = M.merge(getJ(BASE + k, null), L, R);
+          var packed = M.unflat(k, out, null);
+          size += new Blob([packed]).size;
+          if (!M.same(out, R)) up[k] = { v: packed, t: Date.now() };
+          plan.push({ k: k, L: L, out: out });
+        });
+        if (Object.keys(up).length) {
+          if (size > LEDGER_MAX) throw new Error("資料太多，超過雲端一份的上限，請匯出備份後刪掉舊的");
+          tx.set(ref, { ledger: up }, { merge: true });
+        }
+        return plan;
+      });
+    }).then(function (plan) {
+      if (!me || me.uid !== uid || ls.getItem(OWNER) !== uid) return;
+      var changed = false;
+      plan.forEach(function (p) {
+        // 等網路的時候這台可能又記了一筆：以當時的樣子為底再併一次
+        var raw = ls.getItem(p.k), now = M.flat(p.k, raw);
+        var next = M.same(now, p.L) ? p.out : M.merge(p.L, now, p.out);
+        if (!M.same(next, now)) {
+          var str = M.unflat(p.k, next, raw);
+          putRaw(p.k, str);
+          if (ls.getItem(p.k) !== str) throw new Error("這台的儲存空間滿了");   // 沒寫進去就不能更新 base，不然下次會當成刪除
+          changed = true;
+        }
+        putRaw(BASE + p.k, JSON.stringify(p.out));
+        if (!M.same(next, p.out)) ledAgain = true;
+      });
+      ledAt = Date.now();
+      ledgerSay("記帳和行事曆已存到你的帳號（" + new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false }) + "）。");
+      if (changed) {
+        window.dispatchEvent(new Event("jdxs:ledger"));
+        if (/^index(\.html)?$/.test(PAGE)) reloadOnce();   // 首頁的本月支出、待辦圖示
+      }
+    }).catch(function (e) {
+      var off = e && e.code === "unavailable" || !navigator.onLine;
+      ledgerSay(off ? "記帳和行事曆還沒存到帳號：沒有網路，連上後會自動補傳。" : "記帳和行事曆還沒存到帳號：" + msg(e) + "。");
+    }).then(function () {
+      ledBusy = false;
+      if (ledAgain) { ledAgain = false; scheduleLedger(1500); }
+    });
+  }
+  function reloadOnce() {
+    // 同一頁 10 秒內只重載一次，避免來回
+    var key = "jdxs_acct_reload", last = Number(sessionStorage.getItem(key) || 0);
+    if (Date.now() - last <= 10000) return false;
+    sessionStorage.setItem(key, String(Date.now())); location.reload(); return true;
+  }
+  window.addEventListener("online", function () { scheduleLedger(0); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { if (ledTimer) syncLedger(); }   // 切走前把還沒傳的先傳
+    else if (Date.now() - ledAt > 30000) scheduleLedger(0);                       // 切回來看看別台有沒有新的
+  });
+
   // 拉雲端：雲端比較新的 key 寫回本機；本機比較新的推上去
   function pull() {
     var ref = fb.fs.doc(fb.db, "users", me.uid);
@@ -96,11 +207,7 @@
       });
       putRaw(META, JSON.stringify(meta));
       if (needPush) push();
-      if (changed.length) {
-        // 同一頁 10 秒內只重載一次，避免來回
-        var key = "jdxs_acct_reload", last = Number(sessionStorage.getItem(key) || 0);
-        if (Date.now() - last > 10000) { sessionStorage.setItem(key, String(Date.now())); location.reload(); return; }
-      }
+      if (changed.length && reloadOnce()) return;
       say("已同步：" + Object.values(SYNC).join("、") + "。");
     }).catch(function (e) { say("同步失敗：" + msg(e)); });
   }
@@ -233,7 +340,7 @@
     gateEl.innerHTML = '<div class="gate__in">' +
       '<h1 id="gate-title">精打細算</h1>' +
       '<p>請先用 Google 帳號登入。登入後首頁版面、釘選、篩選和收藏會跟著帳號，換手機也在。</p>' +
-      '<p class="gate__small">我們只拿你的名字和信箱來辨識帳號，不寄信、不放廣告。記帳和行事曆仍只存在這台裝置。</p>' +
+      '<p class="gate__small">我們只拿你的名字和信箱來辨識帳號，不寄信、不放廣告。記帳和行事曆也會存到你的帳號，其他使用者看不到；站主管理資料庫，技術上看得到。</p>' +
       '<button type="button" class="gate__btn" data-acct-in>用 Google 登入</button>' +
       '<p class="gate__status" data-acct-gate aria-live="polite"></p>' +
       '<p class="gate__small"><a href="sources.html">資料來源與授權</a></p></div>';
