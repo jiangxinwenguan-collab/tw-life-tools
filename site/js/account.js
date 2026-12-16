@@ -53,6 +53,8 @@
         fb.fa.getRedirectResult(fb.auth).catch(function (e) { say("登入沒有完成：" + msg(e)); });
         fb.fa.onAuthStateChanged(fb.auth, function (u) {
           me = u;
+          warm = true;
+          if (statusText === PREP) statusText = "";
           gate(!u);
           if (u) readyOk({ fb: fb, me: u });
           if (u) {
@@ -115,19 +117,40 @@
       .catch(function (e) { say("上傳失敗：" + msg(e)); });
   }
 
+  // iPhone 的 Safari 只准「按下的當下」開視窗：元件要先載好（warm），按了才能立刻開。
+  // 登入畫面一蓋上就先載（prepare）；還沒好就按的，載好後請他再按一次，不自己開（會被擋）。
+  var PREP = "準備登入中…", warm = false, tries = 0;
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  function prepare() {
+    load().catch(function (e) { say("登入元件載入失敗（可能沒網路），再按一次重試。" + (e && e.code ? msg(e) : "")); });
+  }
   function login() {
-    say("連線中…");
-    load().then(function () {
-      return fb.fa.signInWithPopup(fb.auth, new fb.fa.GoogleAuthProvider());
-    }).catch(function (e) {
+    if (!warm) {
+      say(PREP);
+      load().then(function () { return fb.auth.authStateReady(); })
+        .then(function () { if (!me) say("準備好了，請再按一次「用 Google 登入」。"); })
+        .catch(function () { say("登入元件載入失敗（可能沒網路），再按一次重試。"); });
+      return;
+    }
+    var n = ++tries;   // 再按一次會取消上一次，上一次的訊息就不用顯示
+    var p = fb.fa.signInWithPopup(fb.auth, new fb.fa.GoogleAuthProvider());
+    say("請在跳出的視窗選 Google 帳號…");
+    // 從主畫面開的 iPhone 網頁偵測不到視窗被關掉，會一直等：給一句出路
+    var slow = setTimeout(function () {
+      if (n === tries && !me) say("還沒收到登入結果。選好帳號卻停在這裡的話，關掉登入視窗再按一次。");
+    }, 20000);
+    p.catch(function (e) {
+      if (n !== tries) return;
       if (e && e.code === "auth/popup-blocked") {
+        // iPhone 擋跨網域存資料，整頁跳轉登完也會回到沒登入，所以不跳
+        if (IOS) { say("登入視窗被擋住了，請再按一次。還是不行的話，用 Safari 開本站再登入。"); return; }
         say("這裡擋彈出視窗，改用整頁跳轉登入…");
         acct = { on: true }; putRaw(ACCT, JSON.stringify(acct));   // 跳回來時才會載 Firebase 收尾
         sessionStorage.setItem("jdxs_acct_redirect", "1");          // 跳回來仍沒登入＝瀏覽器擋了跨網域登入
         return fb.fa.signInWithRedirect(fb.auth, new fb.fa.GoogleAuthProvider()).catch(function (e2) { say("登入沒有完成：" + msg(e2)); });
       }
-      say(e && e.message === "缺少 Firebase 設定檔" ? "登入元件載入失敗（可能沒網路）。" : "登入沒有完成：" + msg(e));
-    });
+      say("登入沒有完成：" + msg(e));
+    }).then(function () { clearTimeout(slow); });
   }
   function logout() {
     acct = {}; putRaw(ACCT, "{}");
@@ -218,6 +241,7 @@
     document.body.appendChild(gateEl);
     document.documentElement.classList.add("has-gate");
     draw();
+    prepare();
   }
 
   function boot() {
