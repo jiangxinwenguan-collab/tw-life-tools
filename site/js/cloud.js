@@ -64,7 +64,7 @@
   /* 還原資料 */
   $("#c-restore").addEventListener("click", function () {
     if (!ready()) return;
-    if (!confirm("還原會用雲端上最新的備份「取代」這台裝置現有的記帳、待去、行事曆資料（無法復原）。確定？")) return;
+    if (!confirm("還原會用雲端上最新的備份「取代」現有的記帳、待去、行事曆資料，帳號裡的也會一起換掉（無法復原）。確定？")) return;
     say("還原中…");
     var done = 0, fails = [];
     (function next(i) {
