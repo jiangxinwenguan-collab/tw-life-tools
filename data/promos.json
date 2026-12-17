@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16 11:53",
+ "fetched_at": "2026-12-17 06:24",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -116,7 +116,7 @@
     {
      "title": "華航增班 紐澳全開",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261116_oceania",
-     "deadline": "2027-03-23"
+     "deadline": "2027-06-23"
     },
     {
      "title": "漫旅假期-把時間留給喜歡的風景",
@@ -126,7 +126,7 @@
     {
      "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261110_night_flight",
-     "deadline": "2027-04-16"
+     "deadline": "2027-06-01"
     },
     {
      "title": "華航旅客 獨享三井向日葵渡輪7折優惠",
@@ -159,7 +159,7 @@
     {
      "title": "高雄-大阪增班，每週10班，不出國太可惜！",
      "url": "https://flights.china-airlines.com/zh-tw/20231006_khh_kix",
-     "deadline": "2027-02-22"
+     "deadline": "2027-02-24"
     },
     {
      "title": "飛熊厲害 華航帶您探索熊本魅力",
@@ -177,12 +177,7 @@
    "key": "cathay",
    "name": "國泰航空",
    "home": "https://www.cathaypacific.com/cx/zh_TW.html",
-   "items": [
-    {
-     "title": "雙12年末限時購：預訂香港及東北亞機票，輸入優惠編號最高現折TWD600*。立即出發！ * 香港優惠限萬事達卡持卡人專屬，須受細則及條款限",
-     "url": "https://flights.cathaypacific.com/zh_TW/offers/double-12-offer.html"
-    }
-   ]
+   "error": "首頁沒解析出機票類 hero banner（版面可能改了）"
   },
   {
    "key": "tigerair",
