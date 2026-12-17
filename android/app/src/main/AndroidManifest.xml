@@ -57,7 +57,7 @@
             android:exported="true">
             <meta-data
                 android:name="android.support.customtabs.trusted.DEFAULT_URL"
-                android:value="https://jiangxinwenguan-collab.github.io/tw-life-tools/index.html?src=apk" />
+                android:value="https://life.jiangxinlab.com/index.html?src=apk" />
             <meta-data
                 android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR"
                 android:resource="@color/paper" />
@@ -94,7 +94,7 @@
             android:exported="false">
             <meta-data
                 android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL"
-                android:value="https://jiangxinwenguan-collab.github.io/tw-life-tools/index.html" />
+                android:value="https://life.jiangxinlab.com/index.html" />
         </activity>
         <activity
             android:name="com.google.androidbrowserhelper.trusted.FocusActivity"

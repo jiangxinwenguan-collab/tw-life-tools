@@ -68,14 +68,14 @@ public class WebTest {
     public void 分享開待去清單_內容不走樣() {
         String text = "鼎泰豐 信義店\n106臺北市大安區信義路二段277號\nhttps://maps.app.goo.gl/abc?g_st=ac&x=1";
         Uri u = WebActivity.urlFor(new Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_SUBJECT, "鼎泰豐 & 信義店").putExtra(Intent.EXTRA_TEXT, text));
-        assertEquals("/tw-life-tools/wanted.html", u.getPath());
+        assertEquals("/wanted.html", u.getPath());
         assertEquals("鼎泰豐 & 信義店", u.getQueryParameter("title"));
         assertEquals(text, u.getQueryParameter("text"));
     }
 
     @Test
     public void 不會被騙去開別的網址() {
-        assertEquals("jiangxinwenguan-collab.github.io", WebActivity.urlFor(new Intent(Intent.ACTION_VIEW, Uri.parse("https://evil.example/"))).getHost());
+        assertEquals("life.jiangxinlab.com", WebActivity.urlFor(new Intent(Intent.ACTION_VIEW, Uri.parse("https://evil.example/"))).getHost());
         assertEquals(WebActivity.SITE + "index.html?src=apk", WebActivity.urlFor(new Intent().putExtra("page", "../../x")).toString());
     }
 
