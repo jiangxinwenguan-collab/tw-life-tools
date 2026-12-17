@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tw.jdxs.life",
+      "sha256_cert_fingerprints": ["07:9C:01:AF:7E:3B:DF:59:FD:AB:92:3A:2C:C9:41:E2:CE:2D:1F:AE:DA:B9:F2:18:3F:96:E9:55:72:8A:B0:94"]
+    }
+  }
+]

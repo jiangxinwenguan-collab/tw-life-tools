@@ -956,3 +956,10 @@ html.has-gate { overflow: hidden; }
 .fare__max { font-size: var(--text-sm); color: var(--color-ink-2); display: inline-flex; align-items: center; gap: var(--space-3xs); }
 .fare__max input[type="text"] { width: 6.5em; height: 44px; font-variant-numeric: tabular-nums; }
 .fare-warn { color: var(--color-accent-2); }
+
+/* 搬家提示（moved.js，只在舊網址出現） */
+.moved { margin-bottom: var(--space-lg); padding: var(--space-md); border-radius: var(--radius-stock); background: var(--color-accent); color: var(--color-accent-ink); text-align: left; }
+.moved h2 { margin: 0 0 var(--space-xs); font-size: var(--text-lg); }
+.moved p { margin: 0 0 var(--space-xs); font-size: var(--text-sm); color: inherit; }
+.moved p a { color: inherit; }
+.moved__go { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: var(--space-sm); border-radius: var(--radius-stock); background: var(--color-ink); color: var(--color-card); font-weight: 600; text-decoration: none; }

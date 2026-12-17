@@ -79,6 +79,13 @@
     document.body.appendChild(ac);
   }
 
+  // 舊網址才載搬家提示（新網址通了才會顯示）
+  if (location.hostname === "jiangxinwenguan-collab.github.io") {
+    var mv = document.createElement("script");
+    mv.src = "js/moved.js";
+    document.body.appendChild(mv);
+  }
+
   // 給更多頁的釘選設定用
   window.JDXS_TABS = { PAGES: PAGES, DEFAULT: DEFAULT, pins: pins, KEY: "jdxs_tabs_v1", IC: IC, el: nav };
 
