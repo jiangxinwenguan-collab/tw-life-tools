@@ -41,7 +41,7 @@
 - 做法：`android/make-apk.cmd` 跑測試、lint、出正式 APK；成品另存 `私人/APK/`。每次出新版把 `app/build.gradle` 的 versionCode 加 1。
 - 1.0 在真機一開就當：androidbrowserhelper 2.8.0 每次開啟都會切換 ManageDataLauncherActivity，App 沒宣告就當掉（官方 PR 651 已修，2026-12-15 查還沒發新版）。1.0.1 起在 AndroidManifest 宣告函式庫要用的三個畫面，並關掉會故意當掉的 QualityEnforcer。模擬環境測不出這種當機，`WebTest` 改查有沒有宣告；升級函式庫前先對官方 demo 的 AndroidManifest。
 - 網站用 Chrome 的 Trusted Web Activity 開（`web/WebActivity`，Google 官方 androidbrowserhelper 2.8.0）：登入在 Chrome 裡完成，不會被 Google 擋；App 自己仍沒有網路權限。只會開自己的網站，外面傳來的網址不採用。改網站不用重打 APK。
-- 進 LINE 訊息：網站「更多」頁（網址帶 `src=apk` 才顯示）、長按圖示、點通知。
+- 進 LINE 訊息：網站「更多」頁（App 開過一次、帶 `src=apk` 後這支手機就長期顯示）、長按圖示、點通知。
 - 從別的 App 分享文字 →「加到待去清單」。
 - 簽章：`私人/安卓簽章/`（jdxs.p12＋sign.properties，不進 git，隨備份到 F 槽）。弄丟就不能直接更新，要解除安裝重裝。憑證 SHA-256：`07:9C:01:AF:7E:3B:DF:59:FD:AB:92:3A:2C:C9:41:E2:CE:2D:1F:AE:DA:B9:F2:18:3F:96:E9:55:72:8A:B0:94`。
 - 1.0.4 起開 life.jiangxinlab.com，驗證檔是 `site/.well-known/assetlinks.json`（2026-12-17 Google 的 assetlinks:check 回 linked: true）；換簽章兩份都要改。

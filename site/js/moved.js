@@ -8,7 +8,7 @@
 
   function show() {
     var apk = false;
-    try { apk = sessionStorage.getItem("jdxs_apk") === "1"; } catch (e) { /* 讀不到就當一般網頁 */ }
+    try { apk = localStorage.getItem("jdxs_apk") === "1"; } catch (e) { /* 讀不到就當一般網頁 */ }
     var box = document.createElement("section");
     box.className = "moved";
     box.setAttribute("aria-labelledby", "moved-title");

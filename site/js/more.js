@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var box = document.getElementById("apk-only");
-  try { if (box && sessionStorage.getItem("jdxs_apk")) box.hidden = false; } catch (e) {}
+  try { if (box && localStorage.getItem("jdxs_apk")) box.hidden = false; } catch (e) {}
 })();
 /* 更多頁：釘選工具到底部分頁列（中間三格，存 jdxs_tabs_v1）。 */
 (function () {
