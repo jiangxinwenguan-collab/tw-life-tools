@@ -82,7 +82,7 @@
     tbody.innerHTML = shown.map(r => {
       const cells = C.row(r, hours, tariff);
       return "<tr>" + cells.map((c, i) =>
-        `<td${i >= 2 ? ' class="num"' : ""}>${c}</td>`).join("") + "</tr>";
+        `<td${i >= 2 ? ` class="num" data-label="${C.heads[i]}"` : i === 1 ? ' class="is-title"' : ""}>${c}</td>`).join("") + "</tr>";
     }).join("");
 
     title.textContent = C.name + "：" + rows.length.toLocaleString("zh-TW") + " 筆（效率高的排前面）";

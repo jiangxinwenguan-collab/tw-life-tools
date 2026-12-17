@@ -152,10 +152,10 @@
 
     tbody.innerHTML = plans.map(p => `
       <tr${p === best ? ' class="is-best"' : ""}>
-        <td>${p.name}${p === best ? ' <span class="stamp">最省</span>' : ""}</td>
-        <td class="num">${window.fmtMoney(p.s)} 元</td>
-        <td class="num">${window.fmtMoney(p.w)} 元</td>
-        <td class="num">${window.fmtMoney(p.year)} 元</td>
+        <td class="is-title">${p.name}${p === best ? ' <span class="stamp">最省</span>' : ""}</td>
+        <td class="num" data-label="夏月每月約">${window.fmtMoney(p.s)} 元</td>
+        <td class="num" data-label="非夏月每月約">${window.fmtMoney(p.w)} 元</td>
+        <td class="num" data-label="一年合計約">${window.fmtMoney(p.year)} 元</td>
       </tr>`).join("");
 
     const diff = Math.round(plans[0].year - best.year);
