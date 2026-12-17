@@ -9,7 +9,7 @@ import com.google.androidbrowserhelper.trusted.LauncherActivity;
 
 /** 開網站：用 Chrome 的 Trusted Web Activity，登入與資料跟 Chrome 共用。從別的 App 分享進來就開待去清單。 */
 public final class WebActivity extends LauncherActivity {
-    static final String SITE = "https://jiangxinwenguan-collab.github.io/tw-life-tools/";
+    static final String SITE = "https://life.jiangxinlab.com/";
     private static final int MAX = 2000;   // 分享內容太長會讓網址開不起來
 
     @Override

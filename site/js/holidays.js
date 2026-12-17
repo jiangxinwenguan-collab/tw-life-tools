@@ -377,7 +377,7 @@
     const rr = { daily: "FREQ=DAILY", weekly: "FREQ=WEEKLY", monthly: "FREQ=MONTHLY", yearly: "FREQ=YEARLY" }[t.repeat];
     return [
       "BEGIN:VEVENT",
-      "UID:jdxs-" + t.id + "@jiangxinwenguan-collab.github.io",
+      "UID:jdxs-" + t.id + "@jiangxinwenguan-collab.github.io",   // 只是識別碼，搬網域也不能改，不然重匯會變兩份
       "DTSTAMP:" + stamp,
       "DTSTART:" + t.date + "T090000",
       "DTEND:" + t.date + "T093000",

@@ -13,10 +13,10 @@ import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const LINK = "https://jiangxinwenguan-collab.github.io/tw-life-tools/wanted.html";
-const ICON = "https://jiangxinwenguan-collab.github.io/tw-life-tools/icons/icon-192.png";
+const LINK = "https://life.jiangxinlab.com/wanted.html";
+const ICON = "https://life.jiangxinlab.com/icons/icon-192.png";
 const TITLE = "收藏的活動快結束了";
-const FARE_LINK = "https://jiangxinwenguan-collab.github.io/tw-life-tools/flights.html";
+const FARE_LINK = "https://life.jiangxinlab.com/flights.html";
 const FARE_TITLE = "機票低價提醒";
 const FARE_REPEAT_DAYS = 7;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
