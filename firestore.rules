@@ -1,5 +1,5 @@
 rules_version = '2';
-// 精打細算 家人共用 安全規則（貼在 Firebase 控制台 Firestore「規則」頁發布）
+// 生活小幫手 家人共用 安全規則（貼在 Firebase 控制台 Firestore「規則」頁發布）
 // 原則：同家庭成員才讀得到；個人待辦只有本人與管理者讀得到；家庭代碼（8 碼隨機）即邀請。
 // wrooms＝待去清單旅伴共編房間。
 service cloud.firestore {

@@ -420,7 +420,7 @@
   }
   const today = () => new Date().toISOString().slice(0, 10);
   $("#w-export").addEventListener("click", () => {
-    dl("精打細算-待去清單-" + today() + ".json",
+    dl("生活小幫手-待去清單-" + today() + ".json",
       JSON.stringify({ exported: new Date().toISOString(), items: store.items, pack: store.pack, split: store.split }, null, 1), "application/json");
   });
   // KML：給 Google 我的地圖等用，只含已標位置的
@@ -431,7 +431,7 @@
     if (!pts.length) { alert("還沒有任何一筆標了位置，KML 會是空的。先在地圖標位置。"); return; }
     const xml = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
     const seq = {};   // 清單+天 → 目前站序
-    dl("精打細算-待去清單-" + today() + ".kml",
+    dl("生活小幫手-待去清單-" + today() + ".kml",
       `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>待去清單</name>` +
       pts.map(i => {
         const k = (i.list || "") + "#" + (i.day || 0);
@@ -443,7 +443,7 @@
   // CSV：Excel 可開（帶 BOM）
   $("#w-csv").addEventListener("click", () => {
     const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-    dl("精打細算-待去清單-" + today() + ".csv",
+    dl("生活小幫手-待去清單-" + today() + ".csv",
       "﻿名稱,分類,清單,狀態,評分,備註,連結,緯度,經度,類型,國家,縣市,分區,地址,營業時間,歇業\n" +
       store.items.map(i => [i.name, TAGS[i.tag] || "其他", i.list || "", i.status === "been" ? "去過" : "想去", i.stars || "", i.note || "", i.url || "", i.lat == null ? "" : i.lat, i.lon == null ? "" : i.lon,
         (i.ty || []).join("、"), i.co || "", i.ci || "", i.di || "", i.ad || "", i.hr || "", i.shut || ""].map(q).join(",")).join("\n"),
@@ -717,7 +717,7 @@
         (it.lat != null ? "\r\nGEO:" + it.lat + ";" + it.lon + "\r\nLOCATION:" + icsEsc(it.name) : "") +
         "\r\nEND:VEVENT";
     }).join("\r\n");
-    dl("精打細算-行程-" + groupSel + ".ics",
+    dl("生活小幫手-行程-" + groupSel + ".ics",
       "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//jdxs//wanted//TW\r\n" + ev + "\r\nEND:VCALENDAR\r\n", "text/calendar");
   });
 

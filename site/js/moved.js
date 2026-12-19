@@ -12,7 +12,7 @@
     var box = document.createElement("section");
     box.className = "moved";
     box.setAttribute("aria-labelledby", "moved-title");
-    box.innerHTML = '<h2 id="moved-title">精打細算搬家了</h2>' +
+    box.innerHTML = '<h2 id="moved-title">生活小幫手搬家了</h2>' +
       "<p>新網址：<b>life.jiangxinlab.com</b></p>" +
       '<p>先開<a href="money.html">記帳頁</a>，最下面顯示「已存到你的帳號」再換；沒存到帳號的記錄不會跟過去。</p>' +
       "<p>" + (apk ? "安卓 App 要改裝新版。" : "換過去後要重新登入、重新加到主畫面，通知也要再開一次。") + "</p>" +
@@ -27,6 +27,6 @@
   }
   fetch(NEW + "manifest.webmanifest", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (m) { if (m && m.name === "精打細算") show(); })
+    .then(function (m) { if (m && m.name === "生活小幫手") show(); })
     .catch(function () { /* 新網址還不通：什麼都不做 */ });
 })();

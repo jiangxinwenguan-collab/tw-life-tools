@@ -1,6 +1,6 @@
 {
- "name": "精打細算",
- "short_name": "精打細算",
+ "name": "生活小幫手",
+ "short_name": "生活小幫手",
  "description": "行事曆連假、機票促銷、油價電價匯率薪資、照片整理——台灣生活查詢工具",
  "lang": "zh-Hant-TW",
  "start_url": "./index.html",

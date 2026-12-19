@@ -1,7 +1,7 @@
-/* 精打細算 service worker。
+/* 生活小幫手 service worker。
    殼（頁面、樣式、程式）：先用存檔立刻顯示、背景抓新的下次用——手機點分頁才不會等網路（使用者 2026-12-03：點擊有延遲感）。
    資料檔（/data/，促銷、匯率、油價等每天更新）：維持網路優先，不卡舊資料；斷網用存檔。 */
-const CACHE = "jdxs-v32";
+const CACHE = "jdxs-v33";
 const SHELL = [
   "./", "./index.html", "./holidays.html", "./flights.html", "./photos.html", "./wanted.html", "./events.html", "./kids.html", "./family.html", "./money.html", "./eat.html",
   "./electricity.html", "./appliances.html", "./oil.html", "./exchange.html", "./salary.html", "./more.html", "./cloud.html", "./sources.html",
@@ -49,7 +49,7 @@ self.addEventListener("push", e => {
   try { p = e.data ? e.data.json() : {}; } catch (err) { p = { notification: { body: e.data && e.data.text() } }; }
   const n = p.notification || {};
   const link = (p.fcmOptions && p.fcmOptions.link) || (p.data && p.data.link) || "./wanted.html";
-  e.waitUntil(self.registration.showNotification(n.title || "精打細算", {
+  e.waitUntil(self.registration.showNotification(n.title || "生活小幫手", {
     body: n.body || "", icon: n.icon || "./icons/icon-192.png", data: { link },
   }));
 });

@@ -390,7 +390,7 @@
   }
   function saveIcs(events, filename) {
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//jingdaxisuan//todo//ZH",
-      "X-WR-CALNAME:精打細算待辦", ...events, "END:VCALENDAR"];
+      "X-WR-CALNAME:生活小幫手待辦", ...events, "END:VCALENDAR"];
     const blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -726,7 +726,7 @@
     const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), todos: store.todos, filters: store.filters, checks: store.checks }, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "精打細算-待辦備份-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.download = "生活小幫手-待辦備份-" + new Date().toISOString().slice(0, 10) + ".json";
     a.click();
     URL.revokeObjectURL(a.href);
     store.lastBackup = Date.now();
@@ -761,7 +761,7 @@
     const todos = store.todos.filter(t => t.repeat !== "none" || !t.done);   // 已完成的一次性待辦不用再提醒
     if (!todos.length) { alert("沒有可匯出的待辦（已完成的一次性待辦不會匯出）。"); return; }
     const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-    saveIcs(todos.flatMap(t => icsEvent(t, stamp)), "精打細算-待辦-" + new Date().toISOString().slice(0, 10) + ".ics");
+    saveIcs(todos.flatMap(t => icsEvent(t, stamp)), "生活小幫手-待辦-" + new Date().toISOString().slice(0, 10) + ".ics");
   });
 
   function parseIcs(text) {

@@ -126,10 +126,10 @@ public final class LineActivity extends Activity {
         LinearLayout c = cardBox();
         if (!access) {
             c.addView(text("先允許讀取 LINE 通知", 18, R.color.ink, true));
-            c.addView(text("在下一頁打開「精打細算」。只會讀 LINE，其他 App 的通知不看；訊息只存在這支手機，7 天後自動刪除。",
+            c.addView(text("在下一頁打開「生活小幫手」。只會讀 LINE，其他 App 的通知不看；訊息只存在這支手機，7 天後自動刪除。",
                     15, R.color.ink, false));
             c.addView(top(button("去允許", true, v -> openAccess()), 12));
-            c.addView(top(text("開關是灰色的？到手機「設定 → 應用程式 → 精打細算」，右上角選單按「允許受限制的設定」，再回來開。",
+            c.addView(top(text("開關是灰色的？到手機「設定 → 應用程式 → 生活小幫手」，右上角選單按「允許受限制的設定」，再回來開。",
                     14, R.color.muted, false), 12));
         } else {
             c.addView(text("還要允許顯示通知", 18, R.color.ink, true));
@@ -211,7 +211,7 @@ public final class LineActivity extends Activity {
     // ── 設定 ──
     private void settings() {
         root.addView(top(text("鎖定畫面", 18, R.color.ink, true), 32));
-        root.addView(note("鎖定時沒跳通知：在手機的通知設定裡，打開「精打細算」的鎖定螢幕通知和懸浮通知。"));
+        root.addView(note("鎖定時沒跳通知：在手機的通知設定裡，打開「生活小幫手」的鎖定螢幕通知和懸浮通知。"));
         LinearLayout lock = new LinearLayout(this);
         lock.addView(button("通知設定", false, v -> openNotifySettings()));
         lock.addView(button("關螢幕測試", false, v -> {
@@ -233,10 +233,10 @@ public final class LineActivity extends Activity {
         root.addView(top(text("手錶", 18, R.color.ink, true), 32));
         Map<String, String> apps = WatchApps.installed(this);
         if (apps.isEmpty()) {
-            root.addView(note("沒找到認得的手錶 App。在手錶 App 的通知設定裡打開「精打細算」也可以用。"));
+            root.addView(note("沒找到認得的手錶 App。在手錶 App 的通知設定裡打開「生活小幫手」也可以用。"));
         }
         for (Map.Entry<String, String> e : apps.entrySet()) {
-            root.addView(note("在「" + e.getValue() + "」的通知設定裡，打開「精打細算」、關掉 LINE，手錶才不會震兩次。LINE 來電也想在手錶上看到，就不要關 LINE。"));
+            root.addView(note("在「" + e.getValue() + "」的通知設定裡，打開「生活小幫手」、關掉 LINE，手錶才不會震兩次。LINE 來電也想在手錶上看到，就不要關 LINE。"));
             root.addView(button("打開 " + e.getValue(), false, v -> {
                 Intent i = getPackageManager().getLaunchIntentForPackage(e.getKey());
                 if (i != null) startActivity(i);
@@ -249,7 +249,7 @@ public final class LineActivity extends Activity {
             else askNotify();
         }), 12));
         root.addView(note("手錶沒跳出來：確認藍牙有連上，手錶沒開勿擾或睡眠模式。"));
-        root.addView(top(note("過一陣子就收不到：在手機設定裡，把「精打細算」和手錶 App 的省電限制關掉；小米手機還要允許自動啟動。"), 8));
+        root.addView(top(note("過一陣子就收不到：在手機設定裡，把「生活小幫手」和手錶 App 的省電限制關掉；小米手機還要允許自動啟動。"), 8));
 
         root.addView(top(text("LINE 通知", 18, R.color.ink, true), 32));
         root.addView(toggle("收掉 LINE 原本的通知", LineStore.prefs(this).getBoolean(LineListener.PREF_HIDE, true),

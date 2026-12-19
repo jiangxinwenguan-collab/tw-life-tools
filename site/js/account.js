@@ -338,7 +338,7 @@
     gateEl.setAttribute("aria-modal", "true");
     gateEl.setAttribute("aria-labelledby", "gate-title");
     gateEl.innerHTML = '<div class="gate__in">' +
-      '<h1 id="gate-title">精打細算</h1>' +
+      '<h1 id="gate-title">生活小幫手</h1>' +
       '<p>請先用 Google 帳號登入。登入後首頁版面、釘選、篩選和收藏會跟著帳號，換手機也在。</p>' +
       '<p class="gate__small">我們只拿你的名字和信箱來辨識帳號，不寄信、不放廣告。記帳和行事曆也會存到你的帳號，其他使用者看不到；站主管理資料庫，技術上看得到。</p>' +
       '<button type="button" class="gate__btn" data-acct-in>用 Google 登入</button>' +
