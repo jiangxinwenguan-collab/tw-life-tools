@@ -15,10 +15,64 @@
   const safeUrl = u => /^https?:\/\//i.test(u) ? esc(u) : "";
   const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
 
+  // ── 每筆資料逐欄檢查（載入、匯入、分享連結、共編都過這裡）：只留認得的欄位，照原本的欄位順序重建，正常資料洗完內容不變 ──
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const newId = () => Date.now() + "" + Math.floor(Math.random() * 100000);
+  const txt = n => v => String(v == null ? "" : v).slice(0, n);
+  const numIn = (lo, hi, int) => v => {
+    let n = Number(v);
+    if (!Number.isFinite(n)) n = 0;
+    if (int) n = Math.floor(n);
+    return Math.min(hi, Math.max(lo, n));
+  };
+  const coord = max => v => {
+    const n = typeof v === "string" && v.trim() ? Number(v) : v;
+    return typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= max ? n : null;
+  };
+  const ITEM_FIELDS = {
+    id: v => (typeof v === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(v)) || (Number.isSafeInteger(v) && v >= 0) ? v : newId(),
+    name: txt(200),
+    url: v => typeof v === "string" && /^https?:\/\//i.test(v) ? v.slice(0, 4000) : "",
+    tag: v => typeof v === "string" && own(TAGS, v) ? v : "other",
+    note: txt(2000),
+    status: v => v === "been" ? "been" : "want",
+    list: txt(40),
+    lat: coord(90), lon: coord(180),
+    created: numIn(0, 1e14, false),
+    ty: v => Array.isArray(v) ? v.filter(s => typeof s === "string").slice(0, 5).map(s => s.slice(0, 20)) : [],
+    co: txt(60), ci: txt(60), di: txt(60), ad: txt(300), hr: txt(1000), shut: txt(20),
+    g: v => (typeof v === "string" || typeof v === "number") && /^\d{0,30}$/.test(String(v)) ? v : "",
+    stars: numIn(0, 5, true),
+    cost: numIn(0, 1e10, false),
+    day: numIn(0, 31, true),
+    ord: numIn(-1e16, 1e16, false),
+    end: txt(30),   // 活動結束日（親子、活動頁收藏時帶的，推播用）
+  };
+  function cleanItem(x) {
+    if (!x || typeof x !== "object" || Array.isArray(x)) return null;
+    const out = {};
+    for (const k of Object.keys(x)) if (own(ITEM_FIELDS, k) && x[k] !== undefined) out[k] = ITEM_FIELDS[k](x[k]);
+    if (!out.name) return null;
+    if (!own(out, "id")) out.id = newId();
+    return out;
+  }
+  const cleanItems = a => Array.isArray(a) ? a.map(cleanItem).filter(Boolean) : [];
+  const cleanPack = a => Array.isArray(a) ? a.filter(p => p && typeof p === "object" && !Array.isArray(p)) : null;
+  // 顯示用：天數、星等一律是範圍內的整數
+  const dayOf = x => { const n = Math.floor(Number(x.day) || 0); return n > 0 && n <= 31 ? n : 0; };
+  const starsOf = x => Math.min(5, Math.max(0, Math.floor(Number(x.stars) || 0)));
+
   function load() {
     try {
       const d = JSON.parse(localStorage.getItem(LS));
-      if (d && Array.isArray(d.items)) return d;
+      if (d && Array.isArray(d.items)) {
+        const before = JSON.stringify(d.items);
+        d.items = cleanItems(d.items);
+        if (JSON.stringify(d.items) !== before) {   // 洗掉了東西才寫回
+          try { localStorage.setItem(LS, JSON.stringify(d)); } catch (e) {}
+        }
+        return d;
+      }
     } catch (e) { /* 壞檔當空 */ }
     return { items: [] };
   }
@@ -123,7 +177,7 @@
   const planSibs = d => {
     const f = filterSel();
     return store.items
-      .filter(x => x.list === groupSel && (x.day || 0) === d && (f === "all" || x.status === f) && (d > 0 || F.match(x)))
+      .filter(x => x.list === groupSel && dayOf(x) === d && (f === "all" || x.status === f) && (d > 0 || F.match(x)))
       .sort((a, b) => (a.ord ?? a.created) - (b.ord ?? b.created));
   };
   // 兩站之間：直線距離＋估時（路線係數 1.3；步行 4.5 km/h、市區開車 30 km/h。只是估，不是導航）
@@ -136,7 +190,7 @@
   }
   const nt = v => "NT$" + Math.round(v).toLocaleString("zh-TW");
   function renderPlan(shown) {
-    const days = [...new Set(shown.map(i => i.day || 0))].sort((a, b) => (a || 99) - (b || 99));
+    const days = [...new Set(shown.map(dayOf))].sort((a, b) => (a || 99) - (b || 99));
     if (!days.includes(0)) days.push(0);
     // 預算（仿 Wanderlog／Funliday 旅費）：每筆填預估花費，算每天小計、總計、每人分攤
     const total = store.items.filter(x => x.list === groupSel).reduce((s, x) => s + (Number(x.cost) || 0), 0);
@@ -147,14 +201,14 @@
       const sub = arr.reduce((s, x) => s + (Number(x.cost) || 0), 0);
       return `<li class="plan-day">${d ? `<span class="plan-no" style="background:${col}">${d}</span>第 ${d} 天` : "還沒排天的" + (arr.length > PAGE ? "（" + arr.length + " 筆，先列 " + PAGE + " 筆，用篩選縮小）" : "")}${sub ? `<small class="tagchip">${nt(sub)}</small>` : ""}</li>` +
         (arr.length ? (d ? arr : arr.slice(0, PAGE)).map((it, i) => `${d && i ? legHtml(arr[i - 1], it) : ""}
-        <li class="todo-item" data-id="${it.id}">
+        <li class="todo-item" data-id="${esc(it.id)}">
           <span class="plan-no"${d ? ` style="background:${col}"` : ""}>${d ? i + 1 : "–"}</span>
           <span class="plan-name">${esc(it.name)}${it.lat == null ? `<small class="tagchip">沒標位置</small>` : ""}</span>
           <span class="plan-ctl">
             ${it.lat == null ? `<button type="button" class="todo-edit" data-place aria-label="標位置">標位置</button>` : ""}
             <select data-f="day" aria-label="第幾天">
               <option value="">未排</option>
-              ${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}"${(it.day || 0) === n ? " selected" : ""}>第${n}天</option>`).join("")}
+              ${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}"${dayOf(it) === n ? " selected" : ""}>第${n}天</option>`).join("")}
             </select>
             <input type="number" data-f="cost" min="0" max="9999999" inputmode="numeric" placeholder="花費" aria-label="預估花費" value="${Number(it.cost) || ""}">
             <button type="button" class="todo-edit" data-move="up" aria-label="往前移">${CH("up")}</button>
@@ -257,11 +311,12 @@
 
   // ── 清單畫面 ──
   function filterSel() { return document.querySelector('input[name="wfilter"]:checked').value; }
+  // 只回 http(s) 網址；放進 href 前仍要跳脫
   function gmapsUrl(it) {
-    if (A.isMaps(it.url)) return it.url;
+    if (typeof it.url === "string" && /^https?:\/\//i.test(it.url) && A.isMaps(it.url)) return it.url;
     if (it.g && /^\d+$/.test(it.g)) return "https://www.google.com/maps?cid=" + it.g;   // 直接開到那家店
     return it.lat != null && !it.ad
-      ? "https://www.google.com/maps/search/?api=1&query=" + it.lat + "," + it.lon
+      ? "https://www.google.com/maps/search/?api=1&query=" + Number(it.lat) + "," + Number(it.lon)
       : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.name + (it.ad ? " " + it.ad : ""));
   }
   let editId = null;   // 展開備註編輯的那一筆
@@ -308,7 +363,7 @@
     return `
       <li class="todo-item${it.status === "been" ? " is-done" : ""}" data-id="${esc(it.id)}">
         <label><input type="checkbox" ${it.status === "been" ? "checked" : ""} aria-label="去過了：${esc(it.name)}">
-          <span>${esc(it.name)}${types.map(tag).join("")}${F.place(it) ? tag(F.place(it)) : ""}${it.shut ? `<small class="tagchip tagchip--due">${esc(it.shut)}</small>` : ""}${it.list && groupSel === "all" ? tag(it.list) : ""}${it.url && !A.isMaps(it.url) ? tag(hostOf(it.url)) : ""}${it.status === "been" && it.stars ? tag("★".repeat(it.stars)) : ""}${near && it.lat != null ? tag("距你 " + fmtKm(distKm(mePos, [it.lat, it.lon]))) : ""}</span></label>
+          <span>${esc(it.name)}${types.map(tag).join("")}${F.place(it) ? tag(F.place(it)) : ""}${it.shut ? `<small class="tagchip tagchip--due">${esc(it.shut)}</small>` : ""}${it.list && groupSel === "all" ? tag(it.list) : ""}${it.url && !A.isMaps(it.url) ? tag(hostOf(it.url)) : ""}${it.status === "been" && starsOf(it) ? tag("★".repeat(starsOf(it))) : ""}${near && it.lat != null ? tag("距你 " + fmtKm(distKm(mePos, [it.lat, it.lon]))) : ""}</span></label>
         ${it.url && !A.isMaps(it.url) ? `<a class="linkchip" href="${safeUrl(it.url)}" style="font-size:var(--text-xs)">原文</a>` : ""}
         <a class="linkchip" href="${esc(gmapsUrl(it))}" style="font-size:var(--text-xs)">Google 地圖</a>
         <button type="button" class="todo-edit${editId === it.id ? " is-on" : ""}" data-note aria-label="編輯 ${esc(it.name)}" aria-expanded="${editId === it.id}">✎</button>
@@ -325,7 +380,7 @@
     const pool = store.items.filter(it =>
       (f === "all" || it.status === f) && (groupSel === "all" || it.list === groupSel));
     const planning = planMode && groupSel !== "all";
-    let shown = pool.filter(it => F.match(it) || (planning && it.day > 0));
+    let shown = pool.filter(it => F.match(it) || (planning && dayOf(it) > 0));
     F.draw(pool);
     const by = $("#w-sort").value;
     if (by) shown = F.sort(shown, by);
@@ -377,7 +432,7 @@
       $("#map").scrollIntoView({ block: "center" });
     } else if (e.target.closest("[data-move]")) {
       const dir = e.target.closest("[data-move]").dataset.move;
-      const arr = planSibs(it.day || 0);
+      const arr = planSibs(dayOf(it));
       arr.forEach((x, i) => { x.ord = i; });
       const i = arr.indexOf(it), j = dir === "up" ? i - 1 : i + 1;
       if (j < 0 || j >= arr.length) return;
@@ -467,7 +522,7 @@
   // 地點清單（從 Google 地圖整理來的）：加進來，不取代；已經有的只補空欄位，打勾、備註、行程都不動
   function importPlaces(d, items) {
     const list = String(d.list || "匯入的").slice(0, 20);
-    const ok = items.filter(x => x && x.name);
+    const ok = cleanItems(items);
     const same = x => store.items.find(y => x.g && y.g ? y.g === x.g : y.list === list && y.name === x.name);
     const fresh = ok.filter(x => !same(x));
     if (!confirm("把 " + fresh.length + " 筆加進「" + list + "」？" + (ok.length > fresh.length ? "另外 " + (ok.length - fresh.length) + " 筆已經有了，只補上缺的資料。" : "") + "不會動到原有的。")) return;
@@ -493,8 +548,11 @@
         if (d.kind === "places") { importPlaces(d, items); e.target.value = ""; return; }
         const shared = store.rooms && Object.keys(store.rooms).length;
         if (!confirm("匯入 " + items.length + " 筆，會把現有 " + store.items.length + " 筆（含所有清單）整份換掉，無法復原。" + (shared ? "共編中的清單也會改到旅伴那邊。" : "") + "要繼續嗎？")) { e.target.value = ""; return; }
-        store.items = items.filter(x => x && x.name);
-        if (d.pack && typeof d.pack === "object" && !Array.isArray(d.pack)) store.pack = d.pack;
+        store.items = cleanItems(items);
+        if (d.pack && typeof d.pack === "object" && !Array.isArray(d.pack)) {
+          store.pack = {};
+          for (const [k, v] of Object.entries(d.pack)) { const p = cleanPack(v); if (p) store.pack[k] = p; }
+        }
         if (d.split && typeof d.split === "object" && !Array.isArray(d.split)) store.split = d.split;
         save(); render();
       } catch (err) { alert("讀不懂這個備份檔：" + err.message); }
@@ -525,7 +583,7 @@
     if (planMode && groupSel !== "all") {
       // 排行程：每天一色，照順序連線、標號
       const pts = [];
-      const days = [...new Set(lastShown.map(i => i.day || 0))].filter(d => d > 0).sort((a, b) => a - b);
+      const days = [...new Set(lastShown.map(dayOf))].filter(d => d > 0).sort((a, b) => a - b);
       for (const d of days) {
         const col = DAY_COLOR[(d - 1) % DAY_COLOR.length];
         const line = [];
@@ -534,12 +592,12 @@
           const ll = [it.lat, it.lon];
           line.push(ll); pts.push(ll);
           L.marker(ll, { icon: L.divIcon({ className: "mapnum", html: `<i style="background:${col}">${i + 1}</i>`, iconSize: [22, 22], iconAnchor: [11, 11] }) })
-            .addTo(layer).bindPopup(`<strong>${esc(it.name)}</strong>（第 ${d} 天第 ${i + 1} 站）<br><a href="${gmapsUrl(it)}">Google 地圖</a>`);
+            .addTo(layer).bindPopup(`<strong>${esc(it.name)}</strong>（第 ${d} 天第 ${i + 1} 站）<br><a href="${esc(gmapsUrl(it))}">Google 地圖</a>`);
         });
         if (line.length > 1) L.polyline(line, { color: col, weight: 3, opacity: 0.85 }).addTo(layer);
       }
       for (const it of lastShown) {   // 還沒排天的畫灰點
-        if (it.lat == null || (it.day || 0) > 0) continue;
+        if (it.lat == null || dayOf(it) > 0) continue;
         pts.push([it.lat, it.lon]);
         L.circleMarker([it.lat, it.lon], { radius: 7, weight: 2, color: "#ffffff", fillColor: BEEN_COLOR, fillOpacity: 1 })
           .addTo(layer).bindPopup(`<strong>${esc(it.name)}</strong>（還沒排天）`);
@@ -557,7 +615,7 @@
       }).addTo(layer);
       m.bindPopup(`<strong>${esc(it.name)}</strong>（${TAGS[it.tag] || "其他"}${it.status === "been" ? "，去過" : ""}${it.list ? "，" + esc(it.list) : ""}）` +
         (it.note ? `<br>${esc(it.note.slice(0, 80))}${it.note.length > 80 ? "…" : ""}` : "") +
-        `<br><a href="${gmapsUrl(it)}">Google 地圖</a>` + (it.url ? `　<a href="${safeUrl(it.url)}">原文</a>` : ""));
+        `<br><a href="${esc(gmapsUrl(it))}">Google 地圖</a>` + (it.url ? `　<a href="${safeUrl(it.url)}">原文</a>` : ""));
       pts.push([it.lat, it.lon]);
     }
     if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 15 });
@@ -629,7 +687,7 @@
         .addTo(bikeLayer)
         .bindPopup(`<strong>${esc(s.name)}</strong><br>可借 ${s.rent}｜可還 ${s.ret}` +
           (s.t ? `<br>資料時間 ${esc(s.t)}` : "") +
-          `<br><a href="${gmapsUrl(s)}" target="_blank" rel="noopener">Google 地圖</a>`);
+          `<br><a href="${esc(gmapsUrl(s))}" target="_blank" rel="noopener">Google 地圖</a>`);
     }
   }
   async function refreshBikes() {
@@ -691,7 +749,7 @@
         { headers: { "Accept-Language": "zh-TW" } });
       const list = await r.json();
       box.innerHTML = list.length ? list.map(p =>
-        `<li class="todo-item"><button type="button" class="linkchip" data-lat="${p.lat}" data-lon="${p.lon}" style="text-align:left">${esc(p.display_name).slice(0, 80)}</button></li>`).join("")
+        `<li class="todo-item"><button type="button" class="linkchip" data-lat="${esc(p.lat)}" data-lon="${esc(p.lon)}" style="text-align:left">${esc(String(p.display_name).slice(0, 80))}</button></li>`).join("")
         : '<li class="result-note">找不到，換個關鍵字，或直接點地圖標位置。</li>';
     } catch (e) {
       box.innerHTML = '<li class="result-note">搜尋服務連不上，直接點地圖標位置也可以。</li>';
@@ -803,18 +861,19 @@
         confirm("把分享來的清單「" + list + "」（" + d.i.length + " 筆）加進你的待去清單？不會動到你原有的。")) {
         for (const x of d.i) {
           if (!x || !x.n) continue;
-          store.items.push({
-            id: Date.now() + "" + Math.floor(Math.random() * 100000),
-            name: String(x.n).slice(0, 40), tag: TAGS[x.t] ? x.t : "other",
-            status: x.s === "been" ? "been" : "want", list,
+          const it = cleanItem({   // 先照分享格式截短，再過同一套逐欄檢查
+            id: newId(),
+            name: String(x.n).slice(0, 40), tag: x.t,
+            status: x.s, list,
             lat: typeof x.la === "number" ? x.la : null, lon: typeof x.lo === "number" ? x.lo : null,
             day: Number(x.d) || 0, ord: Number(x.o) || 0, cost: Math.max(0, Number(x.c) || 0),
-            url: /^https?:\/\//i.test(x.u) ? String(x.u).slice(0, 300) : "",
+            url: typeof x.u === "string" && /^https?:\/\//i.test(x.u) ? x.u.slice(0, 300) : "",
             note: String(x.m || "").slice(0, 200), created: Date.now(),
             ty: Array.isArray(x.y) ? x.y.slice(0, 2).map(v => String(v).slice(0, 20)) : [],
             co: Array.isArray(x.p) ? String(x.p[0] || "").slice(0, 20) : "", ci: Array.isArray(x.p) ? String(x.p[1] || "").slice(0, 20) : "", di: Array.isArray(x.p) ? String(x.p[2] || "").slice(0, 20) : "",
-            hr: F.normal(String(x.h || "").slice(0, 600)), g: /^\d+$/.test(x.g || "") ? x.g : "",
+            hr: F.normal(String(x.h || "").slice(0, 600)), g: typeof x.g === "string" && /^\d+$/.test(x.g) ? x.g : "",
           });
+          if (it) store.items.push(it);
         }
         groupSel = list;
         save();
@@ -830,7 +889,7 @@
     const li = e.target.closest(".todo-item");
     if (!e.target.closest(".plan-no") || !li) return;
     const it = store.items.find(x => String(x.id) === li.dataset.id);
-    if (!it || !(it.day > 0)) return;
+    if (!it || !(dayOf(it) > 0)) return;
     drag = { it };
     li.classList.add("is-drag");
     e.preventDefault();
@@ -841,14 +900,14 @@
     const over = el && el.closest ? el.closest("#w-list .todo-item") : null;
     if (!over) return;
     const other = store.items.find(x => String(x.id) === over.dataset.id);
-    if (!other || other === drag.it || (other.day || 0) !== drag.it.day) return;
-    const arr = planSibs(drag.it.day);
+    if (!other || other === drag.it || dayOf(other) !== dayOf(drag.it)) return;
+    const arr = planSibs(dayOf(drag.it));
     const ai = arr.indexOf(drag.it), bi = arr.indexOf(other);
     if (ai < 0 || bi < 0) return;
     arr.splice(ai, 1); arr.splice(bi, 0, drag.it);
     arr.forEach((x, i) => { x.ord = i; });
     render();
-    const nl = document.querySelector('#w-list .todo-item[data-id="' + drag.it.id + '"]');
+    const nl = [...document.querySelectorAll("#w-list .todo-item")].find(x => x.dataset.id === String(drag.it.id));
     if (nl) nl.classList.add("is-drag");
   });
   const dragEnd = () => {
@@ -861,7 +920,7 @@
 
   // ── 路線最佳化（仿 Wanderlog route optimizer：每天從第一站出發，依直線距離就近往下排） ──
   const daySibsAll = d => store.items
-    .filter(x => x.list === groupSel && (x.day || 0) === d)
+    .filter(x => x.list === groupSel && dayOf(x) === d)
     .sort((a, b) => (a.ord ?? a.created) - (b.ord ?? b.created));
   $("#w-opt").addEventListener("click", () => {
     if (!confirm("會改掉手排的順序，無法復原。要最佳化嗎？")) return;
@@ -959,8 +1018,8 @@
     replace(name, items, pack, split) {               // 遠端 → 本機：整包替換該清單
       window.__jdxsRemoteWrite = true;
       store.items = store.items.filter(x => x.list !== name)
-        .concat((items || []).filter(x => x && x.name).map(x => ({ ...x, list: name })));
-      if (Array.isArray(pack)) store.pack[name] = pack;
+        .concat(cleanItems(items).map(x => ({ ...x, list: name })));
+      if (Array.isArray(pack)) store.pack[name] = cleanPack(pack);
       if (split) store.split[name] = split;
       save(); render();
       window.__jdxsRemoteWrite = false;

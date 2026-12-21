@@ -69,6 +69,12 @@
   let selected = BY_DATE[TODAY] ? TODAY : null;
 
   // ── 待辦（存 localStorage；登入後由 account.js 逐筆同步到自己的帳號） ──
+  const COLORS = { "accent": "var(--color-accent)", "accent-2": "var(--color-accent-2)", "mint": "var(--color-mint-deep)", "accent-3": "var(--color-accent-3)", "kraft": "var(--color-kraft)" };
+  const PRI_TAG = { hi: "高", lo: "低" };
+  const ICONS = window.TODO_ICONS || {};
+  const ICON_NAMES = window.TODO_ICON_NAMES || {};
+  const PRI_RANK = { hi: 0, md: 1, lo: 2 };
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const LS_KEY = "jdxs_todos_v1";
   let seen;   // 手上這份是從哪個內容讀來的
   function loadStore() {
@@ -78,6 +84,7 @@
       const d = JSON.parse(seen);
       if (d && Array.isArray(d.todos)) s = d;
     } catch (e) { /* 讀不到就當空 */ }
+    if (s) s.todos = s.todos.map(t => cleanTodo(t, 0, null, true)).filter(Boolean);   // 載入時也逐筆檢查，不改編號
     s = s || { todos: [], filters: [], lastBackup: null };
     if (!Array.isArray(s.filters)) s.filters = [];   // 舊備份沒有這欄
     if (!s.checks || typeof s.checks !== "object") s.checks = {};   // 重複待辦「哪一天有勾」的紀錄
@@ -96,12 +103,9 @@
   ["jdxs:ledger", "storage", "pageshow"].forEach(ev => window.addEventListener(ev, refreshStore));
   ["visibilitychange", "prerenderingchange"].forEach(ev => document.addEventListener(ev, refreshStore));
   window.JDXS_LEDGER_LIVE = true;
-  const COLORS = { "accent": "var(--color-accent)", "accent-2": "var(--color-accent-2)", "mint": "var(--color-mint-deep)", "accent-3": "var(--color-accent-3)", "kraft": "var(--color-kraft)" };
-  const PRI_TAG = { hi: "高", lo: "低" };
-  const ICONS = window.TODO_ICONS || {};
-  const ICON_NAMES = window.TODO_ICON_NAMES || {};
-  const iconHtml = (t, cls) => t.icon && ICONS[t.icon] ? `<i class="${cls}">${ICONS[t.icon]}</i>` : "";
-  const PRI_RANK = { hi: 0, md: 1, lo: 2 };
+  const iconHtml = (t, cls) => typeof t.icon === "string" && own(ICONS, t.icon) ? `<i class="${cls}">${ICONS[t.icon]}</i>` : "";
+  const colorOf = (t, dflt) => own(COLORS, t.color) ? COLORS[t.color] : dflt;
+  const repeatTag = t => own(REPEAT_TAG, t.repeat) ? REPEAT_TAG[t.repeat] : "";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let editId = null;   // 目前展開編輯面板的待辦
 
@@ -142,9 +146,9 @@
       if (key === TODAY) cls += " cal__d--today";
       if (key === selected) cls += " cal__d--sel";
       const state = info ? (info.off ? (info.name ? "放假，" + info.name : "放假") : (info.makeup ? "補班日" : "上班日")) : "";
-      const dts = todosFor(key).slice(0, 3).map(t => t.icon && ICONS[t.icon]
-        ? `<i class="cal__ic" style="color:${COLORS[t.color] || "var(--color-ink-2)"}">${ICONS[t.icon]}</i>`
-        : `<i style="background:${COLORS[t.color] || COLORS.accent}"></i>`).join("");
+      const dts = todosFor(key).slice(0, 3).map(t => typeof t.icon === "string" && own(ICONS, t.icon)
+        ? `<i class="cal__ic" style="color:${colorOf(t, "var(--color-ink-2)")}">${ICONS[t.icon]}</i>`
+        : `<i style="background:${colorOf(t, COLORS.accent)}"></i>`).join("");
       cells += `<button type="button" class="${cls}" data-day="${key}" aria-label="${curM}月${dd}日，${state}">
         <span class="num">${dd}</span>${label ? `<small>${label}</small>` : ""}${dts ? `<span class="cal__todos">${dts}</span>` : ""}</button>`;
     }
@@ -271,9 +275,9 @@
           <span class="num">${Number(key.slice(4, 6))}/${Number(key.slice(6, 8))}</span>（${WD[i]}）
           ${info && info.off && info.name ? `<small>${shortName(info.name)}</small>` : (info && info.makeup ? "<small>補班</small>" : "")}
         </button>
-        ${list.map(t => `<div class="wk-todo${isDone(t, key) ? " is-done" : ""}" data-id="${t.id}" data-key="${key}" draggable="${t.repeat === "none"}">
-          <i style="background:${COLORS[t.color] || COLORS.accent}"></i>${iconHtml(t, "li-ic")}<span>${esc(t.text)}</span>
-          ${t.repeat === "none" ? `<span class="wk-move"><button type="button" data-mv="-1" aria-label="移到前一天">◀</button><button type="button" data-mv="1" aria-label="移到後一天">▶</button></span>` : `<em>${REPEAT_TAG[t.repeat]}</em>`}
+        ${list.map(t => `<div class="wk-todo${isDone(t, key) ? " is-done" : ""}" data-id="${esc(t.id)}" data-key="${key}" draggable="${t.repeat === "none"}">
+          <i style="background:${colorOf(t, COLORS.accent)}"></i>${iconHtml(t, "li-ic")}<span>${esc(t.text)}</span>
+          ${t.repeat === "none" ? `<span class="wk-move"><button type="button" data-mv="-1" aria-label="移到前一天">◀</button><button type="button" data-mv="1" aria-label="移到後一天">▶</button></span>` : `<em>${repeatTag(t)}</em>`}
         </div>`).join("") || '<p class="wk-empty">－</p>'}
       </div>`;
     }).join("");
@@ -423,15 +427,15 @@
     const subsDone = subs.filter(s => s.done).length;
     const done = isDone(t, occKey);
     const editing = editId === t.id + "|" + occKey;   // 以「id＋那一天」辨識，重複待辦只展開被按的那一列
-    return `<li class="todo-item${done ? " is-done" : ""}" data-id="${t.id}" data-key="${occKey}">
+    return `<li class="todo-item${done ? " is-done" : ""}" data-id="${esc(t.id)}" data-key="${occKey}">
       <label><input type="checkbox" ${done ? "checked" : ""} aria-label="完成">
-        <i style="background:${COLORS[t.color] || COLORS.accent}"></i>${iconHtml(t, "li-ic")}
+        <i style="background:${colorOf(t, COLORS.accent)}"></i>${iconHtml(t, "li-ic")}
         ${showDate ? `<span class="num" style="color:var(--color-muted)">${fmtKey(occKey)}</span>` : ""}
-        ${PRI_TAG[t.pri] ? `<b class="todo-pri todo-pri--${t.pri}">${PRI_TAG[t.pri]}</b>` : ""}
+        ${own(PRI_TAG, t.pri) ? `<b class="todo-pri todo-pri--${t.pri}">${PRI_TAG[t.pri]}</b>` : ""}
         <span>${esc(t.text)}${(t.tags || []).map(g => `<small class="tagchip">${esc(g)}</small>`).join("")}</span></label>
       ${subs.length ? `<em class="num" title="子任務完成數">${subsDone}/${subs.length}</em>` : ""}
       ${t.note ? `<em title="${esc(t.note)}">備註</em>` : ""}
-      ${t.repeat !== "none" ? `<em>${REPEAT_TAG[t.repeat]}${t.repeat === "daily" ? "" : " " + fmtKey(t.date)}</em>` : ""}
+      ${t.repeat !== "none" ? `<em>${repeatTag(t)}${t.repeat === "daily" ? "" : " " + fmtKey(t.date)}</em>` : ""}
       <button type="button" class="todo-edit${editing ? " is-on" : ""}" aria-label="編輯詳情" aria-expanded="${editing}">✎</button>
       <button type="button" class="todo-del" aria-label="刪除">✕</button>
       ${editing ? editorHtml(t) : ""}</li>`;
@@ -696,7 +700,7 @@
         else { if (i === 0) continue; break; }          // 今天還沒勾不中斷
       }
       return `<div class="habit">
-        <span class="habit__name"><i style="background:${COLORS[t.color] || COLORS.accent}"></i>${esc(t.text)}<em>${REPEAT_TAG[t.repeat]}</em></span>
+        <span class="habit__name"><i style="background:${colorOf(t, COLORS.accent)}"></i>${esc(t.text)}<em>${repeatTag(t)}</em></span>
         <span class="habit__dots">${cells.join("")}</span>
         <span class="habit__stat num">連續 ${streak} 次，28 天內 ${hit}/${due}</span>
       </div>`;
@@ -762,32 +766,43 @@
     saveStore(); renderAgenda();
   });
 
-  // 匯入備份時檢查一筆待辦：不合格回 null，合格回照程式實際用到的型別重建的新物件
-  function cleanTodo(t, i, ids) {
+  // 一筆待辦逐欄檢查（匯入、載入共用）：不合格回 null。
+  // 匯入（onLoad 為 false）：照固定欄位重建、編號不合格或重複就換新。
+  // 載入（onLoad 為 true）：只留原有的欄位、照原本的欄位順序、不改編號，正常資料洗完內容不變。
+  function cleanTodo(t, i, ids, onLoad) {
+    const TODO_KEYS = ["id", "date", "text", "color", "icon", "repeat", "pri", "tags", "note", "subs", "done"];
     if (!t || typeof t !== "object" || Array.isArray(t)) return null;
     if (typeof t.date !== "string" || !/^\d{8}$/.test(t.date)) return null;
     const dt = new Date(t.date.slice(0, 4), t.date.slice(4, 6) - 1, t.date.slice(6, 8));
-    if (keyOf(dt) !== t.date) return null;                       // 月日不存在（如 20260230）
+    if (dt.getFullYear() + pad2(dt.getMonth() + 1) + pad2(dt.getDate()) !== t.date) return null;   // 月日不存在（如 20260230）
     if (t.text == null || typeof t.text === "object") return null;
-    const text = String(t.text).trim().slice(0, 60);
-    if (!text) return null;
-    let id = t.id == null || typeof t.id === "object" ? "" : String(t.id);
-    if (!id || id.includes(":") || id.includes("|") || ids.has(id)) id = Date.now() + "" + i + Math.floor(Math.random() * 100000);
-    ids.add(id);
+    const text = (onLoad ? String(t.text) : String(t.text).trim()).slice(0, 80);   // 快速輸入框最多 80 字
+    if (!text.trim()) return null;
+    let id;
+    if (onLoad) id = typeof t.id === "string" || Number.isFinite(t.id) ? t.id : undefined;
+    else {
+      id = t.id == null || typeof t.id === "object" ? "" : String(t.id);
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(id) || ids.has(id)) id = Date.now() + "" + i + Math.floor(Math.random() * 100000);
+      ids.add(id);
+    }
     const REPEATS = ["none", "daily", "weekly", "monthly", "yearly"];
     const strs = a => (Array.isArray(a) ? a : []).filter(s => typeof s === "string");
-    return {
+    const v = {
       id, date: t.date, text,
-      color: Object.prototype.hasOwnProperty.call(COLORS, t.color) ? t.color : "accent",
-      icon: typeof t.icon === "string" && ICONS[t.icon] ? t.icon : "",
+      color: own(COLORS, t.color) ? t.color : "accent",
+      icon: typeof t.icon === "string" && (own(ICONS, t.icon) || (onLoad && /^[A-Za-z0-9_-]{1,30}$/.test(t.icon) && !(t.icon in Object.prototype))) ? t.icon : "",
       repeat: REPEATS.includes(t.repeat) ? t.repeat : "none",
-      pri: PRI_RANK[t.pri] !== undefined && Object.prototype.hasOwnProperty.call(PRI_RANK, t.pri) ? t.pri : "md",
-      tags: strs(t.tags).map(s => s.trim().slice(0, 20)).filter(Boolean).slice(0, 5),
+      pri: own(PRI_RANK, t.pri) ? t.pri : "md",
+      tags: strs(t.tags).map(s => s.trim().slice(0, 60)).filter(Boolean).slice(0, 40),
       note: t.note == null || typeof t.note === "object" ? "" : String(t.note).slice(0, 200),
       subs: (Array.isArray(t.subs) ? t.subs : []).filter(s => s && typeof s === "object" && s.text != null && typeof s.text !== "object")
         .map(s => ({ text: String(s.text).slice(0, 40), done: !!s.done })),
       done: !!t.done,
     };
+    if (!onLoad) return Object.fromEntries(TODO_KEYS.map(k => [k, v[k]]));
+    const out = {};
+    for (const k of Object.keys(t)) if (own(v, k) && v[k] !== undefined) out[k] = v[k];
+    return out;
   }
 
   $("#todo-import").addEventListener("change", e => {

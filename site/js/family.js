@@ -160,11 +160,11 @@ function renderFamily() {
 
 function todoHtml(d, t) {
   return `<li class="todo-item">
-    <input type="checkbox" data-done="${d.id}" ${t.done ? "checked" : ""} aria-label="完成">
+    <input type="checkbox" data-done="${esc(d.id)}" ${t.done ? "checked" : ""} aria-label="完成">
     <span style="flex:1;overflow-wrap:anywhere;${t.done ? "text-decoration:line-through;color:var(--color-muted)" : ""}">${esc(t.text)}
       ${t.scope === "shared" ? `<small class="tagchip">共用</small>` : ""}
       <small style="color:var(--color-muted)">${esc(ownerName(t.owner))}</small></span>
-    <button type="button" class="todo-del" data-del="${d.id}" data-text="${esc(t.text)}" data-shared="${t.scope === "shared" ? "1" : ""}" aria-label="刪除">✕</button>
+    <button type="button" class="todo-del" data-del="${esc(d.id)}" data-text="${esc(t.text)}" data-shared="${t.scope === "shared" ? "1" : ""}" aria-label="刪除">✕</button>
   </li>`;
 }
 const ownerName = uid => ((famData && famData.members && famData.members[uid]) || {}).name || "";

@@ -69,7 +69,17 @@
   }
 
   // ── Google 地圖分享來的東西 ──
-  const isMaps = u => /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.[a-z.]+|(www\.)?google\.[a-z.]+\/maps)/i.test(u || "");
+  // 解析網址後比對主機：maps.app.goo.gl、goo.gl/maps、maps.google.*、(www.)google.*/maps（* 為 Google 各國網域）
+  function isMaps(u) {
+    if (typeof u !== "string" || !/^https?:\/\//i.test(u)) return false;
+    let p;
+    try { p = new URL(u); } catch (e) { return false; }
+    const h = p.hostname.toLowerCase(), atMaps = /^\/maps(\/|$)/.test(p.pathname);
+    if (h === "maps.app.goo.gl") return true;
+    if (h === "goo.gl") return atMaps;
+    const g = h.match(/^(www\.|maps\.)?google\.(com|com\.[a-z]{2}|co\.[a-z]{2}|[a-z]{2})$/);
+    return !!g && (g[1] === "maps." || atMaps);
+  }
   /** 完整的 Google 地圖網址裡就有店名和座標；短網址沒有。 */
   function fromUrl(u) {
     const out = {};

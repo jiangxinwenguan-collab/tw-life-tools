@@ -27,11 +27,36 @@
   const CAT_NAME = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
   const CAT_TINT = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
 
+  // 每筆逐欄檢查（載入、匯入共用）：格式不合格回 null；照原本的欄位順序重建，正常資料洗完內容不變
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const ENTRY_KEYS = ["id", "date", "amount", "cat", "note", "type"];
+  function cleanEntry(x) {
+    if (!x || typeof x !== "object" || Array.isArray(x)) return null;
+    const date = x.date, amount = Number(x.amount);
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    const dt = new Date(date + "T00:00:00");
+    if (isNaN(dt) || dt.getFullYear() !== Number(date.slice(0, 4)) || dt.getMonth() + 1 !== Number(date.slice(5, 7)) || dt.getDate() !== Number(date.slice(8, 10))) return null;
+    if (!Number.isFinite(amount) || amount <= 0) return null;
+    if (x.type !== "exp" && x.type !== "inc") return null;
+    const v = {
+      id: typeof x.id === "string" || Number.isFinite(x.id) ? x.id : undefined,   // 載入時不改編號（同步靠編號對應）
+      date, amount,
+      cat: own(CAT_NAME, x.cat) ? x.cat : "other",
+      note: (x.note == null ? "" : String(x.note)).slice(0, 50),
+      type: x.type,
+    };
+    const out = {};
+    for (const k of [...Object.keys(x), ...ENTRY_KEYS]) if (own(v, k) && v[k] !== undefined && !own(out, k)) out[k] = v[k];
+    return out;
+  }
+
   let store, seen;   // seen＝手上這份是從哪個內容讀來的
   function readStore() {
     seen = localStorage.getItem(KEY);
     try { store = JSON.parse(seen) || {}; } catch (e) { store = {}; }
+    if (!store || typeof store !== "object" || Array.isArray(store)) store = {};
     if (!Array.isArray(store.entries)) store.entries = [];
+    else store.entries = store.entries.map(cleanEntry).filter(Boolean);
     if (typeof store.budget !== "number") store.budget = null;
   }
   readStore();
@@ -171,22 +196,22 @@
     const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
     $("#m-catbars").innerHTML = cats.map(([k, v]) => `
       <div style="display:flex;align-items:center;gap:var(--space-xs);margin-bottom:var(--space-2xs)">
-        <span style="flex:0 0 3.5em">${CAT_NAME[k] || k}</span>
-        <span style="flex:1;height:12px;border-radius:var(--radius-input);background:var(--color-paper-3);overflow:hidden"><span style="display:block;height:100%;width:${exp ? Math.max(2, Math.round(v / exp * 100)) : 0}%;background:${CAT_TINT[k] || "var(--color-sand)"}"></span></span>
+        <span style="flex:0 0 3.5em">${own(CAT_NAME, k) ? CAT_NAME[k] : "其他"}</span>
+        <span style="flex:1;height:12px;border-radius:var(--radius-input);background:var(--color-paper-3);overflow:hidden"><span style="display:block;height:100%;width:${exp ? Math.max(2, Math.round(v / exp * 100)) : 0}%;background:${own(CAT_TINT, k) ? CAT_TINT[k] : "var(--color-sand)"}"></span></span>
         <span class="num" style="flex:0 0 5.5em;text-align:right">${fmt(v)}</span>
       </div>`).join("") || (list.length ? "" : "");
 
     // 明細（日期新到舊）
-    const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+    const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id)));
     let lastDate = "";
     $("#m-list").innerHTML = sorted.length ? sorted.map(x => {
       const head = x.date !== lastDate ? `<li class="result-note num" style="padding:var(--space-2xs) 0 0">${esc(x.date.slice(5).replace("-", "/"))}</li>` : "";
       lastDate = x.date;
       return head + `<li class="todo-item">
-        <small class="tagchip" style="margin-left:0;background:color-mix(in oklab, ${CAT_TINT[x.cat] || "var(--color-paper-3)"} 55%, transparent)">${CAT_NAME[x.cat] || "其他"}</small>
+        <small class="tagchip" style="margin-left:0;background:color-mix(in oklab, ${own(CAT_TINT, x.cat) ? CAT_TINT[x.cat] : "var(--color-paper-3)"} 55%, transparent)">${own(CAT_NAME, x.cat) ? CAT_NAME[x.cat] : "其他"}</small>
         <span style="flex:1;overflow-wrap:anywhere">${esc(x.note || "")}</span>
         <span class="num" style="font-weight:600;${x.type === "inc" ? "color:var(--color-ink)" : ""}">${x.type === "inc" ? "+" : "−"}${fmt(x.amount)}</span>
-        <button type="button" class="todo-del" data-mdel="${x.id}" aria-label="刪除">✕</button>
+        <button type="button" class="todo-del" data-mdel="${esc(x.id)}" aria-label="刪除">✕</button>
       </li>`;
     }).join("") : '<li class="result-note" style="padding:var(--space-2xs) 0">這個月還沒有記帳。</li>';
     $("#m-count").textContent = `共 ${store.entries.length} 筆`;
@@ -211,22 +236,12 @@
       // 逐筆重建，只留格式合格的
       const ids = new Set(), entries = [];
       j.entries.forEach((x, i) => {
-        if (!x || typeof x !== "object") return;
-        const date = x.date, amount = Number(x.amount);
-        if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
-        const dt = new Date(date + "T00:00:00");
-        if (isNaN(dt) || dt.getFullYear() !== Number(date.slice(0, 4)) || dt.getMonth() + 1 !== Number(date.slice(5, 7)) || dt.getDate() !== Number(date.slice(8, 10))) return;
-        if (!Number.isFinite(amount) || amount <= 0) return;
-        if (x.type !== "exp" && x.type !== "inc") return;
-        let id = x.id == null ? "" : String(x.id);
-        if (!id || ids.has(id)) id = Date.now() + "" + i + Math.floor(Math.random() * 1000);
+        const c = cleanEntry(x);
+        if (!c) return;
+        let id = c.id == null ? "" : String(c.id);
+        if (!/^[A-Za-z0-9_-]{1,64}$/.test(id) || ids.has(id)) id = Date.now() + "" + i + Math.floor(Math.random() * 1000);
         ids.add(id);
-        entries.push({
-          id, date, amount,
-          cat: Object.prototype.hasOwnProperty.call(CAT_NAME, x.cat) ? x.cat : "other",
-          note: (x.note == null ? "" : String(x.note)).slice(0, 50),
-          type: x.type,
-        });
+        entries.push({ id, date: c.date, amount: c.amount, cat: c.cat, note: c.note, type: c.type });
       });
       const skipped = j.entries.length - entries.length;
       const b = Number(j.budget);
