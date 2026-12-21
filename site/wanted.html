@@ -52,7 +52,7 @@
     <p class="result-note" id="share-note" role="status" aria-live="polite" hidden style="color:var(--color-ink);background:color-mix(in oklab, var(--color-mint) 45%, transparent);border-radius:var(--radius-input);padding:var(--space-xs) var(--space-sm)"></p>
 
     <form id="w-form" class="todo-form" aria-label="新增待去" style="max-width:48rem">
-      <input type="url" id="w-url" placeholder="貼上連結（IG、脆、網頁，可不填）" autocomplete="off" aria-label="連結" style="flex:1 1 14rem">
+      <input type="text" inputmode="url" autocapitalize="off" autocorrect="off" id="w-url" placeholder="貼上連結（IG、脆、網頁，可不填）" autocomplete="off" aria-label="連結" style="flex:1 1 14rem">
       <input type="text" id="w-name" maxlength="40" placeholder="名稱，例：鹽埕阿婆冰" required autocomplete="off" aria-label="名稱" style="flex:1 1 10rem">
       <select id="w-tag" aria-label="分類">
         <option value="food">美食</option>
@@ -78,6 +78,7 @@
           <label class="key"><input type="radio" name="wfilter" value="all"><span>全部</span></label>
         </div>
         <label class="key"><input type="checkbox" id="w-near"><span>離我最近</span></label>
+        <span class="result-note" id="w-near-note" role="status" aria-live="polite"></span>
         <span class="result-note" id="w-count"></span>
       </div>
       <div class="calbar" style="margin-bottom:var(--space-xs)">

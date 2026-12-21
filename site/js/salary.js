@@ -60,7 +60,9 @@
 
     $("#level-note").textContent = salary > D.labor[D.labor.length - 1]
       ? "月薪超過勞保最高投保薪資 " + money(D.labor[D.labor.length - 1]) + "，勞保以最高級計。"
-      : "";
+      : salary < R.minWage
+        ? "低於基本工資 " + money(R.minWage) + " 元，勞健保照最低投保級距算；部分工時請另查。"
+        : "";
   }
 
   $("#calc-form").addEventListener("input", render);

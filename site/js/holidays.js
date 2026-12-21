@@ -331,6 +331,21 @@
     document.querySelector('input[name="calview"][value="month"]').checked = true;
     refresh();
   });
+  // 手機主按鈕「新增待辦」：非月檢視就切回月檢視、沒選日期就選今天，再捲到輸入框並聚焦
+  $("#fab-todo").addEventListener("click", () => {
+    const radio = document.querySelector('input[name="calview"][value="month"]');
+    let changed = false;
+    if (viewSel() !== "month") { radio.checked = true; changed = true; }
+    if (!selected) {
+      selected = TODAY;
+      curY = Number(TODAY.slice(0, 4)); curM = Number(TODAY.slice(4, 6));
+      changed = true;
+    }
+    if (changed) refresh();
+    const el = $("#todo-text");
+    el.scrollIntoView({ block: "center" });
+    el.focus({ preventScroll: true });
+  });
   $("#mv-grid").addEventListener("click", e => {
     const b = e.target.closest("[data-day]");
     if (!b) return;
@@ -407,6 +422,7 @@
     const subs = t.subs || [];
     const subsDone = subs.filter(s => s.done).length;
     const done = isDone(t, occKey);
+    const editing = editId === t.id + "|" + occKey;   // 以「id＋那一天」辨識，重複待辦只展開被按的那一列
     return `<li class="todo-item${done ? " is-done" : ""}" data-id="${t.id}" data-key="${occKey}">
       <label><input type="checkbox" ${done ? "checked" : ""} aria-label="完成">
         <i style="background:${COLORS[t.color] || COLORS.accent}"></i>${iconHtml(t, "li-ic")}
@@ -416,9 +432,9 @@
       ${subs.length ? `<em class="num" title="子任務完成數">${subsDone}/${subs.length}</em>` : ""}
       ${t.note ? `<em title="${esc(t.note)}">備註</em>` : ""}
       ${t.repeat !== "none" ? `<em>${REPEAT_TAG[t.repeat]}${t.repeat === "daily" ? "" : " " + fmtKey(t.date)}</em>` : ""}
-      <button type="button" class="todo-edit${editId === t.id ? " is-on" : ""}" aria-label="編輯詳情" aria-expanded="${editId === t.id}">✎</button>
+      <button type="button" class="todo-edit${editing ? " is-on" : ""}" aria-label="編輯詳情" aria-expanded="${editing}">✎</button>
       <button type="button" class="todo-del" aria-label="刪除">✕</button>
-      ${editId === t.id ? editorHtml(t) : ""}</li>`;
+      ${editing ? editorHtml(t) : ""}</li>`;
   }
 
   function renderTodos() {
@@ -483,11 +499,12 @@
     } else if (e.target.closest(".todo-ics")) {             // 單筆提醒檔
       downloadIcs(t);
     } else if (e.target.closest(".todo-edit")) {            // 展開／收合編輯面板
-      editId = editId === t.id ? null : t.id;
+      const ek = t.id + "|" + li.dataset.key;
+      editId = editId === ek ? null : ek;
       renderTodos(); renderAgenda();
     } else if (e.target.closest(".todo-del")) {
       if (!confirm("刪除「" + t.text + "」？" + (t.repeat !== "none" ? "（整個重複系列都會刪）" : ""))) return;
-      if (editId === t.id) editId = null;
+      if (editId && editId.startsWith(t.id + "|")) editId = null;
       store.todos = store.todos.filter(x => x !== t);
       for (const k of Object.keys(store.checks)) if (k.startsWith(t.id + ":")) delete store.checks[k];
       todoChanged();
@@ -577,12 +594,18 @@
       [/每月\s?(\d{1,2})\s?[號日]/, m => {
         out.repeat = "monthly";
         const dd = Number(m[1]);
-        date = new Date(base.getFullYear(), base.getMonth() + (base.getDate() > dd ? 1 : 0), dd);
+        // 從最近一個「有這一天」的月份開始（例如 2 月打「每月 30 號」就從 3/30 起算）
+        for (let k = base.getDate() > dd ? 1 : 0, n = 0; n < 3; k++, n++) {
+          date = new Date(base.getFullYear(), base.getMonth() + k, dd);
+          if (date.getDate() === dd) break;
+        }
+        if (dd < 1 || dd > 31 || date.getDate() !== dd) out.bad = true;
       }],
       [/每年\s?(\d{1,2})\s?月\s?(\d{1,2})\s?[日號]?/, m => {
         out.repeat = "yearly";
         const mo = Number(m[1]), dd = Number(m[2]);
         date = new Date(base.getFullYear(), mo - 1, dd);
+        if (date.getMonth() !== mo - 1 || date.getDate() !== dd) out.bad = true;   // 沒有這一天（如 2/30）
         if (date < base) date.setFullYear(date.getFullYear() + 1);
       }],
       [/今天/, () => { date = new Date(base); }],
@@ -594,11 +617,15 @@
       }],
       [/(?:週|周|星期|禮拜)([日一二三四五六天])/, m => { date = nextWeekday(WD_CH[m[1]]); }],
       [/(\d{1,2})\s?月\s?(\d{1,2})\s?[日號]/, m => {
-        date = new Date(base.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+        const mo = Number(m[1]), dd = Number(m[2]);
+        date = new Date(base.getFullYear(), mo - 1, dd);
+        if (date.getMonth() !== mo - 1 || date.getDate() !== dd) out.bad = true;
         if (date < base) date.setFullYear(date.getFullYear() + 1);
       }],
-      [/(\d{1,2})[\/.](\d{1,2})/, m => {
-        date = new Date(base.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+      [/(\d{1,2})\/(\d{1,2})/, m => {                     // 只收「/」，不收「.」（3.5 公斤不是 3 月 5 日）
+        const mo = Number(m[1]), dd = Number(m[2]);
+        date = new Date(base.getFullYear(), mo - 1, dd);
+        if (date.getMonth() !== mo - 1 || date.getDate() !== dd) out.bad = true;
         if (date < base) date.setFullYear(date.getFullYear() + 1);
       }],
     ];
@@ -619,6 +646,7 @@
       el.textContent = "看得懂的寫法：今天、明天、後天、週五、下週三、12/25、每天、每週一、每月5號、每年2月14日；「#標籤」加標籤、「!高」「!低」設優先。";
       return;
     }
+    if (p.bad) { el.textContent = "沒有這一天，請改日期。"; return; }
     el.textContent = "會加成：" + (p.repeat !== "none" ? REPEAT_TAG[p.repeat] + (p.repeat === "daily" ? "" : "，從 " + window.fmtDate(p.date) + " 起") : window.fmtDate(p.date)) +
       "「" + p.text + "」" + (PRI_TAG[p.pri] ? "（優先：" + PRI_TAG[p.pri] + "）" : "") +
       (p.tags.length ? "，標籤：" + p.tags.join("、") : "");
@@ -627,7 +655,7 @@
   $("#qa-form").addEventListener("submit", e => {
     e.preventDefault();
     const p = parseQuick($("#qa-text").value);
-    if (!p) return;
+    if (!p || p.bad) return;
     store.todos.push({
       id: Date.now() + "" + Math.floor(Math.random() * 1000),
       date: p.date, text: p.text, color: "accent", repeat: p.repeat,
@@ -635,6 +663,7 @@
     });
     $("#qa-text").value = "";
     quickPreview();
+    $("#qa-preview").textContent = "已加到 " + fmtKey(p.date) + (p.repeat !== "none" ? "（" + REPEAT_TAG[p.repeat] + "）" : "");   // 下次輸入時由 quickPreview 蓋掉
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e2) {}
     todoChanged();
   });
@@ -733,6 +762,34 @@
     saveStore(); renderAgenda();
   });
 
+  // 匯入備份時檢查一筆待辦：不合格回 null，合格回照程式實際用到的型別重建的新物件
+  function cleanTodo(t, i, ids) {
+    if (!t || typeof t !== "object" || Array.isArray(t)) return null;
+    if (typeof t.date !== "string" || !/^\d{8}$/.test(t.date)) return null;
+    const dt = new Date(t.date.slice(0, 4), t.date.slice(4, 6) - 1, t.date.slice(6, 8));
+    if (keyOf(dt) !== t.date) return null;                       // 月日不存在（如 20260230）
+    if (t.text == null || typeof t.text === "object") return null;
+    const text = String(t.text).trim().slice(0, 60);
+    if (!text) return null;
+    let id = t.id == null || typeof t.id === "object" ? "" : String(t.id);
+    if (!id || id.includes(":") || id.includes("|") || ids.has(id)) id = Date.now() + "" + i + Math.floor(Math.random() * 100000);
+    ids.add(id);
+    const REPEATS = ["none", "daily", "weekly", "monthly", "yearly"];
+    const strs = a => (Array.isArray(a) ? a : []).filter(s => typeof s === "string");
+    return {
+      id, date: t.date, text,
+      color: Object.prototype.hasOwnProperty.call(COLORS, t.color) ? t.color : "accent",
+      icon: typeof t.icon === "string" && ICONS[t.icon] ? t.icon : "",
+      repeat: REPEATS.includes(t.repeat) ? t.repeat : "none",
+      pri: PRI_RANK[t.pri] !== undefined && Object.prototype.hasOwnProperty.call(PRI_RANK, t.pri) ? t.pri : "md",
+      tags: strs(t.tags).map(s => s.trim().slice(0, 20)).filter(Boolean).slice(0, 5),
+      note: t.note == null || typeof t.note === "object" ? "" : String(t.note).slice(0, 200),
+      subs: (Array.isArray(t.subs) ? t.subs : []).filter(s => s && typeof s === "object" && s.text != null && typeof s.text !== "object")
+        .map(s => ({ text: String(s.text).slice(0, 40), done: !!s.done })),
+      done: !!t.done,
+    };
+  }
+
   $("#todo-import").addEventListener("change", e => {
     const f = e.target.files[0];
     if (!f) return;
@@ -740,18 +797,31 @@
     reader.onload = () => {
       try {
         const d = JSON.parse(reader.result);
-        const todos = Array.isArray(d) ? d : d.todos;
+        const todos = Array.isArray(d) ? d : d && d.todos;
         if (!Array.isArray(todos)) throw new Error("格式不對");
         if (!confirm("匯入 " + todos.length + " 筆待辦，並取代現有的 " + store.todos.length + " 筆？帳號裡的也會一起換掉（無法復原）。")) return;
-        store.todos = todos.filter(t => t && t.date && t.text);
-        if (Array.isArray(d.filters)) store.filters = d.filters.filter(f => typeof f === "string");
-        if (d.checks && typeof d.checks === "object") store.checks = d.checks;
+        // 逐筆重建，只留格式合格的
+        const ids = new Set(), clean = [];
+        todos.forEach((t, i) => {
+          const c = cleanTodo(t, i, ids);
+          if (c) clean.push(c);
+        });
+        const skipped = todos.length - clean.length;
+        store.todos = clean;
+        if (d && !Array.isArray(d) && Array.isArray(d.filters)) store.filters = d.filters.filter(f => typeof f === "string");
+        if (d && !Array.isArray(d) && d.checks && typeof d.checks === "object" && !Array.isArray(d.checks)) {
+          const ck = {};
+          for (const k of Object.keys(d.checks)) if (/^.+:\d{8}$/.test(k) && d.checks[k]) ck[k] = 1;
+          store.checks = ck;
+        }
         renderFilters();
         todoChanged();
+        if (skipped) alert("匯入完成，略過 " + skipped + " 筆格式不對的。");
       } catch (err) {
         alert("讀不懂這個備份檔：" + err.message);
+      } finally {
+        e.target.value = "";
       }
-      e.target.value = "";
     };
     reader.readAsText(f);
   });

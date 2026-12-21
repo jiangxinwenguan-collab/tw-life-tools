@@ -3,7 +3,11 @@
 (function () {
   "use strict";
   const D = window.DATA_EVENTS;
-  if (!D) return;
+  if (!D) {
+    const m = document.querySelector("main");
+    if (m) m.insertAdjacentHTML("afterbegin", '<p class="result-note" role="alert">資料載入失敗，請重新整理。</p>');
+    return;
+  }
   const M = window.DATA_TWMAP;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -37,20 +41,33 @@
   const store = () => { try { localStorage.setItem(LS, JSON.stringify({ cities: [...picked], off: [...off] })); } catch (err) {} };
   const timeVal = () => document.querySelector('input[name="time"]:checked').value;
 
-  const inTime = e => timeVal() === "two" || e.wk;
+  // 有結束日而且早於今天（本地日期）的不顯示；長期活動照原邏輯
+  const localToday = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const notEnded = (e, today) => e.long || !e.end || e.end >= today;
+  const inTime = e => (timeVal() === "two" || e.wk) && notEnded(e, localToday());
   const inCity = e => !picked.size || e.cities.some(c => picked.has(c));
   const inCat = e => e.cats.some(c => !off.has(c));
 
   // ── 清單 ──
   const PAGE = 20;
   let shownN = PAGE;
-  function item(ev) {
+  // 已存到待去清單的（名稱截 40 字，與存入時一致；或網址相同）
+  function savedKeys() {
+    const names = new Set(), urls = new Set();
+    try {
+      const s = JSON.parse(localStorage.getItem("jdxs_wanted_v1"));
+      for (const it of (s && Array.isArray(s.items) ? s.items : [])) { if (it.name) names.add(it.name); if (it.url) urls.add(it.url); }
+    } catch (err) {}
+    return { names, urls };
+  }
+  function item(ev, sv) {
+    const saved = sv && (sv.names.has(String(ev.title).slice(0, 40)) || (/^https?:\/\//i.test(ev.url) && sv.urls.has(ev.url)));
     return `<li class="ev${ev.long ? " ev--long" : ""}">
       <p class="ev__head"><span class="num">${ev.long ? "長期展" : range(ev)}</span><small class="tagchip">${esc(ev.cats.join("、"))}</small>${ev.free ? `<small class="tagchip tagchip--free">免費</small>` : ""}</p>
       <p class="ev__title">${esc(ev.title)}</p>
       <p class="ev__place">${esc(ev.cities.join("、"))}${ev.place ? "　" + esc(ev.place) : ""}${ev.src ? `<small class="ev__src">　來源：${esc(ev.src)}</small>` : ""}</p>
       <p class="ev__act"><a class="linkchip" href="${safeUrl(ev.url)}">詳情</a>
-      <button type="button" class="linkchip" data-save="${esc(ev.title)}" data-url="${safeUrl(ev.url)}" data-end="${ev.long ? "" : esc(ev.end || "")}" aria-label="存到待去清單">存到待去</button></p>
+      <button type="button" class="linkchip" data-save="${esc(ev.title)}" data-url="${safeUrl(ev.url)}" data-end="${ev.long ? "" : esc(ev.end || "")}" aria-label="存到待去清單：${esc(ev.title)}"${saved ? " disabled" : ""}>${saved ? "已存入" : "存到待去"}</button></p>
     </li>`;
   }
 
@@ -132,7 +149,7 @@
     if (off.size === cats.length) {
       ul.innerHTML = `<li class="ev-empty"><p>沒有選任何類別。</p><button type="button" class="linkchip" data-allcats>全部類別都顯示</button></li>`;
     } else {
-      ul.innerHTML = list.length ? list.slice(0, shownN).map(item).join("")
+      ul.innerHTML = list.length ? (sv => list.slice(0, shownN).map(ev => item(ev, sv)).join(""))(savedKeys())
         : `<li class="ev-empty"><p>${esc(where)}${time === "wk" ? "這個週末" : "兩週內"}沒有符合的活動。可以多開幾個類別或換個地區看看。</p></li>`;
     }
     $("#ev-count").textContent = list.length ? `共 ${list.length} 筆` : "";
@@ -272,10 +289,11 @@
     let store;
     try { store = JSON.parse(localStorage.getItem("jdxs_wanted_v1")) || { items: [] }; } catch (err) { store = { items: [] }; }
     if (!Array.isArray(store.items)) store.items = [];
-    if (store.items.some(it => it.name === b.dataset.save)) { b.textContent = "已在清單"; b.disabled = true; return; }
+    const nm = b.dataset.save.slice(0, 40);
+    if (store.items.some(it => it.name === nm || (b.dataset.url && it.url === b.dataset.url))) { b.textContent = "已在清單"; b.disabled = true; return; }
     store.items.unshift({
       id: Date.now() + "" + Math.floor(Math.random() * 1000),
-      name: b.dataset.save.slice(0, 40), url: b.dataset.url, tag: "spot", note: "",
+      name: nm, url: b.dataset.url, tag: "spot", note: "",
       status: "want", lat: null, lon: null, created: Date.now(),
       end: b.dataset.end || undefined,   // 推播「收藏的活動快結束」用
     });

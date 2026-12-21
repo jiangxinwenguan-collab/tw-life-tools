@@ -23,10 +23,10 @@
       method: "年耗電估算 = 額定冷氣能力 × 每年使用時數 ÷ CSPF（概估；CSPF 是整季效率值，實際耗電依環境與設定而異）。",
       row(r, hours, tariff) {
         const cspf = Number(r[2]), kw = Number(r[4]);
-        const kwh = cspf > 0 ? (kw * hours) / cspf : null;
+        const kwh = cspf > 0 && hours > 0 ? (kw * hours) / cspf : null;
         return [r[0], r[1], r[2], r[3], r[4],
           kwh ? Math.round(kwh) + " 度" : "—",
-          kwh ? window.fmtMoney(kwh * tariff) + " 元" : "—"];
+          kwh && tariff > 0 ? window.fmtMoney(kwh * tariff) + " 元" : "—"];
       },
     },
     fridge: {
@@ -39,7 +39,7 @@
         const kwh = ef > 0 ? (liters / ef) * 12 : null;
         return [r[0], r[1], r[2], r[3], r[4],
           kwh ? Math.round(kwh) + " 度" : "—",
-          kwh ? window.fmtMoney(kwh * tariff) + " 元" : "—"];
+          kwh && tariff > 0 ? window.fmtMoney(kwh * tariff) + " 元" : "—"];
       },
     },
     dehumidifier: {
@@ -86,7 +86,10 @@
     }).join("");
 
     title.textContent = C.name + "：" + rows.length.toLocaleString("zh-TW") + " 筆（效率高的排前面）";
-    note.textContent = rows.length > MAX_ROWS ? `只顯示前 ${MAX_ROWS} 筆，輸入關鍵字縮小範圍。` : "";
+    const badNum = (cat === "ac" && !(hours > 0)) || (cat !== "dehumidifier" && !(tariff > 0));
+    note.textContent = badNum
+      ? "請輸入大於 0 的數字（" + (cat === "ac" ? "使用時數與電價" : "電價") + "），否則不顯示耗電與電費。"
+      : rows.length > MAX_ROWS ? `只顯示前 ${MAX_ROWS} 筆，輸入關鍵字縮小範圍。` : "";
     method.textContent = C.method;
   }
 

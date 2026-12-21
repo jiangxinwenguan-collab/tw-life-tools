@@ -21,16 +21,36 @@
     $("#ph-desktop-note").hidden = true;
   }
 
+  // 掃描期間停用兩個入口，避免同時跑兩次
+  let busy = false;
+  function setBusy(on) {
+    busy = on;
+    $("#ph-pick").disabled = on;
+    $("#ph-file").disabled = on;
+    const lb = document.querySelector('label[for="ph-file"]');
+    if (lb) { lb.style.pointerEvents = on ? "none" : ""; lb.style.opacity = on ? ".5" : ""; }
+  }
+
   $("#ph-pick").addEventListener("click", async () => {
+    if (busy) return;
+    let handle;
     try {
-      rootHandle = await window.showDirectoryPicker();
+      handle = await window.showDirectoryPicker();
     } catch (e) {
       $("#ph-progress").textContent = e && e.name === "AbortError"
         ? "沒有選到資料夾（視窗被取消了），再按一次「選擇照片資料夾」就可以重選。"
         : "無法讀取資料夾：" + (e && e.message ? e.message : e) + "。可能是「允許檢視檔案」被按了「封鎖」，再按一次按鈕重試。";
       return;
     }
-    await scan();
+    rootHandle = handle;
+    setBusy(true);
+    try {
+      await scan();
+    } catch (e) {
+      $("#ph-progress").textContent = "掃描失敗：" + (e && e.message ? e.message : e);
+    } finally {
+      setBusy(false);
+    }
   });
 
   async function scan() {
@@ -58,7 +78,7 @@
   $("#ph-file").addEventListener("change", async e => {
     const list = [...e.target.files];
     e.target.value = "";
-    if (!list.length) return;
+    if (!list.length || busy) return;
     rootHandle = null;
     files = []; dupGroups = []; simGroups = []; byPath = {}; lastMove = [];
     $("#ph-result").hidden = true;
@@ -67,7 +87,14 @@
       const n = (seen[f.name] = (seen[f.name] || 0) + 1);   // 同名照片（相簿常見）給編號避免互相蓋掉
       files.push({ name: f.name, path: n > 1 ? f.name + "（" + n + "）" : f.name, size: f.size, mtime: f.lastModified, handle: null, parent: null, file: f });
     }
-    await finishScan($("#ph-progress"), "選到的檔案裡沒有照片。");
+    setBusy(true);
+    try {
+      await finishScan($("#ph-progress"), "選到的檔案裡沒有照片。");
+    } catch (err) {
+      $("#ph-progress").textContent = "分析失敗：" + (err && err.message ? err.message : err);
+    } finally {
+      setBusy(false);
+    }
   });
 
   async function finishScan(prog, emptyMsg) {
@@ -186,7 +213,7 @@
         if (exif[0x9003]) {
           const s = str(exif[0x9003].off, exif[0x9003].count);   // "YYYY:MM:DD HH:MM:SS"
           const m = s.match(/^(\d{4}):(\d{2}):(\d{2})/);
-          if (m) out.date = m[1] + m[2] + m[3];
+          if (m) out.exifDate = m[1] + m[2] + m[3];
         }
       }
     } catch (e) { /* 壞掉的 EXIF 就當沒有 */ }

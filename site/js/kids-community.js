@@ -32,7 +32,7 @@
     if (m < 1440) return Math.round(m / 60) + " 小時前";
     return (d.getMonth() + 1) + "/" + d.getDate();
   };
-  const err = e => (e && e.code === "permission-denied") ? "沒有權限（安全規則擋下，可能還沒發布新規則）。" : ((e && e.message) || String(e));
+  const err = e => (e && e.code === "permission-denied") ? "沒有權限（安全規則擋下，可能還沒發布新規則）。" : (!navigator.onLine || (e && (e.code === "unavailable" || /fetch|network|import/i.test(e.message || "")))) ? "網路不通，稍後再試" : "沒成功，稍後再試";
 
   // 統計 +1（收藏、去過、留言）；第一次會建立
   function bump(batch, it, field) {
@@ -70,6 +70,9 @@
       const text = form.querySelector("textarea").value.trim();
       const tag = (form.querySelector("input:checked") || {}).value || "去過";
       if (!text) return;
+      const sbtn = form.querySelector('button[type="submit"]');
+      if (sbtn.disabled) return;
+      sbtn.disabled = true;
       msg.textContent = "送出中…";
       ready.then(() => {
         const b = F.writeBatch(db);
@@ -81,7 +84,8 @@
         if (tag === "去過") bump(b, it, "been");
         return b.commit();
       }).then(() => { form.reset(); msg.textContent = "已送出。"; load(); })
-        .catch(e2 => { msg.textContent = "送出失敗：" + err(e2); });
+        .catch(e2 => { msg.textContent = "送出失敗：" + err(e2); })
+        .finally(() => { sbtn.disabled = false; });
     });
   });
 
@@ -98,13 +102,18 @@
     const h = e.target.closest("[data-help]");
     if (h) {
       h.disabled = true;
+      const orig = h.textContent;
       ready.then(() => {
         const ref = F.doc(db, "posts", h.dataset.help), b = F.writeBatch(db);
         b.set(F.doc(db, "posts", h.dataset.help, "helps", me.uid), { at: F.serverTimestamp() });
         b.update(ref, { helpful: F.increment(1) });
         return b.commit();
       }).then(() => { h.textContent = h.textContent.replace(/\d+$/, n => Number(n) + 1); })
-        .catch(() => { h.textContent = "按過了"; });
+        .catch(e2 => {
+          if (e2 && e2.code === "permission-denied") { h.textContent = "按過了"; return; }   // 規則擋下＝已經按過
+          h.textContent = "沒送出，稍後再試"; h.disabled = false;
+          setTimeout(() => { if (h.isConnected && !h.disabled) h.textContent = orig; }, 3000);
+        });
       return;
     }
     const d = e.target.closest("[data-delpost]");
@@ -155,11 +164,14 @@
     const text = $("#report-text").value.trim();
     const tag = (rForm.querySelector('input[name="rtag"]:checked') || {}).value || "資料有錯";
     if (!text) return;
+    const rbtn = rForm.querySelector('button[type="submit"]');
+    if (rbtn) { if (rbtn.disabled) return; rbtn.disabled = true; }
     rMsg.textContent = "送出中…";
     ready.then(() => F.addDoc(F.collection(db, "reports"), {
       tag, text: text.slice(0, 300), uid: me.uid, name: nick(), status: "open", reply: "", created: F.serverTimestamp(),
     })).then(() => { rForm.reset(); rMsg.textContent = "已送出，謝謝！"; reports(); })
-      .catch(e2 => { rMsg.textContent = "送出失敗：" + err(e2); });
+      .catch(e2 => { rMsg.textContent = "送出失敗：" + err(e2); })
+      .finally(() => { if (rbtn) rbtn.disabled = false; });
   });
   rList.addEventListener("click", e => {
     const dn = e.target.closest("[data-done]"), dl = e.target.closest("[data-delrep]");

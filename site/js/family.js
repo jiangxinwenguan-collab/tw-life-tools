@@ -56,8 +56,21 @@ $("#btn-logout").addEventListener("click", () => signOut(auth));
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // 去掉易混淆字
 const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => CODE_CHARS[b % CODE_CHARS.length]).join("");
 
-$("#f-create").addEventListener("submit", async e => {
+// 送出期間鎖住該表單的送出按鈕，避免快速按兩下重複送出
+async function guarded(form, fn) {
+  if (form.dataset.busy) return;
+  const btn = form.querySelector('[type="submit"]');
+  form.dataset.busy = "1";
+  if (btn) btn.disabled = true;
+  try { await fn(); }
+  finally { delete form.dataset.busy; if (btn) btn.disabled = false; }
+}
+
+$("#f-create").addEventListener("submit", e => {
   e.preventDefault();
+  guarded(e.currentTarget, createFamily);
+});
+async function createFamily() {
   const name = $("#create-name").value.trim();
   if (!name || !me) return;
   const code = newCode();
@@ -72,10 +85,13 @@ $("#f-create").addEventListener("submit", async e => {
     famId = code;
     await enterFamily();
   } catch (err) { status("建立失敗：" + err.message); }
-});
+}
 
-$("#f-join").addEventListener("submit", async e => {
+$("#f-join").addEventListener("submit", e => {
   e.preventDefault();
+  guarded(e.currentTarget, joinFamily);
+});
+async function joinFamily() {
   const code = $("#join-code").value.trim().toUpperCase();
   if (!code || !me) return;
   try {
@@ -88,7 +104,7 @@ $("#f-join").addEventListener("submit", async e => {
     famId = code;
     await enterFamily();
   } catch (err) { status("加入失敗：" + err.message); }
-});
+}
 
 /* ---------- 家庭畫面 ---------- */
 async function enterFamily() {
@@ -148,7 +164,7 @@ function todoHtml(d, t) {
     <span style="flex:1;overflow-wrap:anywhere;${t.done ? "text-decoration:line-through;color:var(--color-muted)" : ""}">${esc(t.text)}
       ${t.scope === "shared" ? `<small class="tagchip">共用</small>` : ""}
       <small style="color:var(--color-muted)">${esc(ownerName(t.owner))}</small></span>
-    <button type="button" class="todo-del" data-del="${d.id}" aria-label="刪除">✕</button>
+    <button type="button" class="todo-del" data-del="${d.id}" data-text="${esc(t.text)}" data-shared="${t.scope === "shared" ? "1" : ""}" aria-label="刪除">✕</button>
   </li>`;
 }
 const ownerName = uid => ((famData && famData.members && famData.members[uid]) || {}).name || "";
@@ -194,12 +210,13 @@ async function addTodo(scope, inputSel) {
     $(inputSel).value = "";
   } catch (err) { status("新增失敗：" + err.message); }
 }
-$("#f-shared").addEventListener("submit", e => { e.preventDefault(); addTodo("shared", "#shared-text"); });
-$("#f-personal").addEventListener("submit", e => { e.preventDefault(); addTodo("personal", "#personal-text"); });
+$("#f-shared").addEventListener("submit", e => { e.preventDefault(); guarded(e.currentTarget, () => addTodo("shared", "#shared-text")); });
+$("#f-personal").addEventListener("submit", e => { e.preventDefault(); guarded(e.currentTarget, () => addTodo("personal", "#personal-text")); });
 
 document.addEventListener("click", async e => {
   const del = e.target.closest("[data-del]");
   if (del && famId) {
+    if (!confirm("刪除「" + (del.dataset.text || "這筆待辦") + "」？無法復原。" + (del.dataset.shared ? "全家都會少這一筆。" : ""))) return;
     try { await deleteDoc(doc(db, "families", famId, "todos", del.dataset.del)); }
     catch (err) { status("刪除失敗：" + err.message); }
   }

@@ -35,6 +35,7 @@
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let spinning = false;
+  let lastPick = "";
 
   function settle(pick) {
     $("#eat-result").textContent = pick;
@@ -46,8 +47,10 @@
 
   function spin() {
     const p = pool();
-    if (!p.length) { $("#eat-result").textContent = "先勾一個來源"; return; }
-    const pick = p[Math.floor(Math.random() * p.length)];
+    if (!p.length) { $("#eat-result").textContent = "先勾一個來源"; $("#eat-actions").hidden = true; return; }
+    const cand = p.length > 1 ? p.filter(x => x !== lastPick) : p;   // 池子不只一筆時，不連抽到跟上次一樣
+    const pick = (cand.length ? cand : p)[Math.floor(Math.random() * (cand.length ? cand : p).length)];
+    lastPick = pick;
     if (reduced || spinning) { settle(pick); return; }
     spinning = true;
     $("#eat-go").disabled = true;

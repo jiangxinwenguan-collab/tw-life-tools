@@ -2,7 +2,11 @@
 (function () {
   "use strict";
   const D = window.DATA_PROMOS;
-  if (!D) return;
+  if (!D) {
+    const m = document.querySelector("main");
+    if (m) m.insertAdjacentHTML("afterbegin", '<p class="result-note" role="alert">資料載入失敗，請重新整理。</p>');
+    return;
+  }
   // 抓來的標題是外部文字，進頁面一律逃逸；連結只收 http(s)
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = u => /^https?:\/\//i.test(u) ? esc(u) : "";
@@ -42,8 +46,11 @@
           <span class="promo__air" style="--tint:${TINT[a.key] || "var(--color-paper-3)"}">${esc(a.name)}</span>
           <span class="promo__title">這次沒抓到，點進官網促銷頁看</span></a>`;
       }
+      if (!(a.items || []).length && !a.note) {
+        return `<p class="result-note" style="grid-column:1/-1;margin:0">${esc(a.name)}：這家目前沒有促銷。</p>`;
+      }
       return (a.note ? `<p class="result-note" style="grid-column:1/-1;margin:0">${esc(a.name)}：${esc(a.note)}。</p>` : "") +
-        a.items.map(it => {
+        (a.items || []).map(it => {
           const p = parseItem(it);
           return `<a class="promo" href="${safeUrl(it.url) || safeUrl(a.home)}">
             <span class="promo__air" style="--tint:${TINT[a.key] || "var(--color-paper-3)"}">${esc(a.name.replace(/（.+）/, ""))}</span>
@@ -94,6 +101,7 @@
 
     function drawFares() {
       const W = loadW();
+      const pushOn = localStorage.getItem("jdxs_push_v1") === "1";
       document.getElementById("fares-list").innerHTML = F.routes.map(r => {
         const g = "https://www.google.com/travel/flights?q=" + encodeURIComponent(`TPE to ${r.dest}`);
         const dates = r.depart ? `${esc(r.depart.slice(5))} 去${r.ret ? `、${esc(r.ret.slice(5))} 回` : ""}` : "";
@@ -107,6 +115,7 @@
           <span class="fare__watch">
             <button type="button" class="linkchip" data-watch="${esc(r.dest)}" aria-pressed="${w ? "true" : "false"}">${w ? "已開低價提醒" : "低價提醒"}</button>
             ${w ? `<label class="fare__max">低於 NT$ <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" data-max="${esc(r.dest)}" value="${w.max || ""}" placeholder="不填" aria-label="${esc(r.city)} 低於多少也通知"> 也通知</label>` : ""}
+            ${w && !pushOn ? `<span class="promo__meta">通知還沒開，不會收到提醒</span>` : ""}
           </span>
         </div>`;
       }).join("");

@@ -52,7 +52,7 @@
     const last = data[data.length - 1];
 
     chartEl.innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${NAMES[key]}近兩年每週牌價走勢，最新 ${last[1]} 元">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${NAMES[key]}歷史每週牌價走勢，最新 ${last[1]} 元">
         <style>.axis{font:11px var(--font-outlier);fill:var(--color-muted)}</style>
         ${grid}${yLabels}${xLabels}
         <path d="${path}" fill="none" stroke="var(--color-accent-2)" stroke-width="2" stroke-linejoin="round"/>
@@ -64,7 +64,7 @@
         </g>
         <rect id="hit" x="${PAD.l}" y="${PAD.t}" width="${W - PAD.l - PAD.r}" height="${H - PAD.t - PAD.b}" fill="transparent"/>
       </svg>
-      <p class="result-note num" id="tooltip" aria-live="polite">把游標移到線上可以看各週價格。</p>`;
+      <p class="result-note num" id="tooltip" aria-live="polite">點或滑過線圖看各週價格。</p>`;
 
     const svg = chartEl.querySelector("svg");
     const hover = svg.querySelector("#hover");
@@ -83,6 +83,8 @@
       tip.textContent = data[i][0] + "：" + data[i][1].toFixed(1) + " 元/公升";
     }
     svg.addEventListener("mousemove", onMove);
+    svg.addEventListener("click", onMove);
+    svg.addEventListener("touchstart", onMove, { passive: true });
     svg.addEventListener("touchmove", onMove, { passive: true });
     svg.addEventListener("mouseleave", () => hover.setAttribute("visibility", "hidden"));
 

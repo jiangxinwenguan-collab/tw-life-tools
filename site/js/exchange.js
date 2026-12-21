@@ -2,7 +2,11 @@
 (function () {
   "use strict";
   const D = window.DATA_FX;
-  if (!D) return;
+  if (!D) {
+    const m = document.querySelector("main");
+    if (m) m.insertAdjacentHTML("afterbegin", '<p class="result-note" role="alert">資料載入失敗，請重新整理。</p>');
+    return;
+  }
 
   const $ = s => document.querySelector(s);
   $("#fx-date").textContent = "資料日期 " + D.date + "。";
@@ -20,9 +24,10 @@
   }
 
   function convert() {
-    const amt = Number($("#fx-amount").value);
+    const raw = $("#fx-amount").value.trim();
+    const amt = Number(raw);
     const r = byCode[sel.value];
-    if (!(amt >= 0) || !r) { $("#fx-result").textContent = "請輸入金額。"; return; }
+    if (raw === "" || !(amt >= 0) || !r) { $("#fx-result").textContent = "請輸入金額。"; return; }
     const twd = amt * r.twd;
     const back = amt / r.twd;
     $("#fx-result").innerHTML =
@@ -80,7 +85,7 @@
         </g>
         <rect id="hit" x="${PAD.l}" y="${PAD.t}" width="${W - PAD.l - PAD.r}" height="${H - PAD.t - PAD.b}" fill="transparent"/>
       </svg>
-      <p class="result-note num" id="tooltip" aria-live="polite">把游標移到線上可以看各日匯率。</p>`;
+      <p class="result-note num" id="tooltip" aria-live="polite">點或滑過線圖看各日匯率。</p>`;
     const svg = chartEl.querySelector("svg");
     const hover = svg.querySelector("#hover"), hLine = svg.querySelector("#hover-line"),
       hDot = svg.querySelector("#hover-dot"), tip = chartEl.querySelector("#tooltip");
@@ -94,6 +99,8 @@
       tip.textContent = data[i][0] + "：1 " + name + " ≈ " + data[i][1] + " 台幣";
     }
     svg.addEventListener("mousemove", onMove);
+    svg.addEventListener("click", onMove);
+    svg.addEventListener("touchstart", onMove, { passive: true });
     svg.addEventListener("touchmove", onMove, { passive: true });
     svg.addEventListener("mouseleave", () => hover.setAttribute("visibility", "hidden"));
     $("#chart-note").textContent = "每營業日一筆，範圍 " + data[0][0] + " 到 " + last[0] + "，共 " + data.length + " 筆。";

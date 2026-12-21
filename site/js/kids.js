@@ -155,7 +155,7 @@
     const has = saved.has(it.name.slice(0, 40));
     return `<a class="linkchip" href="${esc(navUrl(it))}" target="_blank" rel="noopener">導航</a>` +
       (safeUrl(it.url) ? `<a class="linkchip" href="${safeUrl(it.url)}" target="_blank" rel="noopener">詳情</a>` : "") +
-      `<button type="button" class="linkchip" data-save="${i}"${has ? " disabled" : ""}>${has ? "已收藏" : "收藏"}</button>`;
+      `<button type="button" class="linkchip" data-save="${i}"${has ? " disabled" : ` aria-label="收藏：${esc(it.name)}"`}>${has ? "已收藏" : "收藏"}</button>`;
   }
   // 展開：分享、附近順遊、附近停車場、爸媽留言（留言由 kids-community.js 填）
   function detail(it) {
@@ -186,7 +186,7 @@
       <p class="ev__head">${head}${d != null ? `<span class="kd-km num">${fmtKm(d)}</span>` : ""}</p>
       <p class="ev__title">${esc(it.name)}</p>
       <p class="ev__place">${esc(it.cities.join("、"))}${it.sub ? "　" + esc(it.sub) : ""}${it.src ? `<small class="ev__src">　來源：${esc(it.src)}</small>` : ""}</p>
-      <p class="ev__act">${acts(it, i, saved)}<button type="button" class="linkchip" data-more="${i}" aria-expanded="false">看看</button></p>
+      <p class="ev__act">${acts(it, i, saved)}<button type="button" class="linkchip" data-more="${i}" aria-expanded="false" aria-label="看看：${esc(it.name)}">看看</button></p>
       <div class="kd-slot" hidden></div>
     </li>`;
   }
@@ -209,7 +209,7 @@
     const saved = wantSet();
     listEl.innerHTML = cur.length
       ? cur.slice(0, st.shown).map((it, i) => card(it, i, saved)).join("")
-      : `<li class="ev-empty"><p>${esc(where)}目前沒有這類資料。${st.city ? "換個縣市或選「全部縣市」看看。" : ""}</p></li>`;
+      : `<li class="ev-empty"><p>${esc(where)}目前沒有這類資料。${st.city ? "換個縣市或選「全部縣市」看看。" : ""}${st.rain ? "（已開『雨天也能去』，關掉看看）" : ""}${st.type === "ev" && st.free ? "（已開『只看免費』，關掉看看）" : ""}</p></li>`;
     moreBtn.hidden = cur.length <= st.shown;
   }
   moreBtn.addEventListener("click", () => { st.shown += PAGE; render(); });
@@ -225,7 +225,11 @@
       document.head.appendChild(css);
       const s = document.createElement("script");
       s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
-      s.onload = ok; s.onerror = bad;
+      s.onload = ok;
+      s.onerror = () => {   // 失敗就清掉，下次切到地圖才能重試
+        loading = null; css.remove(); s.remove();
+        bad(new Error("leaflet load failed"));
+      };
       document.head.appendChild(s);
     });
     return loading;
@@ -287,7 +291,7 @@
       try { localStorage.setItem(WANT, JSON.stringify(s)); } catch (err) {}
       if (window.KD && window.KD.onSave) window.KD.onSave(it);   // 收藏人數 +1（kids-community.js）
     }
-    b.textContent = "已收藏"; b.disabled = true;
+    b.textContent = "已收藏"; b.disabled = true; b.removeAttribute("aria-label");
     drawAlert();
   });
 
@@ -348,6 +352,7 @@
       slot.hidden = !open;
       mb.setAttribute("aria-expanded", String(open));
       mb.textContent = open ? "收起" : "看看";
+      mb.setAttribute("aria-label", (open ? "收起：" : "看看：") + it.name);
       return;
     }
     const sb = e.target.closest("[data-share]");

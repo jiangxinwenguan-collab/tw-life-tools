@@ -175,7 +175,8 @@
   var exp = 0, n = 0;
   try {
     var s = JSON.parse(localStorage.getItem("jdxs_money_v1")) || {};
-    var ym = new Date().toISOString().slice(0, 7);
+    var now = new Date();
+    var ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");   // 本地時間，不用 UTC
     (s.entries || []).forEach(function (x) {
       if (x.type === "exp" && (x.date || "").slice(0, 7) === ym) { exp += x.amount; n++; }
     });

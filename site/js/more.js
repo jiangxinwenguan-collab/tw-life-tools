@@ -29,6 +29,8 @@
     document.querySelectorAll("[data-pin]").forEach(function (b) {
       var on = pins.indexOf(b.dataset.pin) !== -1;
       b.textContent = on ? "已釘選" : "釘選";
+      var lab = b.parentNode && b.parentNode.querySelector(".cell__label");
+      b.setAttribute("aria-label", b.textContent + " " + (lab ? lab.textContent : b.dataset.pin));
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", String(on));
     });

@@ -117,6 +117,9 @@
     if (!(kwh > 0) || offShare < 0 || offShare > 1 || evening < 0 || evening > 1) {
       err.textContent = "請輸入正的度數，占比要在 0 到 100 之間。";
       tbody.innerHTML = "";
+      const br = document.getElementById("bigrow");
+      if (br) br.innerHTML = "";
+      note.textContent = "";
       return;
     }
     err.textContent = "";

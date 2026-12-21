@@ -69,7 +69,7 @@
     var done = 0, fails = [];
     (function next(i) {
       if (i >= DATA.length) {
-        say((done ? "還原完成 " + done + " 份，重新整理後生效。" : "雲端上沒有你的備份。") + (fails.length ? "失敗：" + fails.join("、") : ""));
+        say((done ? "還原完成 " + done + " 份，重新整理後生效。" : (fails.length ? "還原沒有成功。" : "雲端上沒有你的備份。")) + (fails.length ? "失敗：" + fails.join("、") : ""));
         return;
       }
       call({ action: "get", name: DATA[i][1] })
@@ -81,6 +81,9 @@
               localStorage.setItem(DATA[i][0], txt);
               done++;
             } catch (e) { fails.push(DATA[i][1] + "（檔案壞了）"); }
+          } else if (!/沒有這個備份檔/.test(String(r.error || ""))) {
+            // 後端說「沒有這個檔」才算沒備份；通行碼不對、沒填名字等其他錯誤要照實講
+            fails.push(DATA[i][1] + "（" + (r.error || "後端回應異常") + "）");
           }
           next(i + 1);
         })

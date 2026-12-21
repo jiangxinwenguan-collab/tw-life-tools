@@ -81,14 +81,17 @@
       if (from) sel.value = from.list;
     }
   }
+  let prevGroup = "";   // 選「＋新清單…」之前的值，取消或留空時退回
+  $("#w-group").addEventListener("focus", () => { if ($("#w-group").value !== "__new") prevGroup = $("#w-group").value; });
   $("#w-group").addEventListener("change", () => {
-    if ($("#w-group").value !== "__new") return;
+    if ($("#w-group").value !== "__new") { prevGroup = $("#w-group").value; return; }
     const name = (prompt("新清單名稱（例：台南二日、宜蘭）：") || "").trim().slice(0, 20);
     renderGroupSelect();
-    if (!name) return;
     const sel = $("#w-group");
+    if (!name) { sel.value = [...sel.options].some(o => o.value === prevGroup) ? prevGroup : ""; return; }
     if (![...sel.options].some(o => o.value === name)) sel.insertAdjacentHTML("beforeend", `<option value="${esc(name)}">${esc(name)}</option>`);
     sel.value = name;
+    prevGroup = name;
   });
   function renderGroupChips() {
     const gs = groupsOf();
@@ -183,7 +186,9 @@
     e.preventDefault();
     const name = $("#w-name").value.trim();
     if (!name) return;
-    const url = $("#w-url").value.trim();
+    let url = $("#w-url").value.trim();
+    // 沒寫 http(s):// 但看起來像網域，自動補 https://
+    if (url && !/^https?:\/\//i.test(url) && /^[^\s\/@]+\.[a-z]{2,}(?:[\/?#]\S*)?$/i.test(url)) url = "https://" + url;
     const g = $("#w-group").value;
     const maps = A.isMaps(url), here = A.fromUrl(url);
     if (!maps) pendingMap = null;   // 連結被換掉了，分享來的地址就不算數
@@ -205,6 +210,11 @@
     $("#share-note").hidden = true;
     save(); render();
     if (maps) { tellAuto(it.id, true); fillFromOsm(it.id); }
+    else {
+      const sn = $("#share-note");
+      sn.hidden = false;
+      sn.textContent = "已加入「" + name + "」" + (lastShown.includes(it) ? "。" : "，目前的篩選看不到它。");
+    }
   });
   // 自動填了什麼、還缺什麼，說清楚，旁邊就能改
   function tellAuto(id, busy, byName) {
@@ -215,6 +225,7 @@
     note.hidden = false;
     note.innerHTML = `加入了「${esc(it.name)}」${got.length ? "，自動填：" + esc(got.join("、")) : ""}。` +
       (busy ? "正在查地區…" : (byName ? "地區是用店名查的，有分店的話確認一下。" : "") + (miss.length ? esc(miss.join("和") + "查不到，要自己選。") : "")) +
+      (lastShown.includes(it) ? "" : "目前的篩選看不到它。") +
       (busy ? "" : ` <button type="button" class="linkchip" data-fix="${esc(id)}">${miss.length ? "去選" : "不對，改一下"}</button>`);
   }
   $("#share-note").addEventListener("click", e => {
@@ -296,7 +307,7 @@
     const hr = hoursHtml(it);
     return `
       <li class="todo-item${it.status === "been" ? " is-done" : ""}" data-id="${esc(it.id)}">
-        <label><input type="checkbox" ${it.status === "been" ? "checked" : ""} aria-label="去過了">
+        <label><input type="checkbox" ${it.status === "been" ? "checked" : ""} aria-label="去過了：${esc(it.name)}">
           <span>${esc(it.name)}${types.map(tag).join("")}${F.place(it) ? tag(F.place(it)) : ""}${it.shut ? `<small class="tagchip tagchip--due">${esc(it.shut)}</small>` : ""}${it.list && groupSel === "all" ? tag(it.list) : ""}${it.url && !A.isMaps(it.url) ? tag(hostOf(it.url)) : ""}${it.status === "been" && it.stars ? tag("★".repeat(it.stars)) : ""}${near && it.lat != null ? tag("距你 " + fmtKm(distKm(mePos, [it.lat, it.lon]))) : ""}</span></label>
         ${it.url && !A.isMaps(it.url) ? `<a class="linkchip" href="${safeUrl(it.url)}" style="font-size:var(--text-xs)">原文</a>` : ""}
         <a class="linkchip" href="${esc(gmapsUrl(it))}" style="font-size:var(--text-xs)">Google 地圖</a>
@@ -373,7 +384,8 @@
       arr[i].ord = j; arr[j].ord = i;
       save(); render();
     } else if (e.target.closest(".todo-del")) {
-      if (!confirm("刪除「" + it.name + "」？")) return;
+      const inRoom = it.list && store.rooms && store.rooms[it.list];
+      if (!confirm("刪除「" + it.name + "」？無法復原" + (inRoom ? "；這筆在共編清單裡，旅伴那邊也會一起刪" : "") + "。")) return;
       store.items = store.items.filter(x => x !== it);
       save(); render();
     } else if (e.target.matches('input[type="checkbox"]')) {
@@ -418,7 +430,10 @@
     a.click();
     URL.revokeObjectURL(a.href);
   }
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => {   // 本地日期（toISOString 是 UTC，凌晨會差一天）
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
   $("#w-export").addEventListener("click", () => {
     dl("生活小幫手-待去清單-" + today() + ".json",
       JSON.stringify({ exported: new Date().toISOString(), items: store.items, pack: store.pack, split: store.split }, null, 1), "application/json");
@@ -476,7 +491,8 @@
         const items = Array.isArray(d) ? d : d.items;
         if (!Array.isArray(items)) throw new Error("格式不對");
         if (d.kind === "places") { importPlaces(d, items); e.target.value = ""; return; }
-        if (!confirm("匯入 " + items.length + " 筆，取代現有的 " + store.items.length + " 筆？")) return;
+        const shared = store.rooms && Object.keys(store.rooms).length;
+        if (!confirm("匯入 " + items.length + " 筆，會把現有 " + store.items.length + " 筆（含所有清單）整份換掉，無法復原。" + (shared ? "共編中的清單也會改到旅伴那邊。" : "") + "要繼續嗎？")) { e.target.value = ""; return; }
         store.items = items.filter(x => x && x.name);
         if (d.pack && typeof d.pack === "object" && !Array.isArray(d.pack)) store.pack = d.pack;
         if (d.split && typeof d.split === "object" && !Array.isArray(d.split)) store.split = d.split;
@@ -704,7 +720,16 @@
     if (!planned.length) { alert("這份清單還沒排任何一天，先在每筆的「第幾天」選單排好。"); return; }
     const t = prompt("第 1 天是哪一天？（格式 2026-12-25，留空＝今天）", today());
     if (t === null) return;
-    const d0 = /^\d{4}-\d{2}-\d{2}$/.test(t.trim()) ? new Date(t.trim() + "T00:00:00") : new Date();
+    let d0 = new Date();
+    if (t.trim()) {
+      const m = t.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const dd = m && new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      if (!dd || dd.getFullYear() !== Number(m[1]) || dd.getMonth() !== Number(m[2]) - 1 || dd.getDate() !== Number(m[3])) {
+        alert("日期不對，請用 YYYY-MM-DD");
+        return;
+      }
+      d0 = dd;
+    }
     const pad = n => String(n).padStart(2, "0");
     const ymd = dt => "" + dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate());
     const seq = {};
@@ -839,6 +864,7 @@
     .filter(x => x.list === groupSel && (x.day || 0) === d)
     .sort((a, b) => (a.ord ?? a.created) - (b.ord ?? b.created));
   $("#w-opt").addEventListener("click", () => {
+    if (!confirm("會改掉手排的順序，無法復原。要最佳化嗎？")) return;
     let done = 0;
     for (let d = 1; d <= 7; d++) {
       const arr = daySibsAll(d);
@@ -946,7 +972,12 @@
   let meMark = null;
   $("#geo-me").addEventListener("click", () => {
     const note = $("#geo-me-note");
-    if (!navigator.geolocation) { note.textContent = "這個瀏覽器不支援定位。"; return; }
+    const near = $("#w-near"), nearNote = $("#w-near-note");
+    nearNote.textContent = "";
+    const nearFail = msg => {   // 「離我最近」開著卻定不到位：取消勾選並在旁邊說原因
+      if (near.checked) { near.checked = false; nearNote.textContent = msg + " 已取消「離我最近」。"; render(); }
+    };
+    if (!navigator.geolocation) { note.textContent = "這個瀏覽器不支援定位。"; nearFail("這個瀏覽器不支援定位。"); return; }
     note.textContent = "定位中…（瀏覽器會先問你要不要允許）";
     navigator.geolocation.getCurrentPosition(pos => {
       ensureMap();
@@ -963,6 +994,7 @@
     }, err => {
       note.textContent = err.code === 1 ? "你沒有允許定位：手機設定裡開啟這個網站的定位權限再試。"
         : "定位失敗（" + err.message + "），移到收訊好的地方再試。";
+      nearFail(err.code === 1 ? "沒有允許定位。" : "定位失敗。");
     }, { enableHighAccuracy: true, timeout: 10000 });
   });
 

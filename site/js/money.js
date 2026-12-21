@@ -56,7 +56,7 @@
 
   /* 大數字鍵盤：點出金額，不叫出系統鍵盤 */
   let amtStr = "";
-  const showAmt = () => { $("#m-amt-show").textContent = fmt(Number(amtStr || 0)); };
+  const showAmt = () => { $("#m-amt-show").textContent = fmt(Number(amtStr || 0)); $("#m-hint").textContent = ""; };
   $("#m-pad").innerHTML =
     ["7", "8", "9", "4", "5", "6", "1", "2", "3", "00", "0", "退格"]
       .map(k => `<button type="button" data-k="${k}">${k}</button>`).join("") +
@@ -87,7 +87,7 @@
   $("#m-form").addEventListener("submit", e => {
     e.preventDefault();
     const amt = Math.round(Number(amtStr));
-    if (!amt || amt <= 0) return;
+    if (!amt || amt <= 0) { $("#m-hint").textContent = "先輸入金額"; return; }
     const cat = document.querySelector('input[name="mcat"]:checked').value;
     store.entries.unshift({
       id: Date.now() + "" + Math.floor(Math.random() * 1000),
@@ -117,6 +117,8 @@
     }
     const del = e.target.closest("[data-mdel]");
     if (del) {
+      const x = store.entries.find(y => y.id === del.dataset.mdel);
+      if (x && !confirm("刪除「" + (x.note || CAT_NAME[x.cat] || "其他") + " " + fmt(x.amount) + "」這筆？無法復原")) return;
       store.entries = store.entries.filter(x => x.id !== del.dataset.mdel);
       save(); render();
     }
@@ -126,8 +128,13 @@
   $("#m-budget-set").addEventListener("click", () => {
     const v = prompt("每月支出預算（元，留空＝取消預算）：", store.budget || "");
     if (v === null) return;
-    const n = Math.round(Number(v));
-    store.budget = (v.trim() === "" || !n || n <= 0) ? null : n;
+    const s = v.trim();
+    if (s === "") store.budget = null;                       // 留空＝取消預算
+    else {
+      const n = Math.round(Number(s.replace(/[,，\s]/g, "").replace(/元$/, "")));
+      if (!Number.isFinite(n) || n <= 0) { alert("請輸入數字"); return; }   // 無效值保留原預算
+      store.budget = n;
+    }
     save(); render();
   });
 
@@ -199,12 +206,35 @@
     if (!f) return;
     try {
       const j = JSON.parse(await f.text());
-      if (!Array.isArray(j.entries)) throw new Error("格式不對");
+      if (!j || !Array.isArray(j.entries)) throw new Error("格式不對");
       if (!confirm(`備份檔有 ${j.entries.length} 筆，會取代現有的 ${store.entries.length} 筆，帳號裡的也會一起換掉（無法復原）。確定匯入？`)) return;
-      store = { entries: j.entries, budget: typeof j.budget === "number" ? j.budget : null };
+      // 逐筆重建，只留格式合格的
+      const ids = new Set(), entries = [];
+      j.entries.forEach((x, i) => {
+        if (!x || typeof x !== "object") return;
+        const date = x.date, amount = Number(x.amount);
+        if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+        const dt = new Date(date + "T00:00:00");
+        if (isNaN(dt) || dt.getFullYear() !== Number(date.slice(0, 4)) || dt.getMonth() + 1 !== Number(date.slice(5, 7)) || dt.getDate() !== Number(date.slice(8, 10))) return;
+        if (!Number.isFinite(amount) || amount <= 0) return;
+        if (x.type !== "exp" && x.type !== "inc") return;
+        let id = x.id == null ? "" : String(x.id);
+        if (!id || ids.has(id)) id = Date.now() + "" + i + Math.floor(Math.random() * 1000);
+        ids.add(id);
+        entries.push({
+          id, date, amount,
+          cat: Object.prototype.hasOwnProperty.call(CAT_NAME, x.cat) ? x.cat : "other",
+          note: (x.note == null ? "" : String(x.note)).slice(0, 50),
+          type: x.type,
+        });
+      });
+      const skipped = j.entries.length - entries.length;
+      const b = Number(j.budget);
+      store = { entries, budget: typeof j.budget === "number" && Number.isFinite(b) && b > 0 ? b : null };
       save(); render();
+      if (skipped) alert("匯入完成，略過 " + skipped + " 筆格式不對的。");
     } catch (err) { alert("讀不懂這個備份檔：" + err.message); }
-    e.target.value = "";
+    finally { e.target.value = ""; }
   });
 
   render();
