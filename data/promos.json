@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-23 06:26",
+ "fetched_at": "2026-12-24 06:35",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -82,6 +82,21 @@
    "home": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
    "items": [
     {
+     "title": "韓國・釜山：台北（TPE）⇄ 釜山（PUS）限時優惠",
+     "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
+     "deadline": "2027-02-24"
+    },
+    {
+     "title": "日本・名古屋：台北（TPE）⇄ 名古屋（NGO）限時優惠",
+     "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
+     "deadline": "2027-01-23"
+    },
+    {
+     "title": "日本・東京成田：台北（TPE）⇄ 東京成田（NRT）限時優惠",
+     "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
+     "deadline": "2027-01-17"
+    },
+    {
      "title": "韓國・首爾：台北（TPE）⇄ 首爾（ICN）限時優惠",
      "url": "https://flights.china-airlines.com/zh-tw/limited-time_seats_sale",
      "deadline": "2026-12-15"
@@ -116,7 +131,7 @@
     {
      "title": "華航增班 紐澳全開",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261116_oceania",
-     "deadline": "2027-03-31"
+     "deadline": "2027-03-21"
     },
     {
      "title": "漫旅假期-把時間留給喜歡的風景",
@@ -126,7 +141,7 @@
     {
      "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261110_night_flight",
-     "deadline": "2027-05-05"
+     "deadline": "2027-06-02"
     },
     {
      "title": "華航旅客 獨享三井向日葵渡輪7折優惠",
@@ -164,7 +179,7 @@
     {
      "title": "飛熊厲害 華航帶您探索熊本魅力",
      "url": "https://flights.china-airlines.com/zh-tw/20230619_tpe_kmj",
-     "deadline": "2027-08-02"
+     "deadline": "2027-08-13"
     },
     {
      "title": "歐洲任你行",
