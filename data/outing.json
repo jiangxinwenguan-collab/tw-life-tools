@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "places": [
   {
    "t": "park",
@@ -15018,6 +15018,39 @@
   },
   {
    "t": "hotel",
+   "name": "小禾山居民宿",
+   "city": "嘉義縣",
+   "addr": "嘉義縣中埔鄉義仁村樹頭埔1之71號",
+   "lat": 23.44182,
+   "lng": 120.51994,
+   "note": "小禾山居，位於嘉義縣中埔鄉義仁村，離國道三號中埔交流道約七分鐘車程。明明交通方…",
+   "url": "https://westharbor.com.tw/xiaohe-alishan/",
+   "src": "htl"
+  },
+  {
+   "t": "hotel",
+   "name": "小艾山青民宿",
+   "city": "嘉義縣",
+   "addr": "嘉義縣中埔鄉義仁村樹頭埔1之62號",
+   "lat": 23.4416,
+   "lng": 120.51891,
+   "note": "小艾山青，位於嘉義縣中埔鄉義仁村，就在阿里山腳下。白色調的現代北歐空間，配上溫…",
+   "url": "",
+   "src": "htl"
+  },
+  {
+   "t": "hotel",
+   "name": "在夢里民宿",
+   "city": "嘉義縣",
+   "addr": "嘉義縣中埔鄉義仁村樹頭埔3之18號",
+   "lat": 23.44264,
+   "lng": 120.513,
+   "note": "在夢里，位於嘉義縣中埔鄉義仁村，是一棟日系風格的包棟民宿。取這個名字，是希望住…",
+   "url": "",
+   "src": "htl"
+  },
+  {
+   "t": "hotel",
    "name": "徐徐民宿",
    "city": "嘉義縣",
    "addr": "嘉義縣竹崎鄉義仁村8鄰竹民路321號",
@@ -19627,17 +19660,6 @@
   },
   {
    "t": "library",
-   "name": "高雄市立圖書館鹽埕分館",
-   "city": "高雄市",
-   "addr": "高雄市鹽埕區府北里中正四路274號1樓",
-   "lat": 22.62682,
-   "lng": 120.28618,
-   "note": "",
-   "url": "https://www.ksml.edu.tw/lib/Latestevent/index.aspx?Parser=9,37,362",
-   "src": "lib"
-  },
-  {
-   "t": "library",
    "name": "高雄市那瑪夏區立圖書館",
    "city": "高雄市",
    "addr": "高雄市那瑪夏區達卡努瓦里大光巷236號",
@@ -19667,6 +19689,17 @@
    "lng": 120.7645,
    "note": "",
    "url": "https://tauyuan.kcg.gov.tw/?Guid=eb98b53f-84ec-9d55-b51d-b5cff100118e",
+   "src": "lib"
+  },
+  {
+   "t": "library",
+   "name": "高雄漫畫圖書館",
+   "city": "高雄市",
+   "addr": "高雄市鹽埕區府北里中正四路274號1樓",
+   "lat": 22.62682,
+   "lng": 120.28618,
+   "note": "",
+   "url": "https://www.ksml.edu.tw/lib/Latestevent/index.aspx?Parser=9,37,362",
    "src": "lib"
   },
   {

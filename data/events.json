@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-28 07:15",
+ "updated": "2026-12-29 07:34",
  "source": "文化部藝文活動資訊、交通部觀光署觀光資訊資料庫、臺南市政府文化局每月藝文活動（均為政府資料開放授權條款），內容以主辦單位公告為準",
- "from": "2026-12-28",
- "to": "2027-01-11",
+ "from": "2026-12-29",
+ "to": "2027-01-12",
  "events": [
   {
    "title": "狂美《宮崎駿動畫配樂II》交響音樂會-2026暖心巡演",
@@ -13,98 +13,13 @@
     "台北市"
    ],
    "place": "臺北表演藝術中心 大劇院",
-   "start": "2026-12-28",
+   "start": "2026-12-29",
    "end": "2026-12-29",
    "free": true,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699dd9cf26b32454e437ca83",
    "src": "文化部",
    "lat": 25.08471,
    "lng": 121.5244
-  },
-  {
-   "title": "【2026 TSO 室內沙龍】交織的語言：歐洲室內樂的對話",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "國家兩廳院演奏廳",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b2f1b826b3242a48a9db12",
-   "src": "文化部",
-   "lat": 25.03676,
-   "lng": 121.51905
-  },
-  {
-   "title": "WJSO新年音樂會",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "國家音樂廳",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a8c790426b32434f4358034",
-   "src": "文化部",
-   "lat": 25.03676,
-   "lng": 121.51905
-  },
-  {
-   "title": "為愛而生",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "衛武營國家藝術文化中心音樂廳",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aca728026b324165c32e5cb",
-   "src": "文化部",
-   "lat": 22.62302,
-   "lng": 120.34243
-  },
-  {
-   "title": "2026許志瑜鋼琴獨奏會",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "衛武營國家藝術文化中心表演廳",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6acd158126b324165c32e5e1",
-   "src": "文化部",
-   "lat": 22.62302,
-   "lng": 120.34243
-  },
-  {
-   "title": "遲到的藍調",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "光點台北電影院",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b18380426b3245efc75392f",
-   "src": "文化部",
-   "lat": 25.05329,
-   "lng": 121.52216
   },
   {
    "title": "《被遺忘的浪漫：新世界》2026 蔡宗言小提琴演奏會",
@@ -2644,6 +2559,38 @@
    "lng": 120.28912
   },
   {
+   "title": "愛與命定的形塑-古諾《羅密歐與茱麗葉》歌劇選粹",
+   "cats": [
+    "音樂"
+   ],
+   "cities": [
+    "台北市"
+   ],
+   "place": "台北生技園區多功能廳",
+   "start": "2027-01-12",
+   "end": "2027-01-12",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6ae22db626b3245efc75373b",
+   "src": "文化部",
+   "lat": 25.05229,
+   "lng": 121.61031
+  },
+  {
+   "title": "1月高雄市電影館｜愛的勇者",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "內惟藝術中心 Reel one 1廳",
+   "start": "2027-01-12",
+   "end": "2027-01-17",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b260ef326b3246558cc517f",
+   "src": "文化部"
+  },
+  {
    "title": "新手村 節目",
    "cats": [
     "獨立音樂"
@@ -3118,24 +3065,6 @@
    "wk": true
   },
   {
-   "title": "VR體感劇院｜單元C《戀戀畫時光》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 360影廳",
-   "start": "2026-12-28",
-   "end": "2027-02-18",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1ce2d126b3246558cc50fd",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "wk": true
-  },
-  {
    "title": "《神隱少女》舞台劇",
    "cats": [
     "戲劇"
@@ -3185,6 +3114,24 @@
    "src": "文化部",
    "lat": 25.04861,
    "lng": 121.55146,
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜單元C《戀戀畫時光》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 360影廳",
+   "start": "2026-12-30",
+   "end": "2027-02-18",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1ce2d126b3246558cc50fd",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
    "wk": true
   },
   {
@@ -3899,7 +3846,9 @@
    "end": "2027-01-28",
    "free": false,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b2b5c7a26b3246558cc519d",
-   "src": "文化部"
+   "src": "文化部",
+   "lat": 22.62268,
+   "lng": 120.28912
   },
   {
    "title": "1月高雄市電影館｜我們的救贖",
@@ -7670,24 +7619,6 @@
    "long": true
   },
   {
-   "title": "樂齡讀書會： 共讀塑膠編織籃、中國結",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館鼓山分館",
-   "start": "2026-01-06",
-   "end": "2026-12-29",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696e972926b3243b1ca0c0e4",
-   "src": "文化部",
-   "lat": 22.65447,
-   "lng": 120.27539,
-   "long": true
-  },
-  {
    "title": "115年前鎮分館墨香書法班",
    "cats": [
     "講座"
@@ -8630,36 +8561,6 @@
    "long": true
   },
   {
-   "title": "【新月．藝術鑑賞】中國藝術鑑賞：大清盛世的到來！",
-   "cats": [
-    "講座"
-   ],
-   "cities": [],
-   "place": "新月藝文",
-   "start": "2026-07-06",
-   "end": "2026-12-28",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a3a4112647a40ec65297aa6",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "【新月．藝文講座】中國藝術鑑賞．大清盛世的到來！",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "中山區（臺北市）=",
-   "start": "2026-07-06",
-   "end": "2026-12-28",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a34414826b3243414ccd45a",
-   "src": "文化部",
-   "long": true
-  },
-  {
    "title": "【新月．藝術鑑賞】西洋藝術鑑賞：20世紀．混亂的新世界",
    "cats": [
     "講座"
@@ -9597,82 +9498,6 @@
    "wk": true
   },
   {
-   "title": "VR體感劇院｜《蒙娜麗莎失竊案》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 互動展演區",
-   "start": "2026-12-28",
-   "end": "2027-03-08",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956026b3246558cc50f2",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "VR體感劇院｜《漫長的告別》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 互動展演區",
-   "start": "2026-12-28",
-   "end": "2027-03-08",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f3",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "VR體感劇院｜單元A《看見幻貓又何妨》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 360影廳",
-   "start": "2026-12-28",
-   "end": "2027-03-08",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f4",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "VR體感劇院｜單元B《遇見冰川那頭鵝》+《蔚藍危機》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 360影廳",
-   "start": "2026-12-28",
-   "end": "2027-03-08",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f5",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "long": true,
-   "wk": true
-  },
-  {
    "title": "科博館《古代人說故事》南屯山仔腳遺址出土的鐵刀首亮相!",
    "cats": [
     "展覽"
@@ -9741,6 +9566,82 @@
    "src": "文化部",
    "lat": 25.06059,
    "lng": 121.5232,
+   "long": true,
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜《蒙娜麗莎失竊案》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 互動展演區",
+   "start": "2026-12-30",
+   "end": "2027-03-08",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956026b3246558cc50f2",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
+   "long": true,
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜《漫長的告別》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 互動展演區",
+   "start": "2026-12-30",
+   "end": "2027-03-08",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f3",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
+   "long": true,
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜單元A《看見幻貓又何妨》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 360影廳",
+   "start": "2026-12-30",
+   "end": "2027-03-08",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f4",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
+   "long": true,
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜單元B《遇見冰川那頭鵝》+《蔚藍危機》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 360影廳",
+   "start": "2026-12-30",
+   "end": "2027-03-08",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f5",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
    "long": true,
    "wk": true
   },
@@ -9911,5 +9812,11 @@
   }
  ],
  "marketNews": [],
- "lifeNews": []
+ "lifeNews": [
+  {
+   "title": "勞保紓困貸款受理至1/4 已逾14萬件申貸",
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/5686812",
+   "source": "自由時報"
+  }
+ ]
 }
