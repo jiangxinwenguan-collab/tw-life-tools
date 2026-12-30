@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29 07:34",
+ "fetched_at": "2026-12-30 07:01",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -7,42 +7,6 @@
    "name": "AirAsia",
    "home": "https://www.airasia.com/promotions/tw/zh/",
    "items": [
-    {
-     "title": "全航線促銷7折起 訂大阪、曼谷、清邁、吉隆坡、沙巴、馬尼拉便宜機票（2303 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
-    {
-     "title": "台北⇄沙巴(亞庇) 馬來西亞全航線7折起 2026年10月25日前預訂 | 於2026年11月2日至2027年9月30日出發（3033 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
-    {
-     "title": "台北、高雄⇄吉隆坡 馬來西亞全航線7折起 2026年10月25日前預訂 | 於2026\u0000年11月2日至2027年9月30日出發（3002 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
-    {
-     "title": "台北、高雄⇄曼谷(廊曼) 泰國全航線7折起 2026年10月25日前預訂 | 於2026年11月2日至2027年9月30日出發（2410 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
-    {
-     "title": "台北⇄清邁 泰國全航線7折起 2026年10月25日前預訂 | 於2026年11月2日至2027年9月30日出發（3939 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
-    {
-     "title": "台北、高雄⇄大阪 日本全\u0000航線8折起 2026年10月25日前預訂 | 於2026年12月18日至2027年9月30日出發（3472 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
-    {
-     "title": "台北⇄福岡 日本全航線8折起 2026年10月25日前預訂 | 於2026年12月18日至2027年9月30日出發（2968 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
-    {
-     "title": "台北⇄沖繩 日本全航線8折起 2026年10月25日前預訂 | 於2026年12月18日至2027年9月30日出發（2585 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
-    {
-     "title": "高雄⇄東京(成田) 日本全航線8折起 2026年10月25日前預訂 | 於2026年12月18日至2027年9月30日出發（4740 TWD 起）",
-     "url": "https://www.airasia.com/promotions/tw/zh/"
-    },
     {
      "title": "託運行李8折優惠* 可選擇 20-60KG at",
      "url": "https://www.airasia.com/promotions/tw/zh/"
@@ -131,12 +95,12 @@
     {
      "title": "華航增班 紐澳全開",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261116_oceania",
-     "deadline": "2027-04-01"
+     "deadline": "2027-04-03"
     },
     {
      "title": "漫旅假期-把時間留給喜歡的風景",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261113_vacation",
-     "deadline": "2027-02-24"
+     "deadline": "2027-02-22"
     },
     {
      "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
@@ -156,7 +120,7 @@
     {
      "title": "華航攜手加拿大育空北方航空",
      "url": "https://flights.china-airlines.com/zh-tw/se_20250829_cix4n",
-     "deadline": "2027-03-17"
+     "deadline": "2027-01-23"
     },
     {
      "title": "中華航空 × INNN接送服務",
@@ -174,12 +138,12 @@
     {
      "title": "高雄-大阪增班，每週10班，不出國太可惜！",
      "url": "https://flights.china-airlines.com/zh-tw/20231006_khh_kix",
-     "deadline": "2027-06-19"
+     "deadline": "2027-02-27"
     },
     {
      "title": "飛熊厲害 華航帶您探索熊本魅力",
      "url": "https://flights.china-airlines.com/zh-tw/20230619_tpe_kmj",
-     "deadline": "2027-06-30"
+     "deadline": "2027-05-18"
     },
     {
      "title": "歐洲任你行",

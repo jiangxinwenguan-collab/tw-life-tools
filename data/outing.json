@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "places": [
   {
    "t": "park",
@@ -3479,17 +3479,6 @@
   },
   {
    "t": "spot",
-   "name": "台東：池上鄉農會觀光工廠金色豐收館",
-   "city": "台東縣",
-   "addr": "臺東縣池上鄉新興村85之6號",
-   "lat": 23.11215,
-   "lng": 121.20307,
-   "note": "週一至週日09:00-17:00",
-   "url": "http://www.csfa.org.tw",
-   "src": "att"
-  },
-  {
-   "t": "spot",
    "name": "布農部落休閒農場",
    "city": "台東縣",
    "addr": "臺東縣延平鄉昇平路191號",
@@ -3881,7 +3870,7 @@
    "lat": 23.0416,
    "lng": 120.15398,
    "note": "週一至週五09:00 - 12:00 ＆ 13:30 - 16:30，例假日休…",
-   "url": "http://www.goodarch2u.com/tourism/home.html",
+   "url": "https://tw.goodarch2u.com/tourism-factory/",
    "src": "att"
   },
   {
@@ -6422,7 +6411,7 @@
    "lat": 24.92807,
    "lng": 121.16752,
    "note": "周一~周日 09:00~17:00(除夕休館)",
-   "url": "https://www.kuos.com//museum/museum_yangmei.html",
+   "url": "https://www.kuos.com/zh-TW/pages/yangmei-museum-map-guide",
    "src": "att"
   },
   {
@@ -6433,7 +6422,7 @@
    "lat": 24.9635,
    "lng": 121.15689,
    "note": "週一至週日 09：00~17：00(休館日/特定休館日請另行於勝昌中草藥探索館…",
-   "url": "https://www.scherb.com.tw",
+   "url": "https://www.herb.com.tw/",
    "src": "att"
   },
   {
@@ -7148,7 +7137,7 @@
    "lat": 25.14726,
    "lng": 121.69961,
    "note": "週一~週日 9:00~17:00",
-   "url": "https://www.itai.com.tw/stores/%e5%9f%ba%e9%9a%86%e7%b8%bd%e5%85%ac%e5%8f%b8/",
+   "url": "https://www.itai.com.tw/itai-tourism-factory/?srsltid=AY6E962bjAMGdawqsNk0T9n2KJ4ahJ8VMAXvrhJtt5cAzUYs0_NJ0f0D",
    "src": "att"
   },
   {
@@ -10459,7 +10448,7 @@
    "lat": 23.46645,
    "lng": 120.22295,
    "note": "周一至周日 上午8:00-下午17:30",
-   "url": "http://www.peanutempire.com.tw/",
+   "url": "https://www.facebook.com/peanutsyu0800088662/?locale=zh_TW",
    "src": "att"
   },
   {
@@ -11020,7 +11009,7 @@
    "lat": 23.89073,
    "lng": 120.50923,
    "note": "開放時間：每週二至週日早上9:30至下午5:30，每週一固定休館(如有其他特定…",
-   "url": "http://colortaiwan.com.tw",
+   "url": "https://colorfun.cyberbiz.co/zh-TW",
    "src": "att"
   },
   {
