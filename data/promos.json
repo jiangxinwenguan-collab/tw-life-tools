@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31 07:06",
+ "fetched_at": "2027-01-01 07:29",
  "source": "各航空公司官網公開促銷頁，標題為轉述；詳情與價格以官網為準",
  "airlines": [
   {
@@ -7,6 +7,42 @@
    "name": "AirAsia",
    "home": "https://www.airasia.com/promotions/tw/zh/",
    "items": [
+    {
+     "title": "全航線促銷73折起 飛日本、泰國、馬來西亞、菲律賓（1971 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
+    {
+     "title": "台北、高雄⇄大阪 全航線73折起 2027夏季航班全面開賣（3412 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
+    {
+     "title": "台北、高雄⇄吉隆坡 全航線73折起2027年1月10日前預訂 | 於2027年1月18日至10月30日出發（2868 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
+    {
+     "title": "台北、高雄⇄曼谷(廊曼) 全航線73折起2027年1月10日前預訂 | 於2027年1月18日至10月30日出發（2552 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
+    {
+     "title": "台北\u0000\u0000、高雄⇄馬尼拉 全航線73折起2027年1月10日前預訂 | 於2027年1月18日至10月30日出發（1971 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
+    {
+     "title": "台北⇄沖繩 全航線73折起2027年1月10日前預訂 | 於2027年1月18日至10月30日出發（2338 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
+    {
+     "title": "台北⇄福岡 全航線73折起2027年1月10日前預訂 | 於2027年1月18日至10月30日出發（3103 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
+    {
+     "title": "台北⇄沙巴(亞庇) 全航線73折起2027年1月10日前預訂 | 於2027年1月18日至10月30日出發（2673 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
+    {
+     "title": "台北⇄清邁 全航線73折起2027年1月10日前預訂 | 於2027年1月18日至10月30日出發（4037 TWD 起）",
+     "url": "https://www.airasia.com/promotions/tw/zh/"
+    },
     {
      "title": "託運行李8折優惠* 可選擇 20-60KG at",
      "url": "https://www.airasia.com/promotions/tw/zh/"
@@ -105,7 +141,7 @@
     {
      "title": "夜飛夜美 規劃一趟下班立即出發的旅行",
      "url": "https://flights.china-airlines.com/zh-tw/tpe_20261110_night_flight",
-     "deadline": "2027-05-26"
+     "deadline": "2027-04-26"
     },
     {
      "title": "華航旅客 獨享三井向日葵渡輪7折優惠",
@@ -113,9 +149,9 @@
      "deadline": "2027-02-28"
     },
     {
-     "title": "中華航空 x 環島中港通",
+     "title": "機票與航班優惠",
      "url": "https://flights.china-airlines.com/zh-tw/prc_20250901_szx_transisland",
-     "deadline": "2027-12-31"
+     "deadline": "2027-08-05"
     },
     {
      "title": "華航攜手加拿大育空北方航空",
@@ -138,12 +174,12 @@
     {
      "title": "高雄-大阪增班，每週10班，不出國太可惜！",
      "url": "https://flights.china-airlines.com/zh-tw/20231006_khh_kix",
-     "deadline": "2027-01-13"
+     "deadline": "2027-02-24"
     },
     {
      "title": "飛熊厲害 華航帶您探索熊本魅力",
      "url": "https://flights.china-airlines.com/zh-tw/20230619_tpe_kmj",
-     "deadline": "2027-05-24"
+     "deadline": "2027-05-12"
     },
     {
      "title": "歐洲任你行",
@@ -158,7 +194,7 @@
    "home": "https://www.cathaypacific.com/cx/zh_TW.html",
    "items": [
     {
-     "title": "想飛就飛，玩轉香港：香港來回機票TWD6,976起。訂票再享香港城巴全港遊及山頂纜車套票等專屬優惠。",
+     "title": "想飛就飛，玩轉香港：香港來回機票TWD7,676起。訂票再享香港城巴全港遊及山頂纜車套票等專屬優惠。",
      "url": "https://flights.cathaypacific.com/zh_TW/offers/hong-kong-flight-offer.html"
     }
    ]

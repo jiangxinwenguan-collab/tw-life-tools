@@ -1,338 +1,9 @@
 {
- "updated": "2026-12-31 07:07",
+ "updated": "2027-01-01 07:30",
  "source": "文化部藝文活動資訊、交通部觀光署觀光資訊資料庫、臺南市政府文化局每月藝文活動（均為政府資料開放授權條款），內容以主辦單位公告為準",
- "from": "2026-12-31",
- "to": "2027-01-14",
+ "from": "2027-01-01",
+ "to": "2027-01-15",
  "events": [
-  {
-   "title": "2026 陳品任低音提琴獨奏會",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "衛武營國家藝術文化中心表演廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a4d315c26b32427d060414b",
-   "src": "文化部",
-   "lat": 22.62302,
-   "lng": 120.34243
-  },
-  {
-   "title": "富邦世紀音樂盛宴：NSO歲末饗宴《璀璨維也納》",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "國家音樂廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a5125ed26b32427d0604191",
-   "src": "文化部",
-   "lat": 25.03676,
-   "lng": 121.51905
-  },
-  {
-   "title": "2026 NTT歲末音樂會《那麼派—動靜皆宜樂舞派對》",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中國家歌劇院大劇院",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6acfb88826b324165c32e5f6",
-   "src": "文化部",
-   "lat": 24.16265,
-   "lng": 120.6403
-  },
-  {
-   "title": "《半夜場｜跨線 禾禾×半線2027跨年音樂會》",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "禾禾文化空間",
-   "start": "2026-12-31",
-   "end": "2027-01-01",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6af4a17a26b3245efc7537c0",
-   "src": "文化部",
-   "lat": 25.05218,
-   "lng": 121.53741
-  },
-  {
-   "title": "新北市交響樂團《金色樂章：維也納之夜》",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "國家兩廳院演奏廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b0dadce26b3245efc7538cd",
-   "src": "文化部",
-   "lat": 25.03676,
-   "lng": 121.51905
-  },
-  {
-   "title": "2026屏東野馬戲 - FOCASA馬戲團《魔幻森林》",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [
-    "屏東縣"
-   ],
-   "place": "屏東縣民公園大草原區",
-   "start": "2026-12-31",
-   "end": "2027-01-03",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aef5b7926b3245efc7537a9",
-   "src": "文化部",
-   "lat": 22.65773,
-   "lng": 120.49562,
-   "wk": true
-  },
-  {
-   "title": "夏舞璀璨 舞耀貳拾",
-   "cats": [
-    "舞蹈"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中市中山堂",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a5fa87f26b32427d0604206",
-   "src": "文化部",
-   "lat": 24.1553,
-   "lng": 120.68276
-  },
-  {
-   "title": "【府中15】紀錄片放映院《一一：25周年4K經典修復版》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "府中15",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6ad7a1c726b3245efc7536d0",
-   "src": "文化部",
-   "lat": 25.00938,
-   "lng": 121.45962
-  },
-  {
-   "title": "12月高雄市電影館｜東京教父 4K修復",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市電影館3樓",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6afc0ec726b3245efc753806",
-   "src": "文化部",
-   "lat": 22.62268,
-   "lng": 120.28912
-  },
-  {
-   "title": "12月高雄市電影館｜千禧曼波",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市電影館3樓",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6afeb30b26b3245efc75382e",
-   "src": "文化部",
-   "lat": 22.62268,
-   "lng": 120.28912
-  },
-  {
-   "title": "12月高雄市電影館｜辣妹過招",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心 Reel one 1廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6afeb30b26b3245efc75382f",
-   "src": "文化部"
-  },
-  {
-   "title": "12月高雄市電影館｜秘密會議",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心 Reel one 1廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6afeb30b26b3245efc753830",
-   "src": "文化部"
-  },
-  {
-   "title": "12月高雄市電影館｜盧丹的惡魔",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心 Reel two 2廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b06a61326b3245efc75387f",
-   "src": "文化部"
-  },
-  {
-   "title": "12月高雄市電影館｜沙丘：第三部",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心 Reel two 2廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b0804be26b3245efc75388f",
-   "src": "文化部"
-  },
-  {
-   "title": "12月高雄市電影館｜見晴世代",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市電影館3樓",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b09554d26b3245efc7538ab",
-   "src": "文化部",
-   "lat": 22.62268,
-   "lng": 120.28912
-  },
-  {
-   "title": "12月高雄市電影館｜正義女聲",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心 Reel one 1廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b09554d26b3245efc7538ac",
-   "src": "文化部"
-  },
-  {
-   "title": "12月高雄市電影館｜年輕歲月",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心 Reel two 2廳",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b09554d26b3245efc7538ad",
-   "src": "文化部"
-  },
-  {
-   "title": "碧娜．之後",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "光點台北電影院",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b18380426b3245efc753930",
-   "src": "文化部",
-   "lat": 25.05329,
-   "lng": 121.52216
-  },
-  {
-   "title": "PINA",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "光點台北電影院",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b18380426b3245efc753931",
-   "src": "文化部",
-   "lat": 25.05329,
-   "lng": 121.52216
-  },
-  {
-   "title": "2027 金門跨年晚會",
-   "cats": [
-    "節慶市集"
-   ],
-   "cities": [
-    "金門縣"
-   ],
-   "place": "莒光共融公園",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_371020000a_004515",
-   "src": "觀光署",
-   "lat": 24.42816,
-   "lng": 118.31752
-  },
   {
    "title": "羅東 NEW LOOK 2027 跨年晚會",
    "cats": [
@@ -434,23 +105,6 @@
    "src": "觀光署",
    "lat": 23.97359,
    "lng": 121.61089
-  },
-  {
-   "title": "2027閃耀新北1314跨河煙火",
-   "cats": [
-    "節慶市集"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "金色水岸",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_382000000a_004147",
-   "src": "觀光署",
-   "lat": 25.16891,
-   "lng": 121.44146
   },
   {
    "title": "2027臺中水湳跨年",
@@ -587,6 +241,24 @@
    "src": "文化部",
    "lat": 25.05229,
    "lng": 121.61031
+  },
+  {
+   "title": "2026屏東野馬戲 - FOCASA馬戲團《魔幻森林》",
+   "cats": [
+    "戲劇"
+   ],
+   "cities": [
+    "屏東縣"
+   ],
+   "place": "屏東縣民公園大草原區",
+   "start": "2027-01-01",
+   "end": "2027-01-03",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aef5b7926b3245efc7537a9",
+   "src": "文化部",
+   "lat": 22.65773,
+   "lng": 120.49562,
+   "wk": true
   },
   {
    "title": "2027寶寶互動劇場：《聲音長出來了》",
@@ -2302,19 +1974,55 @@
    "src": "文化部"
   },
   {
-   "title": "temavelak 接手－承傳排灣族雙管口、鼻笛藝術行動展",
+   "title": "2027社會共製計劃-《甦醒—Newborn, Or Reprise.》《戲人》《房門前的一把手槍》",
    "cats": [
-    "展覽"
+    "戲劇"
    ],
    "cities": [
-    "屏東縣"
+    "台北市"
    ],
-   "place": "原住民族委員會原住民族文化發展中心",
-   "start": "2026-11-11",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=694076d926b32416dc348cca",
-   "src": "文化部"
+   "place": "台北偶戲館黑箱劇場",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6adb94ba26b3245efc75371c",
+   "src": "文化部",
+   "lat": 25.04774,
+   "lng": 121.56134
+  },
+  {
+   "title": "《N°E°W°S°》新意象特技劇場－大學班畢業製作",
+   "cats": [
+    "戲劇"
+   ],
+   "cities": [
+    "台北市"
+   ],
+   "place": "國立臺灣戲曲學院木柵校區表藝館",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6adf8ac626b3245efc753728",
+   "src": "文化部",
+   "lat": 24.98686,
+   "lng": 121.56662
+  },
+  {
+   "title": "秦瑀謙個人畢業製作《四時序》",
+   "cats": [
+    "舞蹈"
+   ],
+   "cities": [
+    "台中市"
+   ],
+   "place": "臺中國家歌劇院小劇場",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b2568c826b3246558cc5175",
+   "src": "文化部",
+   "lat": 24.16265,
+   "lng": 120.6403
   },
   {
    "title": "2026高雄聖誕生活節",
@@ -2417,115 +2125,6 @@
    "wk": true
   },
   {
-   "title": "2026年12月【和美鎮立圖書館-主題書展】",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化縣和美鎮立圖書館",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69cc269326b3242a48a9dfba",
-   "src": "文化部"
-  },
-  {
-   "title": "2026年12月【埔鹽鄉立圖書館-主題書展】",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化縣埔鹽鄉立圖書館",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a2473a026b3243414cccfbe",
-   "src": "文化部"
-  },
-  {
-   "title": "2026年12月【員林市立圖書館-主題書展】",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化縣員林市立圖書館",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a2b070c26b3243414ccd20d",
-   "src": "文化部"
-  },
-  {
-   "title": "2026年12月【大城鄉立圖書館-主題書展】",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化縣大城鄉立圖書館",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a32efb926b3243414ccd433",
-   "src": "文化部"
-  },
-  {
-   "title": "府中15十五週年館慶「1 5ee More」",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "府中路15號",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_382000000a_004127",
-   "src": "觀光署",
-   "lat": 25.00953,
-   "lng": 121.45961
-  },
-  {
-   "title": "2026大鵬灣暖冬派對",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "屏東縣"
-   ],
-   "place": "大潭路169號",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_a15010000h_081886",
-   "src": "觀光署",
-   "lat": 22.4567,
-   "lng": 120.4788
-  },
-  {
-   "title": "金門縣書法學會―《豪爽輝灑筆竟情真》年度會員展暨邀請兩岸書會作品參聯展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "金門縣"
-   ],
-   "place": "金門縣文化局",
-   "start": "2026-12-05",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696805eb26b3243b1ca0bfac",
-   "src": "文化部"
-  },
-  {
    "title": "第十二屆《雲．想．藝》雕塑聯展 - 指尖的重量",
    "cats": [
     "展覽"
@@ -2574,23 +2173,6 @@
    "lat": 24.69515,
    "lng": 121.7711,
    "wk": true
-  },
-  {
-   "title": "歲月成器—懷德居木工 雙十年華展",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "莊敬路62號(新北市藝文中心)",
-   "start": "2026-12-10",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_382000000a_004159",
-   "src": "觀光署",
-   "lat": 25.02605,
-   "lng": 121.47226
   },
   {
    "title": "2026台中耶誕嘉年華",
@@ -2785,7 +2367,7 @@
     "台北市"
    ],
    "place": "國家戲劇院",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": "2027-01-31",
    "free": true,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a435f1826b32427d0603f63",
@@ -2803,47 +2385,13 @@
     "台北市"
    ],
    "place": "西門紅樓二樓劇場",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": "2027-01-10",
    "free": true,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6ab6ac3526b324165c32e53c",
    "src": "文化部",
    "lat": 25.04214,
    "lng": 121.50729,
-   "wk": true
-  },
-  {
-   "title": "《世紀首登：聖母峰1953》VR沉浸大展",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心",
-   "start": "2026-12-31",
-   "end": "2027-02-14",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aeeeff126b3245efc7537a8",
-   "src": "文化部",
-   "wk": true
-  },
-  {
-   "title": "VR體感劇院｜單元C《戀戀畫時光》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 360影廳",
-   "start": "2026-12-31",
-   "end": "2027-02-18",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1ce2d126b3246558cc50fd",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
    "wk": true
   },
   {
@@ -2910,6 +2458,40 @@
    "src": "文化部",
    "lat": 25.03232,
    "lng": 121.51206,
+   "wk": true
+  },
+  {
+   "title": "《世紀首登：聖母峰1953》VR沉浸大展",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "內惟藝術中心",
+   "start": "2027-01-01",
+   "end": "2027-02-14",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6aeeeff126b3245efc7537a8",
+   "src": "文化部",
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜單元C《戀戀畫時光》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 360影廳",
+   "start": "2027-01-01",
+   "end": "2027-02-18",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1ce2d126b3246558cc50fd",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
    "wk": true
   },
   {
@@ -3154,6 +2736,8 @@
    "free": false,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b2b5c7a26b3246558cc519c",
    "src": "文化部",
+   "lat": 22.62268,
+   "lng": 120.28912,
    "wk": true
   },
   {
@@ -3637,6 +3221,19 @@
    "src": "文化部"
   },
   {
+   "title": "技境_陳浚豪｜楊忠銘｜黃立穎",
+   "cats": [
+    "展覽"
+   ],
+   "cities": [],
+   "place": "月臨畫廊",
+   "start": "2027-01-09",
+   "end": "2027-02-20",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b34b87b647a7a6fb5be8568",
+   "src": "文化部"
+  },
+  {
    "title": "伊藤高志短片選 1980-1996",
    "cats": [
     "電影"
@@ -3952,6 +3549,72 @@
    "src": "文化部"
   },
   {
+   "title": "吳念真國民戲劇《人間條件三》台北上午零時",
+   "cats": [
+    "戲劇"
+   ],
+   "cities": [
+    "台北市"
+   ],
+   "place": "臺北市藝文推廣處城市舞台",
+   "start": "2027-01-15",
+   "end": "2027-01-24",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a435f1826b32427d0603f6f",
+   "src": "文化部",
+   "lat": 25.04861,
+   "lng": 121.55146
+  },
+  {
+   "title": "職男人生12-愛拼才會贏",
+   "cats": [
+    "戲劇"
+   ],
+   "cities": [
+    "桃園市"
+   ],
+   "place": "桃園展演中心展演廳",
+   "start": "2027-01-15",
+   "end": "2027-03-14",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6ad7a1c426b3245efc7536c7",
+   "src": "文化部",
+   "lat": 25.01751,
+   "lng": 121.29867
+  },
+  {
+   "title": "光影下，我記得",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "新北市"
+   ],
+   "place": "國家電影及視聽文化中心-小影格",
+   "start": "2027-01-15",
+   "end": "2027-02-13",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b22c5d026b3246558cc5128",
+   "src": "文化部",
+   "lat": 25.05706,
+   "lng": 121.4461
+  },
+  {
+   "title": "1月高雄市電影館｜嘻哈糶手",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "內惟藝術中心 Reel one 1廳",
+   "start": "2027-01-15",
+   "end": "2027-01-31",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b2cc10c26b3246558cc51ac",
+   "src": "文化部"
+  },
+  {
    "title": "付費課程 【線上 online】高獲利訂價策略實戰班",
    "cats": [
     "其他"
@@ -4097,801 +3760,6 @@
    "wk": true
   },
   {
-   "title": "微醺大飯店 The Great Tipsy",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "臨海三路5號(哈瑪星貿易商大樓)",
-   "start": "2025-10-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_397000000a_007490",
-   "src": "觀光署",
-   "lat": 22.62208,
-   "lng": 120.27477,
-   "long": true
-  },
-  {
-   "title": "臺南旅遊服務中心推廣伴手禮專區",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "中西區",
-   "start": "2025-10-17",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_395000000a_007562",
-   "src": "觀光署",
-   "lat": 22.99166,
-   "lng": 120.18281,
-   "long": true
-  },
-  {
-   "title": "台灣好行搭乘優惠(特約商店一覽表)",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "中西區",
-   "start": "2025-10-20",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_395000000a_007569",
-   "src": "觀光署",
-   "lat": 22.99166,
-   "lng": 120.18281,
-   "long": true
-  },
-  {
-   "title": "金工流轉—傳統與當代的交會",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "新北市立黃金博物館",
-   "start": "2025-11-08",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_382000000a_003655",
-   "src": "觀光署",
-   "lat": 25.10614,
-   "lng": 121.85964,
-   "long": true
-  },
-  {
-   "title": "《臺南都會公園暨博物館園區》115.01月份街頭藝人表演",
-   "cats": [
-    "音樂"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69601b8d26b3243dd4e6ac96",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "基隆故事館「STORY100%」特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "基隆市"
-   ],
-   "place": "基隆文化中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=67d8874426b32408680bed6f",
-   "src": "文化部",
-   "lat": 25.13142,
-   "lng": 121.74371,
-   "long": true
-  },
-  {
-   "title": "亮光與暗影：1945年前後的臺灣重要史料微型展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國史館臺灣文獻館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=68f2a6ac26b324253c0da51d",
-   "src": "文化部",
-   "lat": 23.93701,
-   "lng": 120.70072,
-   "long": true
-  },
-  {
-   "title": "漫遊里山-地方特色工藝材質展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69013dae26b324253c0da913",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "生活藏寶圖",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄兒童美術館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=690293fb26b324253c0da978",
-   "src": "文化部",
-   "lat": 22.65786,
-   "lng": 120.28281,
-   "long": true
-  },
-  {
-   "title": "國史館臺灣文獻館史蹟大樓常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國史館臺灣文獻館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=690ba12b26b324253c0dabb3",
-   "src": "文化部",
-   "lat": 23.93701,
-   "lng": 120.70072,
-   "long": true
-  },
-  {
-   "title": "國史館臺灣文獻館文物大樓常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國史館臺灣文獻館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=690ba12b26b324253c0dabb4",
-   "src": "文化部",
-   "lat": 23.93701,
-   "lng": 120.70072,
-   "long": true
-  },
-  {
-   "title": "第三特展室（兒童館）：客庄遊樂去－探索客庄生活智慧及節慶生活",
-   "cats": [
-    "展覽",
-    "親子"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "臺灣客家文化館（客家委員會客家文化發展中心）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=690ba12c26b324253c0dabcc",
-   "src": "文化部",
-   "lat": 24.46638,
-   "lng": 120.76451,
-   "long": true
-  },
-  {
-   "title": "「承蒙客家」臺灣客家文化館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "臺灣客家文化館（客家委員會客家文化發展中心）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=690ba12d26b324253c0dabcf",
-   "src": "文化部",
-   "lat": 24.46638,
-   "lng": 120.76451,
-   "long": true
-  },
-  {
-   "title": "木雕修護101",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "朱銘美術館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6928c79826b32445dce6f36f",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "賽夏族文化器物常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "苗栗縣賽夏族民俗文物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6930a89b26b32445dce6f58a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "泰雅文物館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "苗栗縣泰雅原住民文化產業區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6930a89b26b32445dce6f58c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "竹藝博物館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "南投縣政府文化局",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=693b160f26b32416dc348c39",
-   "src": "文化部",
-   "lat": 23.90823,
-   "lng": 120.68156,
-   "long": true
-  },
-  {
-   "title": "三義木雕博物館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "三義木雕博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=693dcdbc26b32416dc348c93",
-   "src": "文化部",
-   "lat": 24.40592,
-   "lng": 120.76118,
-   "long": true
-  },
-  {
-   "title": "地質科學廳常設展（3月2日至6月1日空調設備改善工程休館）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "車籠埔斷層保存園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6941cd8926b32416dc348d6c",
-   "src": "文化部",
-   "lat": 23.79472,
-   "lng": 120.71061,
-   "long": true
-  },
-  {
-   "title": "斷層槽溝保存館常設展（3月2日至6月1日空調設備改善工程休館）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "車籠埔斷層保存園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6941cd8a26b32416dc348d6d",
-   "src": "文化部",
-   "lat": 23.79472,
-   "lng": 120.71061,
-   "long": true
-  },
-  {
-   "title": "電磁視界2.0：消失的科學家（3月2日至6月1日空調設備改善工程休館）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "車籠埔斷層保存園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6941cd8a26b32416dc348d6e",
-   "src": "文化部",
-   "lat": 23.79472,
-   "lng": 120.71061,
-   "long": true
-  },
-  {
-   "title": "西方浪漫．臺灣製造—70年代臺灣瓷偶產業的故事",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "苗栗工藝產業研發分館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=694717bc26b32416dc348f70",
-   "src": "文化部",
-   "lat": 24.53288,
-   "lng": 120.81653,
-   "long": true
-  },
-  {
-   "title": "「玉山大事記-認識玉山的歷史」常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "玉山國家公園管理處水里遊客中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=694717bc26b32416dc348f73",
-   "src": "文化部",
-   "lat": 23.79195,
-   "lng": 120.86138,
-   "long": true
-  },
-  {
-   "title": "戴勝益創作個展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "益品美術館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=694b125a26b32416dc349054",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "梯間智慧--「好書精選」海報展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立公共資訊圖書館中興分館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=694c63f426b32416dc3490b9",
-   "src": "文化部",
-   "lat": 23.94952,
-   "lng": 120.6944,
-   "long": true
-  },
-  {
-   "title": "梯間智慧--「閱讀主題」海報展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立公共資訊圖書館中興分館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=694c63f426b32416dc3490ba",
-   "src": "文化部",
-   "lat": 23.94952,
-   "lng": 120.6944,
-   "long": true
-  },
-  {
-   "title": "「四面亮麗，八方驚奇」玻璃特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "台灣玻璃館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc349152",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "漁業文物展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化區漁會",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc349153",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "光復初期台灣戶籍資料展（花壇鄉戶政事務所）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "花壇鄉（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc349154",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "蚵藝作品常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "王功蚵藝文化館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc349155",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "鹿港鎮史文物常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "鹿港街長宿舍（鹿港鎮史館）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc349156",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "彰化基督教醫院院史文物展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化基督教醫院",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc349157",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "與稻香共生常態展─台灣穀堡：稻米博物館",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "台灣穀堡",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc349158",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "員林市警察故事館展覽",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "員林市（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc349159",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "鎮館之寶─古月井記碑常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化市古月民俗館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc34915a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "彰化縣縣史常態特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化縣立圖書館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc34915b",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "蘭大弼根的故事常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化基督教醫院",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc34915c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "元清觀民俗文物常態特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "元清觀民藝館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053cf26b32416dc34915d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "彰化縣立圖書館-書道館常態特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化縣立圖書館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc34915e",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "呂碧銓文物常態展（田中鎮碧銓文物館）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "田中鎮（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc34915f",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "鹿港民俗文物典藏展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "鹿港民俗文物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc349160",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "溪湖糖廠-蒸汽火車展示",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "溪湖糖廠",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc349161",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "彰化縣1895八卦山抗日保台史蹟常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "彰化縣立圖書館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc349162",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "媽袓文物展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "南瑤宮媽祖文化館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc349163",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "捏麵作品常態展（巫家捏麵館）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "溪湖鎮（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc349164",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "文化資產再利用成果展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "溪湖糖廠",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc349165",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "賴和文物常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "賴和文教基金會（賴和紀念館）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695053d026b32416dc349166",
-   "src": "文化部",
-   "long": true
-  },
-  {
    "title": "2026【唱 我們的歌 流行音樂故事展】",
    "cats": [
     "展覽"
@@ -4909,2491 +3777,6 @@
    "lng": 121.59764,
    "long": true,
    "wk": true
-  },
-  {
-   "title": "回家：小林村的故事",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "甲仙區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372226b32416dc34923f",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "許木農村文物紀念館展覽",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "鹿港鎮（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372526b32416dc34925d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "吳肇勳書法館展覽",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "鹿港鎮（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372626b32416dc349265",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "彰化縣二二八暨人權紀念館常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "北斗鎮（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372626b32416dc349266",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "長源醫院-鹿港歷史影像館常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "鹿港鎮（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372626b32416dc349267",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "洪根深美術館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "澎湖縣"
-   ],
-   "place": "洪根深美術館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372626b32416dc349268",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "大嶼常民生活文物常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "澎湖縣"
-   ],
-   "place": "七美鄉老人文康活動中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372626b32416dc349269",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "澎湖生活博物館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "澎湖縣"
-   ],
-   "place": "澎湖生活博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372626b32416dc34926a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "科學發展史/海報主題展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館左新分館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695ecb3626b3243dd4e6ac19",
-   "src": "文化部",
-   "lat": 22.67833,
-   "lng": 120.30463,
-   "long": true
-  },
-  {
-   "title": "內惟藝術中心首展｜解惟．解圍 Once within Borders",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695ecb3726b3243dd4e6ac1b",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "乘浪上港特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "紅毛港文化園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695ecb4526b3243dd4e6ac23",
-   "src": "文化部",
-   "lat": 22.55532,
-   "lng": 120.36085,
-   "long": true
-  },
-  {
-   "title": "紅毛港舊物件展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "紅毛港文化園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695ecb4526b3243dd4e6ac24",
-   "src": "文化部",
-   "lat": 22.55532,
-   "lng": 120.36085,
-   "long": true
-  },
-  {
-   "title": "蔡廷蘭進士第常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "澎湖縣"
-   ],
-   "place": "蔡廷蘭進士第",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6966a24626b3243b1ca0bf47",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "東衛坑道藝廊陶藝及攝影作品展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "澎湖縣"
-   ],
-   "place": "馬公市（澎湖縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6966a24726b3243b1ca0bf58",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "洪醒夫文學紀念公園-公共藝術及文學廊道",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "二林鎮（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6966a24726b3243b1ca0bf5a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "流變之境─王振瑋的風景構築與空間感知",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中市港區藝術中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696954e026b3243b1ca0c007",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "唐藝庭《層疊的空間》、 洪聖雄《砌殼》",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中市港區藝術中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696954e026b3243b1ca0c00a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "鳳山歷史教室",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "大東文化藝術中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7ad26b3243b1ca0c051",
-   "src": "文化部",
-   "lat": 22.62506,
-   "lng": 120.36342,
-   "long": true
-  },
-  {
-   "title": "歷史建築旗山車站–糖鐵故事館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "旗山車站(原旗山驛)",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c05f",
-   "src": "文化部",
-   "lat": 22.88462,
-   "lng": 120.48198,
-   "long": true
-  },
-  {
-   "title": "「解密哨船頭」歴史展覽",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鼓山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c060",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "雄鎮北門常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鼓山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c061",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "解鎖！北號誌樓常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鼓山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c062",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "打狗英國領事館文化園區常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "打狗英國領事館文化園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c063",
-   "src": "文化部",
-   "lat": 22.61891,
-   "lng": 120.26685,
-   "long": true
-  },
-  {
-   "title": "旗山生活文化園區常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市旗山生活文化園區(原舊鼓山國小)",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c064",
-   "src": "文化部",
-   "lat": 22.89038,
-   "lng": 120.48112,
-   "long": true
-  },
-  {
-   "title": "鳳鼻頭考古遺址常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "林園區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c065",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "原頂林仔邊警察官吏派出所常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "原頂林仔邊警察官吏派出所",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c066",
-   "src": "文化部",
-   "lat": 22.50473,
-   "lng": 120.39482,
-   "long": true
-  },
-  {
-   "title": "「黃埔新村展示館」歷史文物展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鳳山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c067",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "歷史建築九曲堂泰芳商會鳳梨罐詰工場 (臺灣鳳梨工場)常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "大樹區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c068",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "歷史建築逍遙園常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "新興區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c069",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "POP! POP! POP!流行音樂互動展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄流行音樂中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7c526b3243b1ca0c071",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "藍寶石大歌廳《秀場傳奇》故事展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄流行音樂中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7c526b3243b1ca0c073",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「仁愛區庶民記憶採集計畫」一店一時代成果展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "基隆市"
-   ],
-   "place": "基隆市公共圖書館仁愛分館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696e973c26b3243b1ca0c0f1",
-   "src": "文化部",
-   "lat": 25.12507,
-   "lng": 121.73675,
-   "long": true
-  },
-  {
-   "title": "臺南市奇美博物館【常設展】《時間的房間》",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696fe8b126b3243b1ca0c115",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "穹頂計畫",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696fe8b126b3243b1ca0c117",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "穹頂計畫Ⅱ 潘神之子",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696fe8b126b3243b1ca0c119",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "穹頂計畫III 末日慶典",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696fe8b126b3243b1ca0c11a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "《穿越時空的航海家》",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696fe8b226b3243b1ca0c12a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "臺南市奇美博物館【常設展】兵器廳",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696fe8b226b3243b1ca0c12b",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "臺南市奇美博物館【常設展】藝術廳",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696fe8b226b3243b1ca0c12c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "臺南市奇美博物館【常設展】動物廳",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696fe8b226b3243b1ca0c12d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "東區林森圖書館｜生態攝影常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市東區林森圖書館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69714c7426b3243b1ca0c146",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "董坐石硯藝術館展覽",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "二水鄉（彰化縣）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6973eb1426b32454e437c400",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "原住民族環境教育常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市原住民族文化會館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6977d85026b32454e437c459",
-   "src": "文化部",
-   "lat": 24.89641,
-   "lng": 121.28223,
-   "long": true
-  },
-  {
-   "title": "舉人之力：蘭陽首舉百宅第常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "宜蘭縣"
-   ],
-   "place": "國立傳統藝術中心宜蘭園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6977d86a26b32454e437c46e",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "大墩典美．藏藝－〈相思樹〉、〈金色風光〉、〈五葉松蔭〉、〈一帆風順〉、〈古梅直筒〉、〈道〉",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中市大墩文化中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69791c2026b32454e437c499",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "《謎知的冒險─開箱百年前的量水黑科技》量水器室特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鼓山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=697a6a5b26b32454e437c53a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "工藝 臺灣：永續之道",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=697a6a5d26b32454e437c53d",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "自然史教育館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立仁愛高級農業職業學校",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=697bbd1026b32454e437c59b",
-   "src": "文化部",
-   "lat": 24.02124,
-   "lng": 121.13459,
-   "long": true
-  },
-  {
-   "title": "南科考古文物常設展-第三展廳",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=697d0dad26b32454e437c643",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "公館鄉立圖書館收藏（典藏）常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "苗栗縣公館鄉立圖書館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=697fae3726b32454e437c65c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "市定古蹟鳳儀書院常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鳳儀書院",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69824f0c26b32454e437c6db",
-   "src": "文化部",
-   "lat": 22.62713,
-   "lng": 120.35897,
-   "long": true
-  },
-  {
-   "title": "南科考古文物常設展互動劇場-兒童廳",
-   "cats": [
-    "展覽",
-    "親子"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698cd2b326b32454e437c913",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "博物館的秘室",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698cd2b426b32454e437c916",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "大溪藝能事務所 Woodcraft Wonders 展覽",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市立大溪木藝生態博物館-1號館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698e24b626b32454e437c968",
-   "src": "文化部",
-   "lat": 24,
-   "lng": 121,
-   "long": true
-  },
-  {
-   "title": "「大溪知己」大溪創生館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市立大溪木藝生態博物館-大溪創生館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698e24b626b32454e437c96a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「開箱大溪」常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市立大溪木藝生態博物館-大溪歷史館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698e24b626b32454e437c96c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「大溪有緣客－客家文化現蹤」主題特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市立大溪木藝生態博物館-國定古蹟李騰芳古宅",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698e24b726b32454e437c96e",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「大溪老厝邊」警察宿舍群生活故事常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市立大溪木藝生態博物館-工藝基地",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698e24b726b32454e437c970",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「六廿四故事館」常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市立大溪木藝生態博物館-六廿四故事館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698e24b726b32454e437c971",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "南科考古文物常設展-裝置藝術「相遇石頭埔」",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699b6d5f26b32454e437ca39",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "南科考古文物常設展-裝置藝術「召喚海洋」",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699b6d5f26b32454e437ca3a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "南科考古文物常設展-裝置藝術「 過往雲煙」",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699b6d5f26b32454e437ca3b",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "南科考古文物常設展-裝置藝術「 糖廍與棚屋造型意象涼亭」",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699b6d5f26b32454e437ca3c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "南科考古文物常設展-裝置藝術「 石硨」",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699b6d6026b32454e437ca3d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "南科考古文物常設展-公共藝術「蔦松家 」",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣史前文化博物館南科考古館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699b6d6026b32454e437ca3e",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "高雄市電影館親子教育展-光影魔幻樂園",
-   "cats": [
-    "展覽",
-    "親子"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市電影館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699f5a5926b32454e437cb40",
-   "src": "文化部",
-   "lat": 22.62267,
-   "lng": 120.28912,
-   "long": true
-  },
-  {
-   "title": "《畫雄影：港都扛棒仔》特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市電影館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699f5a5926b32454e437cb41",
-   "src": "文化部",
-   "lat": 22.62267,
-   "lng": 120.28912,
-   "long": true
-  },
-  {
-   "title": "胡克敏水墨百花圖集原作展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "大安區（臺北市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69a0b2b726b32454e437cb64",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "靚靚六堆．六堆常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "屏東縣"
-   ],
-   "place": "六堆客家文化園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69a34ae726b32454e437cbbd",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "臺灣客家茶文化館常設展 - 尋客茶路",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "臺灣客家茶文化館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69ab2e8426b3242a48a9d92b",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "臺灣客家茶文化館特展 - 花與茶圓舞曲",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "臺灣客家茶文化館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69ab2e8526b3242a48a9d92d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "舊打狗驛故事館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "舊打狗驛故事館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b06ece26b3242a48a9d9d7",
-   "src": "文化部",
-   "lat": 22.62191,
-   "lng": 120.27573,
-   "long": true
-  },
-  {
-   "title": "見城館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "見城館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b06ece26b3242a48a9d9d8",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "南國故鄉：柯旗化故居常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "新興區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b06ece26b3242a48a9d9d9",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "哈瑪星台灣鐵道館-跨越百年、縱貫臺灣",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市駁二藝術特區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c0fb26b3242a48a9da13",
-   "src": "文化部",
-   "lat": 22.61997,
-   "lng": 120.28165,
-   "long": true
-  },
-  {
-   "title": "駁二舊事倉庫：集結舊事 鑑往知來",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市駁二藝術特區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c0fb26b3242a48a9da15",
-   "src": "文化部",
-   "lat": 22.61997,
-   "lng": 120.28165,
-   "long": true
-  },
-  {
-   "title": "鳳邑雙城記線上展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11e26b3242a48a9da81",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "匯流的形狀-愛河記憶線上展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11e26b3242a48a9da82",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "「誰把高雄變大了?」──高雄設市百年線上展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11e26b3242a48a9da83",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "大高雄歷史常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11e26b3242a48a9da84",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "二二八‧0306",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11e26b3242a48a9da85",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "高小雄冒險記",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11e26b3242a48a9da86",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "高雄文獻研究中心史料文獻展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11f26b3242a48a9da87",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "高雄市左營孔子廟常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市左營孔子廟",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11f26b3242a48a9da88",
-   "src": "文化部",
-   "lat": 22.68924,
-   "lng": 120.29904,
-   "long": true
-  },
-  {
-   "title": "高雄市皮影戲館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市政府文化局﹝岡山文化中心﹞",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11f26b3242a48a9da89",
-   "src": "文化部",
-   "lat": 22.78328,
-   "lng": 120.29827,
-   "long": true
-  },
-  {
-   "title": "戰爭與和平紀念公園主題館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "戰爭與和平紀念公園主題館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11f26b3242a48a9da8a",
-   "src": "文化部",
-   "lat": 22.58723,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "再見捌捌陸 – 臺灣眷村文化園區常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "左營區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11f26b3242a48a9da8b",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "再見捌捌陸 – 將軍好宅常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "左營區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11f26b3242a48a9da8c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "再見捌捌陸 – 轉角12-1常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "左營區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c11f26b3242a48a9da8d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "燈籠花與老臺灣的記憶",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中市大墩文化中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b3117e26b3242a48a9db22",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "千歲巡狩，打造神舟",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "屏東縣"
-   ],
-   "place": "屏東縣王船文化館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69da9c0926b3242a48a9e29f",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「花開四季‧新瓦紅」新瓦屋常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新竹縣"
-   ],
-   "place": "新瓦屋客家文化保存區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69ea831b26b3242a48a9e62d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "糖分與鹽分文學賞——臺南文學滋味",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣文學館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69f7a63626b3243414ccc55f",
-   "src": "文化部",
-   "lat": 22.99206,
-   "lng": 120.20395,
-   "long": true
-  },
-  {
-   "title": "文學力─書寫LÁN臺灣 常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "國立臺灣文學館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69f7a63726b3243414ccc560",
-   "src": "文化部",
-   "lat": 22.99206,
-   "lng": 120.20395,
-   "long": true
-  },
-  {
-   "title": "常設展 《魔幻森林─文山劇場工作坊》",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "臺北市藝文推廣處-文山劇場",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a17562f26b3243414cccbd1",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "賽夏族巴斯達隘paSta'ay常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新竹縣"
-   ],
-   "place": "賽夏族矮人祭場文物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a20817e26b3243414ccceb6",
-   "src": "文化部",
-   "lat": 24.62242,
-   "lng": 121.0991,
-   "long": true
-  },
-  {
-   "title": "張學良故居常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新竹縣"
-   ],
-   "place": "新竹縣張學良文化園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a20817f26b3243414ccceb8",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "學生書法、畫作及常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新竹縣"
-   ],
-   "place": "清泉藝術之森",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a20817f26b3243414ccceba",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "新竹公會堂記憶紋理互動體驗館/國立新竹生活美學館",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新竹市"
-   ],
-   "place": "國立新竹生活美學館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a3c35e526b3243414ccd588",
-   "src": "文化部",
-   "lat": 24.80333,
-   "lng": 120.96731,
-   "long": true
-  },
-  {
-   "title": "AI工藝臺灣‧世代智慧",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "國立臺灣工藝研究發展中心-臺北當代工藝設計分館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a3d86d426b3243414ccd63e",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "在這裡，與大家相遇—國立歷史博物館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "國立歷史博物館",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a456ade26b32427d060407b",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "生活工藝館-陶藝DIY手作體驗",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=68950a2f26b324477c8a1474",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "生活工藝館-漆藝DIY手作體驗",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=68965acc26b324477c8a14c1",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "生活工藝館-竹藝DIY手作體驗",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=68965acc26b324477c8a14c2",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "生活工藝館-植物染DIY手作體驗",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=68965acc26b324477c8a14c3",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "生活工藝館-樹藝DIY手作體驗",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=689cf56626b324477c8a15f3",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "劍道文化推廣-劍道初級課程",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鼓山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c06d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "劍道文化推廣-劍道中級課程",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鼓山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c06f",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "劍道文化推廣-居合道課程",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鼓山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c070",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "2026春季社教成人班-大智度論之菩薩行、工筆花鳥/佛畫",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "安南區（臺南市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=699a01e626b32454e437c9fb",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "新瓦屋【Mr. One Cajon】親子共創 X 木箱鼓講座",
-   "cats": [
-    "講座",
-    "親子"
-   ],
-   "cities": [
-    "新竹縣"
-   ],
-   "place": "新瓦屋客家文化保存區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69ebd96026b3242a48a9e6b5",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "車籠埔斷層保存園區視聽中心影片欣賞（3月2日至6月1日空調設備改善工程休館）",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "車籠埔斷層保存園區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6941cd8a26b32416dc348d6f",
-   "src": "文化部",
-   "lat": 23.79472,
-   "lng": 120.71061,
-   "long": true
-  },
-  {
-   "title": "LEARPRINT 內惟聲響實驗 65聲道的交響體驗",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "內惟藝術中心",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=695ecb3726b3243dd4e6ac1a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "《微醺大飯店》沉浸式劇場",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "鼓山區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7bb26b3243b1ca0c06c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「夢境現實─MR沉浸式劇院」-沉浸式投影及MR互動",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "苓雅區（高雄市）=",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa7c526b3243b1ca0c072",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "濱線啟程 再現港都鐵道百年風華哈瑪星-鐵道園區火車動靜態展示",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市駁二藝術特區",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b1c0fb26b3242a48a9da14",
-   "src": "文化部",
-   "lat": 22.61997,
-   "lng": 120.28165,
-   "long": true
-  },
-  {
-   "title": "研習：澎湖縣政府文化局南管班培訓",
-   "cats": [
-    "研習課程"
-   ],
-   "cities": [
-    "澎湖縣"
-   ],
-   "place": "澎湖縣政府文化局",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6966a24726b3243b1ca0bf55",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "研習：澎湖縣政府文化局合唱團培訓",
-   "cats": [
-    "研習課程"
-   ],
-   "cities": [
-    "澎湖縣"
-   ],
-   "place": "澎湖縣政府文化局",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6966a24726b3243b1ca0bf56",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "研習：澎湖縣政府文化局青少年國樂研習班",
-   "cats": [
-    "研習課程"
-   ],
-   "cities": [
-    "澎湖縣"
-   ],
-   "place": "澎湖縣政府文化局",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6966a24726b3243b1ca0bf57",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "2026一烈！海派過生活",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "花蓮縣",
-    "台東縣"
-   ],
-   "place": "北起花蓮水璉，南迄台東都蘭",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://www.eastcoast-nsa.gov.tw/zh-tw/event/activity/5794/",
-   "src": "觀光署",
-   "lat": 23.78515,
-   "lng": 121.5614,
-   "long": true
-  },
-  {
-   "title": "2026東海岸大地藝術節及藝文平台",
-   "cats": [
-    "節慶市集"
-   ],
-   "cities": [
-    "台東縣"
-   ],
-   "place": "至花蓮縣，台11東海岸沿線",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_a15010100h_005788",
-   "src": "觀光署",
-   "lat": 23.01981,
-   "lng": 121.32344,
-   "long": true
-  },
-  {
-   "title": "2026 漁港走讀",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "台東縣"
-   ],
-   "place": "新港漁港",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_a15010100h_005907",
-   "src": "觀光署",
-   "lat": 23.09804,
-   "lng": 121.38109,
-   "long": true
-  },
-  {
-   "title": "主題特展-旗津海洋舢舨系列特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館旗津分館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6937401926b32445dce6f6b6",
-   "src": "文化部",
-   "lat": 22.56167,
-   "lng": 120.307,
-   "long": true
-  },
-  {
-   "title": "彰化縣歷史建築-埔心羅厝天主堂文物館",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "彰化縣"
-   ],
-   "place": "埔心鄉（彰化縣）=",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6958372626b32416dc349264",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "主題特展-環保派對創藝綜合媒材特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館鼓山分館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa78026b3243b1ca0c040",
-   "src": "文化部",
-   "lat": 22.65447,
-   "lng": 120.27539,
-   "long": true
-  },
-  {
-   "title": "高雄風情油畫展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館鼓山分館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa78026b3243b1ca0c041",
-   "src": "文化部",
-   "lat": 22.65447,
-   "lng": 120.27539,
-   "long": true
-  },
-  {
-   "title": "生命鬥士藍約翰-陶藝創作特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館鼓山分館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa78026b3243b1ca0c042",
-   "src": "文化部",
-   "lat": 22.65447,
-   "lng": 120.27539,
-   "long": true
-  },
-  {
-   "title": "柴燒生活陶藝作品展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館大樹二館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696aa79226b3243b1ca0c046",
-   "src": "文化部",
-   "lat": 22.65862,
-   "lng": 120.41929,
-   "long": true
-  },
-  {
-   "title": "樂齡幸福編織藝術讀書會與花語風車拼布手作讀書會作品展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館鹽埕分館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69714c9b26b3243b1ca0c16b",
-   "src": "文化部",
-   "lat": 22.62672,
-   "lng": 120.28187,
-   "long": true
-  },
-  {
-   "title": "「孩好有你」出生禮俗展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "八德區（桃園市）=",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6973eaea26b32454e437c3db",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "桃園市土地公文化館常設展-201兒童互動空間",
-   "cats": [
-    "展覽",
-    "親子"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市土地公文化館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6973eb0b26b32454e437c3ec",
-   "src": "文化部",
-   "lat": 24.99819,
-   "lng": 121.32125,
-   "long": true
-  },
-  {
-   "title": "桃園市土地公文化館常設展-202當伯公遇見土地公",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市土地公文化館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6973eb0c26b32454e437c3ed",
-   "src": "文化部",
-   "lat": 24.99819,
-   "lng": 121.32125,
-   "long": true
-  },
-  {
-   "title": "桃園市土地公文化館常設展-301特色廟宇與造像藝術",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市土地公文化館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6973eb0c26b32454e437c3ee",
-   "src": "文化部",
-   "lat": 24.99819,
-   "lng": 121.32125,
-   "long": true
-  },
-  {
-   "title": "桃園市土地公文化館常設展-302土地公節日慶典與科儀活動",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市土地公文化館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6973eb0c26b32454e437c3ef",
-   "src": "文化部",
-   "lat": 24.99819,
-   "lng": 121.32125,
-   "long": true
-  },
-  {
-   "title": "桃園市土地公文化館常設展-303海外土地公信仰",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市土地公文化館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6973eb0c26b32454e437c3f0",
-   "src": "文化部",
-   "lat": 24.99819,
-   "lng": 121.32125,
-   "long": true
-  },
-  {
-   "title": "「陳千武文學客廳」特色展覽",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中市精武圖書館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6984f0f026b32454e437c753",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "地政鑄檔 案藏桃園",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園區（桃園市）=",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698b826a26b32454e437c8b6",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "2026年1月【雲林布袋戲館-「掌演乾坤」常設展】",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "雲林縣"
-   ],
-   "place": "雲林布袋戲館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698f772d26b32454e437c994",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "2026年1月【雲林布袋戲館-《傳藝之魂‧黃海岱與戲偶之道》特展】",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "雲林縣"
-   ],
-   "place": "雲林布袋戲館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698f772f26b32454e437c995",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "喜閱網專區書展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館李科永紀念圖書館",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a39871026b3243414ccd4fe",
-   "src": "文化部",
-   "lat": 25.04214,
-   "lng": 121.51987,
-   "long": true
-  },
-  {
-   "title": "多元舞蹈研習課程",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園區（桃園市）=",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69c6e4ba26b3242a48a9df0c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "花語風車拼布手作讀書會",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立圖書館鹽埕分館",
-   "start": "2026-01-08",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=696e972526b3243b1ca0c0d9",
-   "src": "文化部",
-   "lat": 22.62672,
-   "lng": 120.28187,
-   "long": true
-  },
-  {
-   "title": "綺麗國標舞課程",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園區（桃園市）=",
-   "start": "2026-01-08",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69c6e4b526b3242a48a9deec",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "國標拉丁舞蹈教學",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園區（桃園市）=",
-   "start": "2026-01-08",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69c6e4ba26b3242a48a9df0f",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "纖維.種子花藝術裝置",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中市纖維工藝博物館",
-   "start": "2026-01-27",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69baf78026b3242a48a9dc6c",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "大英博物館鉅獻《埃及之王：法老》",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-29",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=68f2a6a926b324253c0da4fc",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "VR沉浸探險【消失的法老】",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市奇美博物館",
-   "start": "2026-01-29",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6920ec3b26b32445dce6f17a",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "三昧堂精工布袋戲展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "嘉義縣"
-   ],
-   "place": "嘉義縣表演藝術中心",
-   "start": "2026-01-31",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69cc269326b3242a48a9dfc1",
-   "src": "文化部",
-   "long": true
   },
   {
    "title": "春遊東北角・壯圍迎新春 手作體驗與集章活動同步開跑",
@@ -7415,24 +3798,6 @@
    "wk": true
   },
   {
-   "title": "篳路藍縷．大埔城故事多｜埔里社廳設治150年紀念主題特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立暨南國際大學圖書館",
-   "start": "2026-02-10",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698b826f26b32454e437c8c5",
-   "src": "文化部",
-   "lat": 23.95114,
-   "lng": 120.93066,
-   "long": true
-  },
-  {
    "title": "115-116年探索臺中之美 引客獎勵方案",
    "cats": [
     "其他"
@@ -7450,40 +3815,6 @@
    "lng": 120.66278,
    "long": true,
    "wk": true
-  },
-  {
-   "title": "工藝未來式-在山海間的冒險－工藝尋覓密&工藝玩玩聚（常設展）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-02-18",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69a88ccf26b3242a48a9d848",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "林園拾光：穿越古城名園的百年風華",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "新北市立國定古蹟林本源園邸",
-   "start": "2026-02-18",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a319df326b3243414ccd36d",
-   "src": "文化部",
-   "long": true
   },
   {
    "title": "2026野柳石光-夜訪女王",
@@ -7505,294 +3836,6 @@
    "wk": true
   },
   {
-   "title": "雕塑中的音符與舞步 常設展-纏繞的旋律",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "臺中市港區藝術中心",
-   "start": "2026-03-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69a9ddf926b3242a48a9d892",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "2026阿里山林鐵賞櫻、賞楓主題列車遊程",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "嘉義縣"
-   ],
-   "place": "阿里山國家森林遊樂區內",
-   "start": "2026-03-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://afrch.forest.gov.tw/",
-   "src": "觀光署",
-   "lat": 23.50905,
-   "lng": 120.8023,
-   "long": true
-  },
-  {
-   "title": "顏水龍的工藝精神與影響展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台南市"
-   ],
-   "place": "臺南市總爺藝文中心",
-   "start": "2026-03-10",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69b06ec526b3242a48a9d9ae",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "鹽埕埔文武聖殿聖諭宣講 (高雄市無形文化資產)",
-   "cats": [
-    "講座"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "財團法人高雄市文武聖殿",
-   "start": "2026-03-20",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a04ccf326b3243414ccc882",
-   "src": "文化部",
-   "lat": 22.62947,
-   "lng": 120.28156,
-   "long": true
-  },
-  {
-   "title": "阮的海海人生：臺韓海洋文化交流特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "新北市立十三行博物館",
-   "start": "2026-03-27",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69fe3b1026b3243414ccc6d4",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "民間典藏與學術守護的傳承-胡秉正教授收藏展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "南區（臺中市）=",
-   "start": "2026-04-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69e2848b26b3242a48a9e4cd",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "這條河很神！高屏溪流域的信仰故事線上展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-04-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a04ccf326b3243414ccc87f",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "《遙望》線上展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-04-01",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a04ccf326b3243414ccc880",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "微光馬祖",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "連江縣"
-   ],
-   "place": "仁愛村95之1號",
-   "start": "2026-04-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://www.matsu-nsa.gov.tw/zh-TW/activities/4023",
-   "src": "觀光署",
-   "lat": 26.14506,
-   "lng": 119.9263,
-   "long": true
-  },
-  {
-   "title": "2026微光馬祖系列活動",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "連江縣"
-   ],
-   "place": "連江縣南竿鄉仁愛村95-2號",
-   "start": "2026-04-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_a15010500h_000003",
-   "src": "觀光署",
-   "lat": 26.15888,
-   "lng": 119.94973,
-   "long": true
-  },
-  {
-   "title": "走入時光的軌跡-看見桃園土地發展的脈動",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園區（桃園市）=",
-   "start": "2026-04-08",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69efc6bf26b3242a48a9e723",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "江村雄攝影美學教育館常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立暨南國際大學圖書館",
-   "start": "2026-04-11",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69cec89f26b3242a48a9e0b7",
-   "src": "文化部",
-   "lat": 23.95114,
-   "lng": 120.93066,
-   "long": true
-  },
-  {
-   "title": "《躍動的生機》水彩展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "頭份市（苗栗縣）=",
-   "start": "2026-04-15",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69dfe1ed26b3242a48a9e3bd",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「觸見陶光-用雙手感受陶藝之美」常態展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "苗栗陶瓷農創園區",
-   "start": "2026-04-17",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69e284d026b3242a48a9e506",
-   "src": "文化部",
-   "lat": 25.04221,
-   "lng": 121.51947,
-   "long": true
-  },
-  {
-   "title": "新瓦屋童樂繪「寫生比賽得獎作品展」",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新竹縣"
-   ],
-   "place": "新瓦屋客家文化保存區",
-   "start": "2026-04-18",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a2b06f226b3243414ccd16b",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "「後慈湖・蔣生活」常設展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "桃園市大溪慈湖",
-   "start": "2026-04-22",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a3ed9eb26b3247a14361dd4",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "金鷹歸來：隆興閣掌中武林特展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "新莊文化藝術中心",
-   "start": "2026-04-23",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a022afe26b3243414ccc75f",
-   "src": "文化部",
-   "long": true
-  },
-  {
    "title": "阮ê海海人生-臺韓海洋文化交流特展",
    "cats": [
     "其他"
@@ -7812,54 +3855,23 @@
    "wk": true
   },
   {
-   "title": "大廳計畫｜在變動之中生成：演算法的藝術（2026）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "新北市美術館",
-   "start": "2026-04-25",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a04ccc626b3243414ccc850",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "廊道計畫：衍生物（2026）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "新北市美術館",
-   "start": "2026-04-25",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a2714a726b3243414cccfed",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "2026 馬祖海洋觀光",
+   "title": "金鷹歸來：隆興閣掌中武林特展",
    "cats": [
     "其他"
    ],
    "cities": [
-    "連江縣"
+    "新北市"
    ],
-   "place": "連江縣南竿鄉仁愛村95-2號",
-   "start": "2026-04-29",
-   "end": "2026-12-31",
+   "place": "新莊文化藝術中心(2樓布袋戲文物館)",
+   "start": "2026-04-23",
+   "end": "2027-03-14",
    "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_a15010500h_000008",
+   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_382000000a_003811",
    "src": "觀光署",
-   "lat": 26.15888,
-   "lng": 119.94973,
-   "long": true
+   "lat": 25.04722,
+   "lng": 121.44424,
+   "long": true,
+   "wk": true
   },
   {
    "title": "搭乘澳門航空 憑證享樂不停歇！",
@@ -7900,74 +3912,6 @@
    "wk": true
   },
   {
-   "title": "牛背上的鬥士-簡吉紀念展",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立歷史博物館",
-   "start": "2026-05-20",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a2714df26b3243414ccd025",
-   "src": "文化部",
-   "lat": 22.62676,
-   "lng": 120.28687,
-   "long": true
-  },
-  {
-   "title": "哈囉，大笨鐘！",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市立美術館",
-   "start": "2026-05-23",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a2714e026b3243414ccd02c",
-   "src": "文化部",
-   "lat": 22.6567,
-   "lng": 120.28655,
-   "long": true
-  },
-  {
-   "title": "2026 玩味六堆：從庄頭出發，走進屏東客庄的風土味緒",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "屏東縣"
-   ],
-   "place": "竹田鄉（屏東縣）=",
-   "start": "2026-05-27",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a18a6d926b3243414ccccdc",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "與山同行：臺灣世界遺產潛力點舊山線鐵道遺產展（常設展）",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "苗栗縣"
-   ],
-   "place": "三義鄉（苗栗縣）=",
-   "start": "2026-05-30",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a28645226b3243414ccd0b1",
-   "src": "文化部",
-   "long": true
-  },
-  {
    "title": "第五屆荊山新創獎",
    "cats": [
     "競賽"
@@ -7981,58 +3925,6 @@
    "src": "文化部",
    "long": true,
    "wk": true
-  },
-  {
-   "title": "2026-2027 工藝遶境展【不只是 工藝】",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "國立臺灣工藝研究發展中心（臺灣工藝文化園區）",
-   "start": "2026-06-05",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a1604ea26b3243414cccbc8",
-   "src": "文化部",
-   "lat": 23.98077,
-   "lng": 120.69186,
-   "long": true
-  },
-  {
-   "title": "齊柏林空間年度特展《Re見：齊柏林俯瞰台灣》",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "新北市"
-   ],
-   "place": "得忌利士洋行",
-   "start": "2026-06-11",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a28644d26b3243414ccd09d",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "還是先躺一下再說？",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "高雄市駁二藝術特區",
-   "start": "2026-06-12",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a28644d26b3243414ccd09c",
-   "src": "文化部",
-   "lat": 22.61997,
-   "lng": 120.28165,
-   "long": true
   },
   {
    "title": "還是先躺一下再說？ Lay Down",
@@ -8052,89 +3944,6 @@
    "lng": 120.28165,
    "long": true,
    "wk": true
-  },
-  {
-   "title": "《池上, ​ 凝視的刻度》",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "屏東縣"
-   ],
-   "place": "潮州鎮（屏東縣）=",
-   "start": "2026-06-26",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a4397f326b32427d0603fd8",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "郵玩數世界",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "三民區（高雄市）=",
-   "start": "2026-06-27",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69fa47ba26b3243414ccc5f6",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "2026 嗨刻臺中",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "和平區",
-   "start": "2026-07-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_387000000a_010262",
-   "src": "觀光署",
-   "lat": 24.21494,
-   "lng": 120.66278,
-   "long": true
-  },
-  {
-   "title": "從前從前－繪說童話郵票特展",
-   "cats": [
-    "展覽",
-    "親子"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "郵政博物館",
-   "start": "2026-07-11",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a28645126b3243414ccd0af",
-   "src": "文化部",
-   "long": true
-  },
-  {
-   "title": "視界重構：Nawat Cubic筆下的多元意象",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "路竹區（高雄市）=",
-   "start": "2026-07-13",
-   "end": "2026-12-31",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a456b3626b32427d06040ae",
-   "src": "文化部",
-   "long": true
   },
   {
    "title": "馭風乘浪-古代南島船舶特展",
@@ -8171,22 +3980,6 @@
    "wk": true
   },
   {
-   "title": "【特展】一座博物館的誕生：藝術化世十年探索與實踐",
-   "cats": [
-    "展覽"
-   ],
-   "cities": [
-    "南投縣"
-   ],
-   "place": "埔里鎮（南投縣）=",
-   "start": "2026-08-04",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a3835b026b3243414ccd49a",
-   "src": "文化部",
-   "long": true
-  },
-  {
    "title": "尋找風獅爺APP",
    "cats": [
     "其他"
@@ -8221,42 +4014,6 @@
    "wk": true
   },
   {
-   "title": "國旅補助 台中加碼 週週住台中 度假一整年",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "中區",
-   "start": "2026-09-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_387000000a_010342",
-   "src": "觀光署",
-   "lat": 24.21494,
-   "lng": 120.66278,
-   "long": true
-  },
-  {
-   "title": "週週住台中 度假一整年 住台中抽好禮",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "台中市"
-   ],
-   "place": "中區",
-   "start": "2026-09-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_387000000a_010361",
-   "src": "觀光署",
-   "lat": 24.21494,
-   "lng": 120.66278,
-   "long": true
-  },
-  {
    "title": "2026臺南購物節",
    "cats": [
     "節慶市集"
@@ -8274,24 +4031,6 @@
    "lng": 120.18281,
    "long": true,
    "wk": true
-  },
-  {
-   "title": "2026臺灣自行車旅遊節",
-   "cats": [
-    "節慶市集"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "2026年活動地點尚未確定",
-   "start": "2026-09-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://taiwanbike.tw/",
-   "src": "觀光署",
-   "lat": 25.03534,
-   "lng": 121.4765,
-   "long": true
   },
   {
    "title": "2026山谷燈光節",
@@ -8313,24 +4052,6 @@
    "wk": true
   },
   {
-   "title": "【漢餅文化館】2026年10-12月手作課程體驗",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "舊振南漢餅文化館",
-   "start": "2026-10-01",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_397000000a_008016",
-   "src": "觀光署",
-   "lat": 22.6223,
-   "lng": 120.3894,
-   "long": true
-  },
-  {
    "title": "2026探索北橫永續遊程活動",
    "cats": [
     "其他"
@@ -8348,60 +4069,6 @@
    "lng": 121.29994,
    "long": true,
    "wk": true
-  },
-  {
-   "title": "2026探索北橫｜搭乘北橫接駁趣・打卡集點換好禮",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "復興區",
-   "start": "2026-10-15",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_376430000a_007097",
-   "src": "觀光署",
-   "lat": 24.99309,
-   "lng": 121.29994,
-   "long": true
-  },
-  {
-   "title": "2026探索北橫｜北橫集好玩・兩點換好康",
-   "cats": [
-    "其他"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "復興區",
-   "start": "2026-10-16",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_376430000a_007099",
-   "src": "觀光署",
-   "lat": 24.99309,
-   "lng": 121.29994,
-   "long": true
-  },
-  {
-   "title": "2026大溪豆干旅遊節",
-   "cats": [
-    "節慶市集"
-   ],
-   "cities": [
-    "桃園市"
-   ],
-   "place": "大溪區",
-   "start": "2026-10-20",
-   "end": "2026-12-31",
-   "free": false,
-   "url": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/event_376430000a_006686",
-   "src": "觀光署",
-   "lat": 24.99309,
-   "lng": 121.29994,
-   "long": true
   },
   {
    "title": "2026水圳綠道自行車認證",
@@ -9013,6 +4680,25 @@
    "wk": true
   },
   {
+   "title": "文化觀光傳統表演藝術劇場-臺北戲棚",
+   "cats": [
+    "戲劇"
+   ],
+   "cities": [
+    "台北市"
+   ],
+   "place": "台泥大樓士敏廳",
+   "start": "2027-01-01",
+   "end": "2027-06-30",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=674de83326b324689882a4b2",
+   "src": "文化部",
+   "lat": 25.06059,
+   "lng": 121.5232,
+   "long": true,
+   "wk": true
+  },
+  {
    "title": "科博館《古代人說故事》南屯山仔腳遺址出土的鐵刀首亮相!",
    "cats": [
     "展覽"
@@ -9021,7 +4707,7 @@
     "台中市"
    ],
    "place": "人類文化廳二樓",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": "2028-12-31",
    "free": false,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=5b3dd544aaa378d7ca9a2e9a",
@@ -9040,108 +4726,13 @@
     "台北市"
    ],
    "place": "臺北市立美術館",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": "2027-03-14",
    "free": true,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6ac3db0126b324165c32e5a0",
    "src": "文化部",
    "lat": 25.07234,
    "lng": 121.52441,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "VR體感劇院｜《蒙娜麗莎失竊案》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 互動展演區",
-   "start": "2026-12-31",
-   "end": "2027-03-08",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956026b3246558cc50f2",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "VR體感劇院｜《漫長的告別》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 互動展演區",
-   "start": "2026-12-31",
-   "end": "2027-03-08",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f3",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "VR體感劇院｜單元A《看見幻貓又何妨》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 360影廳",
-   "start": "2026-12-31",
-   "end": "2027-03-08",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f4",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "VR體感劇院｜單元B《遇見冰川那頭鵝》+《蔚藍危機》",
-   "cats": [
-    "電影"
-   ],
-   "cities": [
-    "高雄市"
-   ],
-   "place": "VR體感劇院 360影廳",
-   "start": "2026-12-31",
-   "end": "2027-03-08",
-   "free": false,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f5",
-   "src": "文化部",
-   "lat": 22.61841,
-   "lng": 120.2857,
-   "long": true,
-   "wk": true
-  },
-  {
-   "title": "文化觀光傳統表演藝術劇場-臺北戲棚",
-   "cats": [
-    "戲劇"
-   ],
-   "cities": [
-    "台北市"
-   ],
-   "place": "台泥大樓士敏廳",
-   "start": "2027-01-01",
-   "end": "2027-06-30",
-   "free": true,
-   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=674de83326b324689882a4b2",
-   "src": "文化部",
-   "lat": 25.06059,
-   "lng": 121.5232,
    "long": true,
    "wk": true
   },
@@ -9165,6 +4756,82 @@
    "wk": true
   },
   {
+   "title": "VR體感劇院｜《蒙娜麗莎失竊案》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 互動展演區",
+   "start": "2027-01-01",
+   "end": "2027-03-08",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956026b3246558cc50f2",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
+   "long": true,
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜《漫長的告別》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 互動展演區",
+   "start": "2027-01-01",
+   "end": "2027-03-08",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f3",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
+   "long": true,
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜單元A《看見幻貓又何妨》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 360影廳",
+   "start": "2027-01-01",
+   "end": "2027-03-08",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f4",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
+   "long": true,
+   "wk": true
+  },
+  {
+   "title": "VR體感劇院｜單元B《遇見冰川那頭鵝》+《蔚藍危機》",
+   "cats": [
+    "電影"
+   ],
+   "cities": [
+    "高雄市"
+   ],
+   "place": "VR體感劇院 360影廳",
+   "start": "2027-01-01",
+   "end": "2027-03-08",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b1b956126b3246558cc50f5",
+   "src": "文化部",
+   "lat": 22.61841,
+   "lng": 120.2857,
+   "long": true,
+   "wk": true
+  },
+  {
    "title": "SEVENTEEN 歌詞明信片組",
    "cats": [
     "其他"
@@ -9177,6 +4844,23 @@
    "end": "2027-12-31",
    "free": false,
    "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b2e0f0826b3246558cc51d7",
+   "src": "文化部",
+   "long": true,
+   "wk": true
+  },
+  {
+   "title": "2027洪暐哲周邊館",
+   "cats": [
+    "演唱會"
+   ],
+   "cities": [
+    "台北市"
+   ],
+   "place": "商品",
+   "start": "2027-01-01",
+   "end": "2027-12-31",
+   "free": false,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b372e1d26b3246558cc51e6",
    "src": "文化部",
    "long": true,
    "wk": true
@@ -9257,6 +4941,20 @@
    "long": true
   },
   {
+   "title": "「博個好彩頭」",
+   "cats": [
+    "展覽"
+   ],
+   "cities": [],
+   "place": "苗北藝文中心",
+   "start": "2027-01-08",
+   "end": "2027-03-28",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b35ea92647a7a6fb5be8571",
+   "src": "文化部",
+   "long": true
+  },
+  {
    "title": "2027風動室內樂團《無限》宮崎駿動畫音樂精選",
    "cats": [
     "音樂"
@@ -9309,13 +5007,37 @@
    "lat": 24.99208,
    "lng": 121.54117,
    "long": true
+  },
+  {
+   "title": "《 繁花・凡花｜A Blooming Ordinary 》",
+   "cats": [
+    "展覽"
+   ],
+   "cities": [],
+   "place": "THE 201 ART 順天建築 • 文化 • 藝術中心",
+   "start": "2027-01-09",
+   "end": "2027-03-13",
+   "free": true,
+   "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b35f994647a7a6fb5be8574",
+   "src": "文化部",
+   "long": true
   }
  ],
  "marketNews": [],
  "lifeNews": [
   {
-   "title": "桃市自助洗衣店年度安全查核 主要缺失為瓦斯與一氧化碳自偵警報器未定期保養",
-   "url": "https://news.ltn.com.tw/news/life/breakingnews/5688989",
+   "title": "大甲鎮瀾宮羊年點燈沒漲價 元旦大排長龍湧近5千筆",
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/5689756",
+   "source": "自由時報"
+  },
+  {
+   "title": "高雄市有線電視費率審議 2027年收費上限不調漲",
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/5689712",
+   "source": "自由時報"
+  },
+  {
+   "title": "金門2027年公告土地現值平均調漲0.79％ 「地王」每坪約53.22萬元",
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/5689664",
    "source": "自由時報"
   }
  ]
